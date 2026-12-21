@@ -207,6 +207,10 @@
   renderWhere();
   renderNext();
 
+  // Link glossary terms in the written sections (each term once on the page).
+  const glossUsed = new Set();
+  ["chapters", "bw-text", "threads"].forEach((id) => M.glossify($(id), glossUsed));
+
   $("footer").textContent =
     `A fan-made study guide. Not affiliated with Marvel or Disney. Data as of ${M.formatDate(M.data.asOf)}.`;
 

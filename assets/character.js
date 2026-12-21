@@ -60,6 +60,45 @@
     </article>`;
   }
 
+  /* ---------- in depth (data/deep/*.js) ---------- */
+
+  const deep = (window.MCU_DEEP || {})[c.id];
+
+  function deepHTML() {
+    if (!deep) return "";
+    const moments = (deep.moments || []).map(([tid, text]) => {
+      const t = M.titleById.get(tid);
+      return `<li class="moment">
+        <div class="m-head"><a href="title.html?id=${encodeURIComponent(tid)}">${M.esc(t ? t.title : tid)}</a>${t ? `<span>${M.esc(M.titleYear(t))}</span>` : ""}</div>
+        <p>${M.rich(text)}</p>
+      </li>`;
+    }).join("");
+    const bonds = (deep.bonds || []).map(([oid, text]) => {
+      const o = M.byId.get(oid);
+      if (!o) return "";
+      const parts = M.nameParts(o);
+      return `<li class="bond">
+        <a class="bond-who" href="character.html?id=${encodeURIComponent(oid)}">
+          <span class="mini-pic">${M.portraitHTML(o, { hint: false })}</span>
+          <span><b>${M.esc(M.shortName(o))}</b>${parts.alias ? `<small>${M.esc(parts.alias)}</small>` : ""}</span>
+        </a>
+        <p>${M.rich(text)}</p>
+      </li>`;
+    }).join("");
+    const qs = deep.questions || [];
+    return `<article class="lore deep" id="in-depth">
+      <p class="eyebrow">In depth</p>
+      ${moments ? `<h2>Key moments</h2><ol class="moments">${moments}</ol>` : ""}
+      ${bonds ? `<h2>Relationships</h2><ul class="bonds">${bonds}</ul>` : ""}
+      ${deep.powers ? `<h2>Powers and gear</h2><p>${M.rich(deep.powers)}</p>` : ""}
+      ${deep.comics ? `<h2>In the comics</h2><p>${M.rich(deep.comics)}</p>` : ""}
+      ${qs.length ? `<h2 class="lore-dd-head">Questions for Secret Wars</h2>
+        <ul class="deep-qs">${qs.map((q) => `<li>${M.rich(q)}</li>`).join("")}</ul>
+        <p class="deep-links"><a class="tl-link" href="predictions.html">Make your calls <span aria-hidden="true">→</span></a>
+        <a class="tl-link" href="multiverse.html#battleworld">Battleworld map <span aria-hidden="true">→</span></a></p>` : ""}
+    </article>`;
+  }
+
   // Characters the lore links to, in the order they're first mentioned.
   function connectedHTML() {
     const ids = M.linkedIds(loreText).filter((x) => x !== c.id);
@@ -144,13 +183,17 @@
         <dl class="facts">
           ${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${show(v)}</dd></div>`).join("")}
         </dl>
-        ${tlHref ? `<a class="tl-link" href="${tlHref}">See on timeline <span aria-hidden="true">→</span></a>` : ""}
+        <div class="t-paths">
+          ${deep ? `<a class="tl-link" href="#in-depth">In depth <span aria-hidden="true">↓</span></a>` : ""}
+          ${tlHref ? `<a class="tl-link" href="${tlHref}">See on timeline <span aria-hidden="true">→</span></a>` : ""}
+        </div>
       </div>
     </div>
 
     <div class="panels">
       <div>
         ${loreHTML()}
+        ${deepHTML()}
         <p class="eyebrow data-eyebrow">Quick notes from the data</p>
         ${panel("doomsday", "In Avengers: Doomsday", c.doomsday)}
         ${panel("deaths", "Deaths: when and how", c.deaths)}
@@ -161,7 +204,7 @@
         ${connectedHTML()}
         <section class="panel">
           <h2>Main appearances</h2>
-          <ol class="appearances">${(c.appearances || []).map((a) => `<li>${M.esc(a)}</li>`).join("")}</ol>
+          <ol class="appearances">${(c.appearances || []).map((a) => `<li>${M.appearanceHTML(a)}</li>`).join("")}</ol>
         </section>
       </aside>
     </div>
@@ -170,6 +213,10 @@
       ${pagerLink(prev, "prev", "← Previous")}
       ${pagerLink(next, "next", "Next →")}
     </nav>`;
+
+  M.observePortraits(page.querySelector(".panels"), (el) => (M.byId.get(el.dataset.imgId) || {}).character || "");
+  const glossUsed = new Set();
+  page.querySelectorAll(".lore").forEach((el) => M.glossify(el, glossUsed));
 
   const portrait = page.querySelector(".portrait");
   M.loadPortrait(portrait, c.character);

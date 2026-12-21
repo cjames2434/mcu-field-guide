@@ -8,15 +8,26 @@ No server or install needed: double-click `index.html` to open it in your browse
 | Path | What it is |
 | --- | --- |
 | `index.html` | Home page: searchable, filterable grid of every character |
-| `character.html` | One page per character, opened as `character.html?id=<id>` |
+| `character.html` | One page per character, opened as `character.html?id=<id>`. 55 key characters also get an "In depth" section |
+| `watch.html` | Movies & Shows: every title in release or story order, watch paths, and "follow one character" (`watch.html?who=<id>`) |
+| `title.html` | One page per movie or show, opened as `title.html?id=<id>`: story, why it matters, cast |
 | `doomsday.html` | The plot of *Avengers: Doomsday*, Battleworld, and who ended up where |
+| `multiverse.html` | The multiverse before Doom, how its last worlds ended, and a diagram of Battleworld |
 | `timeline.html` | Deaths and returns by year, with a chart. `timeline.html?who=<id>` shows one character |
+| `glossary.html` | 92 MCU terms explained, searchable. `glossary.html#<id>` opens one entry |
+| `predictions.html` | Secret Wars predictions to make and compare with friends |
 | `mastersheet.html` | The original spreadsheet, every row and column, as plain tables |
 | `assets/` | Styles and scripts |
 | `data/marvel-characters.json` | The character data (source of truth) |
 | `data/characters.js` | The same data wrapped so browsers can load it from disk |
 | `data/lore/*.js` | The written lore on each character page, in 7 files |
 | `data/doomsday-plot.js` | The written story on the Doomsday page |
+| `data/deep/*.js` | The "In depth" sections on character pages: key moments, relationships, powers, comics, open questions |
+| `data/titles.js` | Every movie and show: release date, phase, story order, and who's in it |
+| `data/title-text/*.js` | The written summary of each movie and show, in 3 files |
+| `data/multiverse.js` | The worlds, places and Battleworld locations on the map page |
+| `data/glossary.js` | The glossary entries. Terms listed under `link` are underlined wherever they appear in the lore |
+| `data/predictions.js` | The prediction questions, and the place to fill in the answers after Secret Wars |
 | `data/Marvel characters after Doomsday.xlsx` | A copy of the original spreadsheet (the Mastersheet's source) |
 | `data/mastersheet.js` | The spreadsheet converted for the Mastersheet page |
 | `tools/update-mastersheet.py` | Rebuilds `data/mastersheet.js` from the spreadsheet |
@@ -60,13 +71,23 @@ To read a copy somewhere else instead, give its path:
 `python tools\update-mastersheet.py "C:\path\to\your sheet.xlsx"`.
 Only the Mastersheet follows the spreadsheet; the other pages read `data/marvel-characters.json`.
 
+### Secret Wars predictions
+
+Picks are saved in each person's own browser, and a share link carries them after the `#`, so
+nothing is ever sent to a server. When *Avengers: Secret Wars* is out, fill in `results` at the
+bottom of `data/predictions.js` (the comments there explain how) and every comparison table
+shows scores. Don't reorder, remove or insert questions, options or characters once people
+have shared links: add new ones only at the end of a list, or old links will read wrong.
+
 ### What updates on its own
 
 The Doomsday page's groups and counts, and most of the timeline, are worked out from the data,
-so they follow your edits. Two parts are written by hand and won't change on their own:
-the story text in `data/doomsday-plot.js`, and the timeline entries for about 20 characters
+so they follow your edits. These parts are written by hand and won't change on their own:
+the story text in `data/doomsday-plot.js`; the timeline entries for about 20 characters
 with tangled histories (faked deaths, comebacks, several versions), listed under `EXPLICIT`
-near the top of `assets/events.js`.
+near the top of `assets/events.js`; the title summaries, in-depth sections and glossary; and
+who stands where on the multiverse map (`data/multiverse.js`), except Earth-616's list and
+Doom's vault, which are worked out from the data.
 
 ---
 A fan-made study guide. Not affiliated with Marvel or Disney.

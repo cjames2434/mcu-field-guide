@@ -255,13 +255,19 @@
 
   const LINK_RE = /\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g;
 
-  // Lore uses two bits of markup: _Film Title_ for italics, and
-  // [[character-id|shown text]] for a link to another character's page.
+  const TITLE_LINK_RE = /\{\{([a-z0-9-]+)\|([^}]+)\}\}/g;
+
+  // Lore uses three bits of markup: _Film Title_ for italics,
+  // [[character-id|shown text]] for a link to another character's page, and
+  // {{title-id|shown text}} for a link to a film or show's page.
   MCU.rich = function (text) {
     return MCU.esc(text)
       .replace(/_([^_]+)_/g, "<em>$1</em>")
       .replace(LINK_RE, (m, id, label) => MCU.byId.has(id)
         ? `<a class="xref" href="character.html?id=${encodeURIComponent(id)}">${label}</a>`
+        : label)
+      .replace(TITLE_LINK_RE, (m, id, label) => MCU.titleById.has(id)
+        ? `<a class="xref" href="title.html?id=${encodeURIComponent(id)}">${label}</a>`
         : label);
   };
 
@@ -278,6 +284,160 @@
     const d = new Date(iso + "T12:00:00");
     if (isNaN(d)) return iso;
     return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  };
+
+  /* ---------- films and shows (data/titles.js) ---------- */
+
+  MCU.TITLES = (window.MCU_TITLES || []).slice().sort((a, b) => a.released.localeCompare(b.released));
+  MCU.titleById = new Map(MCU.TITLES.map((t) => [t.id, t]));
+  MCU.TITLE_GROUPS = window.MCU_TITLE_GROUPS || [];
+  MCU.WATCH_PATHS = window.MCU_WATCH_PATHS || [];
+  MCU.titleText = window.MCU_TITLE_TEXT || {};
+
+  const titleByName = new Map();
+  MCU.TITLES.forEach((t) => {
+    titleByName.set(t.title, t);
+    (t.match || []).forEach((m) => titleByName.set(m, t));
+  });
+  // Longest names first, so "Spider-Man: No Way Home" wins over "Spider-Man".
+  const titleNames = Array.from(titleByName.keys()).sort((a, b) => b.length - a.length);
+
+  // Finds the title a name refers to: exact first, then the longest title it starts with
+  // ("Daredevil: Born Again season 1" -> Daredevil: Born Again).
+  MCU.findTitle = function (name) {
+    const n = String(name || "").trim();
+    if (titleByName.has(n)) return titleByName.get(n);
+    const hit = titleNames.find((k) => n.startsWith(k + " ") || n.startsWith(k + ","));
+    return hit ? titleByName.get(hit) : null;
+  };
+
+  // "Loki (season 1)" -> { t: Loki, note: "season 1" }
+  MCU.parseAppearance = function (raw) {
+    const s = String(raw || "");
+    const i = s.indexOf(" (");
+    const base = (i >= 0 ? s.slice(0, i) : s).trim();
+    let note = i >= 0 ? s.slice(i + 2).replace(/\)\s*\(/g, "; ").replace(/\)\s*$/, "") : "";
+    const t = MCU.findTitle(base);
+    // "Daredevil: Born Again season 2" -> keep "season 2" as the note.
+    if (t && base !== t.title && base.startsWith(t.title)) {
+      const extra = base.slice(t.title.length).replace(/^[\s,]+/, "");
+      if (extra) note = note ? `${extra}; ${note}` : extra;
+    }
+    if (/^\d{4}(–\d{4})?$/.test(note)) note = ""; // "(2002)" only tells films apart
+    return { t, base, note };
+  };
+
+  MCU.titleYear = (t) => t.years || t.released.slice(0, 4);
+
+  MCU.releaseLabel = function (t) {
+    const r = t.released;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(r)) {
+      return new Date(r + "T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    }
+    if (/^\d{4}-\d{2}$/.test(r)) {
+      return new Date(r + "-15T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long" });
+    }
+    return r;
+  };
+
+  MCU.groupOf = (t) => MCU.TITLE_GROUPS.find((g) => g.key === t.group) || null;
+
+  // title id -> [{ c, note }], in the order characters appear in the data.
+  let castIndex = null;
+  MCU.castOf = function (titleId) {
+    if (!castIndex) {
+      castIndex = new Map();
+      MCU.chars.forEach((c) => (c.appearances || []).forEach((a) => {
+        const p = MCU.parseAppearance(a);
+        if (!p.t) return;
+        if (!castIndex.has(p.t.id)) castIndex.set(p.t.id, []);
+        const list = castIndex.get(p.t.id);
+        const same = list.find((x) => x.c === c);
+        if (same) { if (p.note && !same.note.includes(p.note)) same.note = same.note ? `${same.note}; ${p.note}` : p.note; }
+        else list.push({ c, note: p.note });
+      }));
+    }
+    return castIndex.get(titleId) || [];
+  };
+
+  // A link to a title page for one "Main appearances" entry, with its note.
+  MCU.appearanceHTML = function (raw) {
+    const p = MCU.parseAppearance(raw);
+    if (!p.t) return MCU.esc(raw);
+    const label = p.t.title === "Fox X-Men films" || p.t.kind === "Films" ? p.t.title : `${p.t.title} (${MCU.titleYear(p.t)})`;
+    return `<a href="title.html?id=${encodeURIComponent(p.t.id)}">${MCU.esc(label)}</a>${p.note ? ` <small>${MCU.esc(p.note)}</small>` : ""}`;
+  };
+
+  /* ---------- glossary (data/glossary.js) ---------- */
+
+  MCU.GLOSS = window.MCU_GLOSSARY || [];
+  MCU.glossById = new Map(MCU.GLOSS.map((g) => [g.id, g]));
+
+  let glossRe = null;
+  let glossByPhrase = null;
+  function buildGlossIndex() {
+    glossByPhrase = new Map();
+    MCU.GLOSS.forEach((g) => (g.link || []).forEach((p) => glossByPhrase.set(p, g)));
+    const phrases = Array.from(glossByPhrase.keys()).sort((a, b) => b.length - a.length)
+      .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    glossRe = phrases.length ? new RegExp(`(?<![\\w-])(${phrases.join("|")})(?![\\w-])`, "g") : null;
+  }
+
+  // The first sentence of a glossary entry, for link tooltips.
+  MCU.glossShort = function (g) {
+    const first = String((g.def || [""])[0]).replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, "$1")
+      .replace(/\{\{[a-z0-9-]+\|([^}]+)\}\}/g, "$1").replace(/_([^_]+)_/g, "$1");
+    const m = first.match(/^.+?[.!?](?=\s|$)/);
+    return m ? m[0] : first;
+  };
+
+  // Links the first mention of each glossary term inside `root` to its entry.
+  // `used` (a Set of term ids) can be shared between calls so a term is only linked once per page.
+  MCU.glossify = function (root, used) {
+    if (!root || !MCU.GLOSS.length) return used;
+    if (!glossRe) buildGlossIndex();
+    if (!glossRe) return used;
+    used = used || new Set();
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement && n.parentElement.closest("a, em, i, cite, h1, h2, h3, h4, button, label, .no-gloss"))
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const text = node.nodeValue;
+      glossRe.lastIndex = 0;
+      let m;
+      let last = 0;
+      let frag = null;
+      while ((m = glossRe.exec(text))) {
+        const g = glossByPhrase.get(m[1]);
+        if (!g || used.has(g.id)) continue;
+        used.add(g.id);
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const a = document.createElement("a");
+        a.className = "gloss";
+        a.href = `glossary.html#${g.id}`;
+        a.title = MCU.glossShort(g);
+        a.textContent = m[1];
+        frag.appendChild(a);
+        last = m.index + m[1].length;
+      }
+      if (frag) {
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+    return used;
+  };
+
+  /* ---------- small shared pieces ---------- */
+
+  // Round face + name chip linking to a character page.
+  MCU.faceHTML = function (c, extraClass) {
+    return `<a class="face${extraClass ? " " + extraClass : ""}" href="character.html?id=${encodeURIComponent(c.id)}" title="${MCU.esc(c.character)}">
+      ${MCU.portraitHTML(c, { hint: false })}<span>${MCU.esc(MCU.shortName(c))}</span></a>`;
   };
 })();
 
