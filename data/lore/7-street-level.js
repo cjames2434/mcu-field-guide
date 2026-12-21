@@ -61,7 +61,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "mac-gargan-scorpion": {
     who: `Mac Gargan is a criminal with a grudge against Spider-Man, known in the comics as the Scorpion.`,
     story: [
-      `He's a buyer of the Vulture's weapons in _Spider-Man: Homecoming_ (2017) and, in the mid-credits scene, tries to learn Spider-Man's identity from [[adrian-toomes-vulture|Toomes]] in prison. He returns in _Spider-Man: Brand New Day_ (2026) and is arrested with the other villains at the end.`,
+      `He's a buyer of the Vulture's weapons in _Spider-Man: Homecoming_ (2017) and, in the mid-credits scene, tries to learn Spider-Man's identity from [[adrian-toomes-vulture|Toomes]] in prison. He returns in _Spider-Man: Brand New Day_ (2026), breaking out of a prison transfer before Peter beats him.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -77,7 +77,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "jean-grey-mcu": {
     who: `This Jean Grey is the MCU's own Jean, a young mutant with powerful telepathy, played by Sadie Sink.`,
     story: [
-      `She first appears in _Spider-Man: Brand New Day_ (2026). Her mind control turns [[bruce-banner-hulk|Bruce Banner]] into the Savage Hulk, and her sister, [[sara-grey|Sara]], had died from Damage Control's experiments. At the end she escapes on a bus heading upstate.`,
+      `She first appears in _Spider-Man: Brand New Day_ (2026). Her sister, [[sara-grey|Sara]], another telepath, was kidnapped by Damage Control, and Jean learns she died in their custody. Jean takes over [[bruce-banner-hulk|Bruce Banner]]'s mind and attacks Damage Control's headquarters with him as the Hulk. At the end she leaves the city.`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown. She's separate from Famke Janssen's [[other-fox-x-men-jean-grey-storm-rogue-etc|Jean Grey]] of the Fox films.`,
   },
@@ -85,7 +85,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "sara-grey": {
     who: `Sara Grey is Jean Grey's sister, whose death is part of Jean's backstory.`,
     story: [
-      `She died before _Spider-Man: Brand New Day_ (2026), from Damage Control's experiments, a loss that shapes [[jean-grey-mcu|Jean]].`,
+      `Damage Control kidnapped her, and in _Spider-Man: Brand New Day_ (2026) [[jean-grey-mcu|Jean]] learns she died in their custody.`,
     ],
     doomsday: `She died before Doomsday.`,
   },
@@ -93,15 +93,15 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "frank-castle-punisher": {
     who: `Frank Castle is the Punisher, a former Marine who wages a one-man war on criminals after his family was murdered.`,
     story: [
-      `Jon Bernthal first played him in Netflix's _Daredevil_ and _The Punisher_. He returns in _Daredevil: Born Again_ (2025 and 2026) and the special _The Punisher: One Last Kill_. In _Spider-Man: Brand New Day_ (2026) he accidentally shoots [[peter-parker-spider-man-tom-holland|Peter Parker]], then gets him to a hospital.`,
+      `Jon Bernthal first played him in Netflix's _Daredevil_ and _The Punisher_. He returns in _Daredevil: Born Again_ season 1 (2025) and the special _The Punisher: One Last Kill_ (2026). In _Spider-Man: Brand New Day_ (2026) he's shooting at [[jean-grey-mcu|Jean Grey]] when [[peter-parker-spider-man-tom-holland|Peter Parker]] takes the bullet for her, and Peter wakes up in a hospital with a remorseful Frank beside him.`,
     ],
-    doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown, and Bernthal has said he's not in _Secret Wars_.`,
+    doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown. Marvel hasn't announced him for _Secret Wars_, though he's rumored for it.`,
   },
 
   "matt-murdock-daredevil": {
     who: `Matt Murdock is Daredevil, a blind lawyer from Hell's Kitchen whose other senses work like radar.`,
     story: [
-      `Charlie Cox played him in Netflix's _Daredevil_ and _The Defenders_, and brought him into the MCU with a cameo as Peter's lawyer in _Spider-Man: No Way Home_ (2021), then in _She-Hulk_ and _Echo_. In _Daredevil: Born Again_ (2025) his partner [[foggy-nelson|Foggy]] is killed and his old enemy [[wilson-fisk-kingpin|Wilson Fisk]] becomes mayor of New York. By the end of season 2 (2026) he has revealed he's Daredevil at a televised trial and been arrested.`,
+      `Charlie Cox played him in Netflix's _Daredevil_ and _The Defenders_, and brought him into the MCU with a cameo as Peter's lawyer in _Spider-Man: No Way Home_ (2021), then in _She-Hulk_ and _Echo_. In _Daredevil: Born Again_ (2025) his partner [[foggy-nelson|Foggy]] is killed and his old enemy [[wilson-fisk-kingpin|Wilson Fisk]] becomes mayor of New York. By the end of season 2 (2026) he has revealed in court that he's Daredevil and been sent to prison.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -109,7 +109,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "wilson-fisk-kingpin": {
     who: `Wilson Fisk is the Kingpin, a ruthless crime boss who became mayor of New York.`,
     story: [
-      `Vincent D'Onofrio's Fisk is revealed as the boss behind the Tracksuit Mafia in _Hawkeye_ (2021), where his adopted "niece" [[maya-lopez-echo|Maya Lopez]] turns on him, and he returns in _Echo_ (2024). In _Daredevil: Born Again_ (2025) he wins the mayor's office and uses it to crush vigilantes. In the season 2 finale (2026) [[benjamin-poindexter-bullseye|Bullseye]] targets him.`,
+      `Vincent D'Onofrio's Fisk is revealed as the boss behind the Tracksuit Mafia in _Hawkeye_ (2021), where his adopted "niece" [[maya-lopez-echo|Maya Lopez]] turns on him, and he returns in _Echo_ (2024). In _Daredevil: Born Again_ (2025) he wins the mayor's office and uses it to crush vigilantes. In the season 2 finale (2026) [[benjamin-poindexter-bullseye|Bullseye]] tries to shoot him, and Fisk takes a deal to leave New York.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -119,13 +119,13 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `In _Daredevil: Born Again_ (2025) she runs Fisk's criminal business while he plays mayor. In season 2 (2026) she's hit by a glass shard during [[benjamin-poindexter-bullseye|Bullseye]]'s attack and flatlines at the end of episode 5.`,
     ],
-    doomsday: `She died before Doomsday, though some think the show could still fake it.`,
+    doomsday: `She died before Doomsday.`,
   },
 
   "foggy-nelson": {
     who: `Foggy Nelson was Matt Murdock's best friend and law partner.`,
     story: [
-      `He's Matt's heart and conscience in Netflix's _Daredevil_. In the first episode of _Daredevil: Born Again_ (2025) [[benjamin-poindexter-bullseye|Bullseye]] shoots him dead, which sets Matt's story in motion. He appears in flashbacks in season 2.`,
+      `He's Matt's heart and conscience in Netflix's _Daredevil_. In the first episode of _Daredevil: Born Again_ (2025) [[benjamin-poindexter-bullseye|Bullseye]] shoots him dead, which sets Matt's story in motion. Elden Henson plays Foggy again in season 2 (2026).`,
     ],
     doomsday: `He died before Doomsday.`,
   },
@@ -157,7 +157,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "daniel-blake": {
     who: `Daniel Blake was a young aide in Mayor Fisk's administration.`,
     story: [
-      `He works for [[wilson-fisk-kingpin|Fisk]] in _Daredevil: Born Again_ (2025). In season 2 (2026) he dies in episode 7 saving the journalist BB Urich.`,
+      `He works for [[wilson-fisk-kingpin|Fisk]] in _Daredevil: Born Again_ (2025). In season 2 (2026) he lets the journalist BB Urich escape, and in episode 7 Fisk's enforcer Buck Cashman tortures and kills him when he won't say where she is.`,
     ],
     doomsday: `He died before Doomsday.`,
   },
@@ -207,7 +207,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `In _Loki_ season 1 (2021) she's the variant the TVA is hunting. She and [[loki-2012-variant-god-of-stories|Loki]] fall for each other, reach the end of time, and she kills [[kang-he-who-remains-variants|He Who Remains]], breaking the timeline open. In season 2 (2023) she tries to live a normal life, working at a fast-food restaurant in 1982 Oklahoma, before being pulled back in.`,
     ],
-    doomsday: `She isn't in the film. By the time it starts, [[victor-von-doom-doctor-doom|Doom]] has killed Loki and most of the TVA, and her fate isn't mentioned.`,
+    doomsday: `She isn't in the film. By the time it starts, [[victor-von-doom-doctor-doom|Doom]] has killed Loki, most of the TVA is dead, and her fate isn't mentioned.`,
   },
 
   "ouroboros-o-b": {
@@ -215,7 +215,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `In _Loki_ season 2 (2023) he helps [[loki-2012-variant-god-of-stories|Loki]] and [[mobius-m-mobius|Mobius]] understand Loki's time-slipping and tries to save the Temporal Loom. Loki also meets O.B.'s human variant, a science-fiction writer.`,
     ],
-    doomsday: `He isn't in the film. Most of the TVA was killed on [[victor-von-doom-doctor-doom|Doom]]'s orders, but his death isn't confirmed.`,
+    doomsday: `He isn't in the film. Most of the TVA is killed off-screen, but his death isn't confirmed.`,
   },
 
   "galactus": {

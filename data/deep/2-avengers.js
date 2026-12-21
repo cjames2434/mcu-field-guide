@@ -8,7 +8,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["thor-ragnarok", `Loses Mjolnir and an eye to Hela, and learns his power was always his own.`],
       ["avengers-infinity-war", `Forges Stormbreaker, then hits Thanos in the chest instead of the head, and Thanos snaps.`],
       ["thor-love-and-thunder", `Loses Jane, and takes in Gorr's daughter, Love.`],
-      ["avengers-doomsday", `Unleashes the Odinforce, beats Doom and tears off his mask. Seeing Tony's face, he hesitates, and Doom blasts him through the chest. His body is sent to Valhalla.`],
+      ["avengers-doomsday", `Unleashes the Odinforce, nearly defeats Doom and tears off his mask. Seeing Tony's face, he hesitates, and Doom blasts him through the chest. His body is sent to Valhalla.`],
     ],
     bonds: [
       ["loki-original", `His adopted brother, killed by Thanos in front of him.`],
@@ -33,7 +33,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     bonds: [
       ["sylvie", `Another Loki, whom he loved. She killed He Who Remains and broke the timeline open.`],
-      ["mobius-m-mobius", `His friend at the TVA, also killed on Doom's orders.`],
+      ["mobius-m-mobius", `His friend at the TVA, killed off-screen before the film starts.`],
       ["loki-original", `The Loki who lived out the films' story and died in _Infinity War_. This one split off in 2012.`],
       ["james-rogers", `The World Heart torn from Loki absorbed James.`],
       ["victor-von-doom-doctor-doom", `Killed him to take the heart of the multiverse.`],
@@ -49,7 +49,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "mobius-m-mobius": {
     moments: [
       ["loki", `Recruits Loki to hunt Sylvie, becomes his friend, and learns the TVA's agents are variants whose real lives were taken from them. In season 2 he looks in on his own life on Earth as a man called Don, and chooses not to step in.`],
-      ["avengers-doomsday", `Killed off-screen with most of the TVA, on Doom's orders.`],
+      ["avengers-doomsday", `Killed off-screen with most of the TVA. The "Mobius" Thor and Steve meet is one of Doom's witches in disguise.`],
     ],
     bonds: [
       ["loki-2012-variant-god-of-stories", `His friend, whose fate at the end of time Mobius couldn't share.`],
@@ -69,7 +69,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["captain-america-civil-war", `Turns giant at the airport fight on Steve's side, and ends up under house arrest.`],
       ["avengers-endgame", `Gets out of the Quantum Realm after five years and comes up with the time heist.`],
       ["ant-man-and-the-wasp-quantumania", `Fights Kang to get Cassie home.`],
-      ["avengers-doomsday", `Works the cannon on Earth-828 with Johnny Storm and Red Guardian, shrinks inside it to stop Doom's sabotage, gives Cassie the family sponge-cake recipe over the phone, and dies when it blows.`],
+      ["avengers-doomsday", `Works the cannon on Earth-828 with Johnny Storm and Red Guardian, shrinks inside it to destroy it after Doom takes it over, gives Cassie the family sponge-cake recipe over the phone, and dies when it blows.`],
     ],
     bonds: [
       ["cassie-lang", `His daughter, and the reason for everything he does.`],
@@ -110,7 +110,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["avengers-endgame", `Comes through the portal first, "On your left," and later receives the shield.`],
       ["the-falcon-and-the-winter-soldier", `Gives up the shield, then takes it back, and becomes Captain America.`],
       ["captain-america-brave-new-world", `Talks down the Red Hulk, President Ross, in his first film as Cap.`],
-      ["avengers-doomsday", `Leads the new Avengers and a frontal attack on Doom's tower in Latveria. Doom sends the whole team away through portals, and Sam ends up frozen in his vault.`],
+      ["avengers-doomsday", `Leads the Avengers and a frontal attack on Doom's tower in Latveria. Doom sends the whole team away through portals, and Sam ends up frozen in his vault.`],
     ],
     bonds: [
       ["steve-rogers", `Steve chose him to carry the shield.`],
@@ -164,11 +164,11 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["black-panther", `Wakanda's young head of technology, who builds her brother's suits.`],
       ["avengers-infinity-war", `Tries to remove the Mind Stone from Vision without killing him, and runs out of time.`],
       ["black-panther-wakanda-forever", `Remakes the heart-shaped herb, becomes Black Panther, beats Namor and spares him.`],
-      ["avengers-doomsday", `She and Namor sink her team's cannon so it explodes underwater. Then she joins Sam's attack on Latveria, and ends up in Doom's vault.`],
+      ["avengers-doomsday", `Joins Sam's attack on Latveria, and ends up in Doom's vault.`],
     ],
     bonds: [
       ["t-challa-black-panther", `Her brother, whose death she couldn't prevent.`],
-      ["namor", `Her enemy turned uneasy ally, beside her at the cannon.`],
+      ["namor", `Her enemy turned uneasy ally, who fights Doom too.`],
       ["m-baku", `Her ally, also frozen in the vault.`],
       ["toussaint-t-challa-ii", `Her nephew, T'Challa's son.`],
     ],
@@ -181,10 +181,10 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["black-panther", `Challenges T'Challa for the throne and loses, then saves him and brings the Jabari into battle.`],
       ["avengers-infinity-war", `Fights beside the Avengers in Wakanda.`],
       ["black-panther-wakanda-forever", `Stands with Shuri against Namor.`],
-      ["avengers-doomsday", `On the cannon teams, and ends up in Doom's vault.`],
+      ["avengers-doomsday", `Fights Doom, and ends up in his vault.`],
     ],
     bonds: [
-      ["shuri-black-panther", `His queen's sister turned queen, and an ally.`],
+      ["shuri-black-panther", `His old king's sister, now Black Panther, and an ally.`],
       ["t-challa-black-panther", `His rival, then his friend.`],
     ],
     powers: `No powers: a great warrior and the leader of the Jabari tribe.`,
@@ -194,7 +194,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "namor": {
     moments: [
       ["black-panther-wakanda-forever", `Rises from the ocean to protect Talokan, causes Ramonda's death, and yields to Shuri.`],
-      ["avengers-doomsday", `Helps Shuri sink her cannon underwater and helps hold the worlds apart, but can't stop the collision. His fate isn't shown.`],
+      ["avengers-doomsday", `With Sue Storm, destroys the Earth-616 cannon after Doom takes it over, but can't stop the collision. His fate isn't shown.`],
     ],
     bonds: [
       ["shuri-black-panther", `The Black Panther who beat him and chose mercy, making them allies.`],
@@ -202,9 +202,9 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["riri-williams-ironheart", `Wanted her dead for building the vibranium detector.`],
     ],
     powers: `Flight on winged ankles, great strength, the ability to live underwater, and a very long life: he was born in the 1500s.`,
-    comics: `Created by Bill Everett in _Marvel Comics_ #1 (1939), one of Marvel's very first characters. In the comics leading up to _Secret Wars_ (2015), Namor joined a group willing to destroy other Earths to save their own as the universes collided.`,
+    comics: `Created by Bill Everett in 1939, first in _Motion Picture Funnies Weekly_ #1 and then _Marvel Comics_ #1, which makes him one of Marvel's very first characters. In the comics leading up to _Secret Wars_ (2015), Namor joined a group willing to destroy other Earths to save their own as the universes collided.`,
     questions: [
-      `He fought to keep the worlds apart. Did he survive beneath the oceans of the fused world?`,
+      `His fate isn't shown. Did he survive beneath the oceans of the fused world?`,
     ],
   },
 
@@ -266,7 +266,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["the-avengers", `"That's my secret, Captain: I'm always angry."`],
       ["thor-ragnarok", `Found as a gladiator on Sakaar, the Hulk for two years straight.`],
       ["avengers-endgame", `Merges brain and brawn into Smart Hulk, then wears the gauntlet to bring everyone back.`],
-      ["spider-man-brand-new-day", `Jean Grey's mind control turns him into the Savage Hulk. He's last seen on a stretcher.`],
+      ["spider-man-brand-new-day", `Jean Grey takes over his mind and uses him as the Hulk against Damage Control, until Peter calms him down.`],
       ["avengers-doomsday", `Frozen in Doom's vault.`],
     ],
     bonds: [
@@ -364,7 +364,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["avengers-infinity-war", `"Mr. Stark, I don't feel so good." Turns to dust on Titan.`],
       ["spider-man-far-from-home", `Mysterio frames him and reveals his name to the world.`],
       ["spider-man-no-way-home", `Loses Aunt May, then has the whole world, MJ and Ned included, forget Peter Parker.`],
-      ["spider-man-brand-new-day", `Shot by Frank Castle by accident, he wakes from a coma. The post-credits scene tracks him "off-planet."`],
+      ["spider-man-brand-new-day", `Critically wounded shielding Jean Grey from Frank Castle's shot, he wakes up in a hospital. The post-credits scene shows his signal leaving Earth.`],
       ["avengers-doomsday", `Frozen in Doom's vault.`],
     ],
     bonds: [
@@ -377,7 +377,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     powers: `Spider strength and agility, wall-crawling, his "Peter tingle" warning sense, and web-shooters. Since _No Way Home_ he's worn a homemade suit.`,
     comics: `Created by Stan Lee and Steve Ditko in _Amazing Fantasy_ #15 (1962). On Battleworld in the first _Secret Wars_ (1984), Peter picks up a new black costume, which turns out to be the alien symbiote that later becomes Venom.`,
     questions: [
-      `Does the "off-planet" signal from _Brand New Day_ explain how Doom got him?`,
+      `Does the signal leaving Earth in _Brand New Day_ explain how Doom got him?`,
       `Everyone forgot Peter Parker. Will anyone on Battleworld remember him?`,
     ],
   },
@@ -429,7 +429,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["wanda-maximoff-scarlet-witch", `The love of his life.`],
       ["ultron", `His "father," whom he destroyed, and secretly kept alive.`],
       ["billy-maximoff-wiccan", `One of the twins he raised in Westview.`],
-      ["jocasta", `Killed in _VisionQuest_, her mind saved by Ultron.`],
+      ["jocasta", `Killed in _VisionQuest_; Ultron keeps her data drive.`],
     ],
     powers: `A synthetic body that can change its density, pass through walls and fly. He used to carry the Mind Stone.`,
     comics: `Created by Roy Thomas and John Buscema in _Avengers_ #57 (1968), built by Ultron. He married Wanda, and their sons, Billy and Tommy, were born in the 1980s comics.`,

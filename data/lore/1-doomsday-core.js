@@ -7,7 +7,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `Doom's first appearance is the mid-credits scene of _The Fantastic Four: First Steps_ (2025), where he turns up on the Fantastic Four's Earth-828 with his face hidden. Marvel had announced Robert Downey Jr. in the role at San Diego Comic-Con in 2024, handing Doom the big-villain spot the saga had first built around [[kang-he-who-remains-variants|Kang]].`,
       `Doomsday reveals what drives him. He lost his wife and son, [[valeria-malachi-von-doom|Valeria and Malachi]], when [[steve-rogers|Steve Rogers]]' jump between realities blew up one of his experiments, and he has blamed Steve ever since.`,
     ],
-    doomsday: `He is the film's villain, and he wins. He kills [[loki-2012-variant-god-of-stories|Loki]] at the end of time to take the World Heart, works with [[reed-richards-mister-fantastic|Reed Richards]] on the heroes' cannons while secretly sabotaging them, and uses the collision of Earth-616 and Earth-828, powered by the sacrifice of Steve's son [[james-rogers|James]], to end the multiverse and build Battleworld, which he rules as God Emperor. When [[thor-odinson|Thor]] tears off his mask, he has Tony Stark's face; he says he has killed many Tony variants, and then he kills Thor. Marvel has confirmed him for _Avengers: Secret Wars_ (2027).`,
+    doomsday: `He is the film's villain, and he wins. He kills [[loki-2012-variant-god-of-stories|Loki]] at the end of time to take the World Heart, helps [[reed-richards-mister-fantastic|Reed Richards]] build the heroes' cannons and then takes control of them, and uses the collision of Earth-616 and Earth-828, powered by the sacrifice of Steve's son [[james-rogers|James]], to end the multiverse and build Battleworld, which he rules as God Emperor. When [[thor-odinson|Thor]] tears off his mask, he has Tony Stark's face; he says he has killed many Tony variants, and then he kills Thor. Marvel has confirmed him for _Avengers: Secret Wars_ (2027).`,
   },
 
   "steve-rogers": {
@@ -16,7 +16,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `In _Captain America: The First Avenger_ (2011) the super-soldier serum turns Steve into Captain America. He fights HYDRA and the [[red-skull|Red Skull]], loses his best friend [[bucky-barnes-winter-soldier|Bucky]], and crashes HYDRA's bomber into the Arctic, leaving [[peggy-carter|Peggy Carter]] behind. He wakes up nearly 70 years later and leads the team in _The Avengers_ (2012).`,
       `_The Winter Soldier_ (2014) reveals HYDRA hiding inside S.H.I.E.L.D. and Bucky alive as a brainwashed assassin. Protecting Bucky splits the Avengers in _Civil War_ (2016) and turns [[tony-stark-iron-man-main-mcu|Tony Stark]] against him. He fights Thanos in _Infinity War_ and _Endgame_ (2019), where he proves worthy of Mjolnir. After returning the Infinity Stones he stays in the past to live with Peggy, and comes back as an old man to hand the shield to [[sam-wilson-captain-america|Sam Wilson]].`,
     ],
-    doomsday: `Doomsday shows the life he chose: Steve living with Peggy and their son [[james-rogers|James]] in another branch of reality. [[victor-von-doom-doctor-doom|Doom]] blames Steve's jump between realities for the explosion that killed his family, and takes revenge by sacrificing James to power Battleworld while leaving Steve alive and remembering, forced to fight in the arena pits as the gladiator 'Nomad'. In the final act he can no longer lift Mjolnir. He and the newly arrived [[tony-stark-variant-stark-solutions|'Stark Solutions' Tony]] are the only two people on Battleworld who remember the old reality, and Chris Evans has confirmed he's in _Secret Wars_.`,
+    doomsday: `Doomsday shows the life he chose: Steve living with Peggy and their son [[james-rogers|James]] on Earth-828, where a Loki variant had brought Steve and Peggy from Earth-616 to hide them from the TVA. [[victor-von-doom-doctor-doom|Doom]] blames Steve's jump between realities for the explosion that killed his family, and takes revenge by sacrificing James to power Battleworld while leaving Steve alive, forced to fight in the arena pits as the gladiator 'Nomad'. In the final act he can no longer lift Mjolnir. Recaps say he still remembers the old reality, the newly arrived [[tony-stark-variant-stark-solutions|'Stark Solutions' Tony]] comes from outside it, and Chris Evans has confirmed he's in _Secret Wars_.`,
   },
 
   "tony-stark-iron-man-main-mcu": {
@@ -33,7 +33,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `He has no history on screen yet. Everything known comes from a single scene: an escape pod marked 'Stark Solutions' crash-lands on Battleworld, and the Tony inside opens his eyes.`,
     ],
-    doomsday: `He arrives after [[victor-von-doom-doctor-doom|Doom]] has already won, and he's free of Doom's control. He and [[steve-rogers|Steve Rogers]] are the only two people on Battleworld who remember what existed before Doom, which sets him up as a key to undoing Battleworld in _Secret Wars_. He's the film's second Tony variant, after Doom himself.`,
+    doomsday: `He arrives after [[victor-von-doom-doctor-doom|Doom]] has already won, and he's free of Doom's control. He's a Tony from Earth-1438 who escaped an incursion, so he comes from outside the reality Doom rewrote, which sets him up as a key to undoing Battleworld in _Secret Wars_. He's the film's second Tony variant, after Doom himself.`,
   },
 
   "peggy-carter": {
@@ -42,7 +42,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `In _Captain America: The First Avenger_ (2011) she helps turn [[steve-rogers|Steve]] into a soldier and loses him when his plane goes into the ice. Her post-war years are told in the _Agent Carter_ series, and she becomes one of S.H.I.E.L.D.'s founders alongside [[howard-stark|Howard Stark]]; a flashback in _Ant-Man_ shows her as a S.H.I.E.L.D. leader when [[hank-pym|Hank Pym]] quits.`,
       `In _The Winter Soldier_ (2014) an elderly Peggy, living with dementia, is visited by Steve. She dies of old age in 2016, and her funeral is in _Civil War_. _Endgame_ (2019) gives her a second chance: Steve stays in the past and finally has his dance with her. Another reality's Peggy became [[captain-carter-earth-838-peggy|Captain Carter]] instead.`,
     ],
-    doomsday: `The Peggy in Doomsday comes from the branch of reality where Steve stayed with her. She has been living with Steve and their son [[james-rogers|James]], whom [[victor-von-doom-doctor-doom|Doom]] sacrifices to power the World Heart. She ends up among the heroes Doom preserves in his vault; her role on Battleworld isn't shown. She's alive inside Doom's collection, so she can be freed, and her _Secret Wars_ return has been reported.`,
+    doomsday: `The Peggy in Doomsday is the one Steve stayed with in the past; a Loki variant later brought the two of them from Earth-616 to Earth-828 to hide them from the TVA. She has been living with Steve and their son [[james-rogers|James]], whom [[victor-von-doom-doctor-doom|Doom]] sacrifices to power the World Heart. She ends up among the heroes Doom preserves in his vault; her role on Battleworld isn't shown. She's alive inside Doom's collection, so she can be freed, and her _Secret Wars_ return has been reported.`,
   },
 
   "james-rogers": {
@@ -59,7 +59,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `Banished to Earth in _Thor_ (2011), he learns humility, falls for [[jane-foster-mighty-thor|Jane Foster]] and earns back his hammer, Mjolnir. He fights his brother [[loki-original|Loki]] in _The Avengers_, loses his mother [[frigga|Frigga]] in _The Dark World_ (2013), and in _Ragnarok_ (2017) loses his father, his hammer, an eye and his home as his sister [[hela|Hela]] rises and Asgard is destroyed.`,
       `Thanos kills half of the Asgardian refugees, and Loki, at the start of _Infinity War_ (2018). Thor forges the axe Stormbreaker but fails to stop the snap, spends much of _Endgame_ broken by guilt, then fights in the final battle, hands New Asgard to [[valkyrie|Valkyrie]] and leaves with the Guardians of the Galaxy. In _Love and Thunder_ (2022) he faces [[gorr-the-god-butcher|Gorr the God Butcher]], loses Jane again, and adopts Gorr's daughter [[love-gorr-s-daughter|Love]].`,
     ],
-    doomsday: `Thor is one of Doomsday's biggest losses. He fights Doom's Sentinels with [[shang-chi|Shang-Chi]] and the mutants, then unleashes the Odinforce, beats [[victor-von-doom-doctor-doom|Doom]] and tears off his mask. He hesitates when he sees Tony Stark's face, and Doom blasts him through the chest. His body is sent to Valhalla, the afterlife where Jane and [[heimdall|Heimdall]] already are. The film plays his death straight, but a god with a known afterlife has a possible way back, and he's rumored for _Secret Wars_.`,
+    doomsday: `Thor is one of Doomsday's biggest losses. He fights Doom's Sentinels with [[shang-chi|Shang-Chi]] and the mutants, then unleashes the Odinforce, nearly defeats [[victor-von-doom-doctor-doom|Doom]] and tears off his mask. He hesitates when he sees Tony Stark's face, and Doom blasts him through the chest. His body is sent to Valhalla, the afterlife where Jane and [[heimdall|Heimdall]] already are. The film plays his death straight, but a god with a known afterlife has a possible way back, and he's rumored for _Secret Wars_.`,
   },
 
   "loki-2012-variant-god-of-stories": {
@@ -76,7 +76,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `In _Loki_ season 1 (2021) he recruits the captured [[loki-2012-variant-god-of-stories|Loki]] to hunt [[sylvie|Sylvie]] and becomes Loki's closest friend. He learns that he, like every TVA agent, is a variant taken from his own timeline with his memories wiped. In season 2 (2023) he helps Loki try to save the TVA, and at the end he watches from a distance the life his variant, Don, leads on Earth.`,
     ],
-    doomsday: `Mobius is one of the TVA agents killed off-screen on [[victor-von-doom-doctor-doom|Doom]]'s orders, a sign of how thoroughly Doom clears his path to the end of time and to Loki. Because TVA agents are variants pulled from timelines, other versions of him, like Don, could still exist.`,
+    doomsday: `Mobius is one of the TVA agents killed off-screen before the film starts. The "Mobius" Thor and Steve meet at the TVA is one of [[doom-s-witches|Doom's witches]] in disguise, and Thor kills her. Because TVA agents are variants pulled from timelines, other versions of him, like Don, could still exist.`,
   },
 
   "hunter-b-15-verity-willis": {
@@ -84,7 +84,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `In _Loki_ season 1 (2021) she's a loyal TVA hunter until [[sylvie|Sylvie]] shows her a memory of the life she had before the TVA took her. She turns against the TVA's lies, and in season 2 (2023) she meets her own variant on Earth and fights to keep the TVA working for the good of the timelines. She turns up again in _Deadpool & Wolverine_ (2024) when the TVA reins in a rogue agent's scheme.`,
     ],
-    doomsday: `She isn't in Doomsday, and her fate is unknown. The film has most of the TVA killed on [[victor-von-doom-doctor-doom|Doom]]'s orders, but no death is confirmed for her.`,
+    doomsday: `She isn't in Doomsday, and her fate is unknown. Most of the TVA is killed off-screen before the film starts, but no death is confirmed for her.`,
   },
 
   "scott-lang-ant-man": {
@@ -93,7 +93,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `[[hank-pym|Hank Pym]] picks Scott as his successor in _Ant-Man_ (2015). He sides with Steve in _Civil War_, spends the next years under house arrest, and in _Ant-Man and the Wasp_ (2018) helps [[hope-van-dyne-wasp|Hope]] and Hank rescue [[janet-van-dyne|Janet]] from the Quantum Realm. He's trapped there during the snap, and when he gets out five years later in _Endgame_ (2019), his idea of using the Quantum Realm for time travel leads to the time heist.`,
       `In _Quantumania_ (2023) a device built by his daughter [[cassie-lang|Cassie]] pulls the family into the Quantum Realm, where they defeat [[kang-he-who-remains-variants|Kang the Conqueror]].`,
     ],
-    doomsday: `Scott dies saving the plan. He shrinks down inside the Fantastic Four world's cannon to stop [[victor-von-doom-doctor-doom|Doom]]'s sabotage, calls Cassie to finally give her the family sponge-cake recipe, and is killed when the cannon blows. Fans point out that he was tiny when it exploded and has survived the Quantum Realm before, but the film doesn't set up a return.`,
+    doomsday: `Scott dies saving the plan. He shrinks down inside the Fantastic Four world's cannon to destroy it after [[victor-von-doom-doctor-doom|Doom]] takes control of it, calls Cassie to finally give her the family sponge-cake recipe, and is killed when the cannon blows. Fans point out that he was tiny when it exploded and has survived the Quantum Realm before, but the film doesn't set up a return.`,
   },
 
   "cassie-lang": {
@@ -110,7 +110,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `He meets [[steve-rogers|Steve]] on a morning run in _The Winter Soldier_ (2014) and joins the fight against HYDRA in his wing suit. He sides with Steve in _Civil War_, is turned to dust in the snap, and returns in _Endgame_ (2019), where an old Steve hands him the shield.`,
       `In _The Falcon and the Winter Soldier_ (2021) he first gives the shield up, watches it go to [[john-walker-u-s-agent|John Walker]], and learns how America treated [[isaiah-bradley|Isaiah Bradley]], a Black super-soldier it locked away, before he takes up the role himself. In _Captain America: Brave New World_ (2025) President [[thaddeus-thunderbolt-ross-red-hulk|Thaddeus Ross]] asks him to rebuild the Avengers, and he ends up stopping Ross when he turns into the Red Hulk.`,
     ],
-    doomsday: `Sam leads the new Avengers into Doomsday, including a frontal attack on Doom's tower in Latveria. [[victor-von-doom-doctor-doom|Doom]] scatters the team through portals, and Sam ends up preserved in Doom's vault. He's alive inside Doom's collection, and his _Secret Wars_ return has been reported.`,
+    doomsday: `Sam leads the Avengers in Doomsday, including a frontal attack on Doom's tower in Latveria. [[victor-von-doom-doctor-doom|Doom]] scatters the team through portals, and Sam ends up preserved in Doom's vault. He's alive inside Doom's collection, and his _Secret Wars_ return has been reported.`,
   },
 
   "joaquin-torres-falcon": {
@@ -136,7 +136,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `In _Black Panther_ (2018) she runs Wakanda's labs and builds the suits for her brother [[t-challa-black-panther|T'Challa]]. She's turned to dust in _Infinity War_ and restored in _Endgame_.`,
       `In _Black Panther: Wakanda Forever_ (2022) T'Challa dies of an illness she couldn't cure, and her mother [[ramonda|Ramonda]] is killed in the war with [[namor|Namor]]'s kingdom, Talokan. Shuri recreates the heart-shaped herb, becomes the Black Panther, beats Namor and chooses to spare him, making an uneasy peace.`,
     ],
-    doomsday: `Shuri fights in Doomsday as Wakanda's Black Panther. With Namor she sinks her team's cannon so it explodes underwater, then joins the attack on Doom's tower and ends up preserved in [[victor-von-doom-doctor-doom|Doom]]'s vault. Letitia Wright has confirmed she's in _Secret Wars_.`,
+    doomsday: `Shuri fights in Doomsday as Wakanda's Black Panther. She joins Sam's attack on Doom's tower and ends up preserved in [[victor-von-doom-doctor-doom|Doom]]'s vault. Letitia Wright has confirmed she's in _Secret Wars_.`,
   },
 
   "m-baku": {
@@ -144,7 +144,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `He challenges [[t-challa-black-panther|T'Challa]] for the throne in _Black Panther_ (2018) and loses, then saves T'Challa's life and brings the Jabari into the fight against [[erik-killmonger|Killmonger]]. He fights Thanos's armies in _Infinity War_ and _Endgame_, and in _Wakanda Forever_ (2022) stands with [[shuri-black-panther|Shuri]] in the war with Talokan.`,
     ],
-    doomsday: `He's on the cannon teams in Doomsday and ends up preserved in [[victor-von-doom-doctor-doom|Doom]]'s vault. Alive inside Doom's collection, he's rumored for _Secret Wars_.`,
+    doomsday: `He fights in Doomsday and ends up preserved in [[victor-von-doom-doctor-doom|Doom]]'s vault. Alive inside Doom's collection, he's rumored for _Secret Wars_.`,
   },
 
   "namor": {
@@ -152,7 +152,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `He was born in the 1500s to a people who escaped Spanish colonizers by taking a vibranium-laced plant that let them live underwater. In _Black Panther: Wakanda Forever_ (2022) a vibranium-detecting machine built by [[riri-williams-ironheart|Riri Williams]] threatens Talokan's secrecy. Namor demands Wakanda hand her over, attacks Wakanda and kills Queen [[ramonda|Ramonda]]. [[shuri-black-panther|Shuri]] defeats him but spares him, and the two kingdoms make peace.`,
     ],
-    doomsday: `He fights alongside the heroes, helping Shuri sink her cannon underwater and helping hold the worlds apart, but he can't stop the collision. His fate isn't shown, so he's presumed dead rather than confirmed dead.`,
+    doomsday: `He fights alongside the heroes, and with [[sue-storm-invisible-woman|Sue Storm]] he destroys the Earth-616 cannon after Doom takes control of it, but he can't stop the collision. His fate isn't shown, so he's presumed dead rather than confirmed dead.`,
   },
 
   "namora": {
@@ -169,7 +169,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `In _Shang-Chi and the Legend of the Ten Rings_ (2021) he's living quietly in San Francisco as a valet with his best friend [[katy|Katy]] when his father, [[xu-wenwu-the-mandarin|Xu Wenwu]], comes for him. Wenwu believes his dead wife is calling to him from behind a sealed gate in her home village, Ta Lo; Shang-Chi and his sister [[xu-xialing|Xialing]] learn the voice belongs to a soul-eating demon. Wenwu dies in the battle and passes the rings to his son.`,
       `In the mid-credits scene [[wong|Wong]], [[carol-danvers-captain-marvel|Carol Danvers]] and [[bruce-banner-hulk|Bruce Banner]] discover the rings are sending out a mysterious signal.`,
     ],
-    doomsday: `He fights [[victor-von-doom-doctor-doom|Doom]]'s Sentinels on the X-Men's world with [[thor-odinson|Thor]], [[yelena-belova|Yelena]], [[reed-richards-mister-fantastic|Reed Richards]] and the mutants, and is last seen as the final worlds collide. No death is shown, so he's presumed dead, and Simu Liu has confirmed he's in _Secret Wars_.`,
+    doomsday: `He fights [[victor-von-doom-doctor-doom|Doom]]'s Sentinels on the X-Men's world with [[thor-odinson|Thor]], [[yelena-belova|Yelena]], [[reed-richards-mister-fantastic|Reed Richards]] and the mutants, and is last seen as the final worlds collide. No death is shown, so he's presumed dead, and Simu Liu has hinted that he's in _Secret Wars_.`,
   },
 
   "yelena-belova": {
@@ -218,7 +218,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `Years before _The Fantastic Four: First Steps_ (2025), a space mission exposed Reed, his wife [[sue-storm-invisible-woman|Sue]], her brother [[johnny-storm-human-torch|Johnny]] and his best friend [[ben-grimm-the-thing|Ben Grimm]] to cosmic rays, giving them their powers. In the film, Sue is expecting their son [[franklin-richards|Franklin]] when the [[shalla-bal-silver-surfer|Silver Surfer]] arrives to announce that [[galactus|Galactus]] will devour Earth. Galactus offers to spare the planet in exchange for the baby. The family refuses, and their plan to send Galactus away through a teleportation bridge works only after Sue gives her life and Franklin brings her back.`,
     ],
-    doomsday: `Reed builds the heroes' cannons with [[victor-von-doom-doctor-doom|Doom]], not knowing Doom is secretly sabotaging them, and fights Doom's Sentinels alongside [[shang-chi|Shang-Chi]] and the mutants. He's later frozen in Doom's vault, and he ends the film with his memory wiped, dressed in white as Doom's herald, announcing that Doom built Battleworld for his "chosen children." Marvel has confirmed the Fantastic Four for _Secret Wars_, and in the comics it's the Richards family who rebuild the multiverse.`,
+    doomsday: `Reed builds the heroes' cannons with [[victor-von-doom-doctor-doom|Doom]]'s help, not knowing Doom will take control of them, and fights Doom's Sentinels alongside [[shang-chi|Shang-Chi]] and the mutants. He's later frozen in Doom's vault, and he ends the film with his memory wiped, dressed in white as Doom's herald, announcing that Doom built Battleworld for his "chosen children." Marvel has confirmed the Fantastic Four for _Secret Wars_, and in the comics it's the Richards family who rebuild the multiverse.`,
   },
 
   "sue-storm-invisible-woman": {

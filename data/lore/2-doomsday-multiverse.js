@@ -7,14 +7,14 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `Wanda and her twin [[pietro-maximoff-quicksilver|Pietro]] volunteer for HYDRA's experiments with the Mind Stone and first fight the Avengers in _Age of Ultron_ (2015), then join them after Pietro dies. She loses [[vision|Vision]] twice in _Infinity War_ (2018): first she destroys the Mind Stone in his head herself, then Thanos turns back time and kills him. She's turned to dust in the snap and restored in _Endgame_.`,
       `In _WandaVision_ (2021) her grief traps a whole town inside a sitcom reality where she lives with Vision and their twin sons, [[billy-maximoff-wiccan|Billy]] and [[tommy-maximoff-speed|Tommy]]. [[agatha-harkness|Agatha Harkness]] reveals she's the Scarlet Witch, and Wanda takes the Darkhold. In _Doctor Strange in the Multiverse of Madness_ (2022) it corrupts her: she hunts [[america-chavez|America Chavez]] to reach a world where her boys exist, then comes to her senses and brings Mount Wundagore down on herself. No body is shown.`,
     ],
-    doomsday: `Her "death" turned out not to be one. Doomsday shows her frozen at the very center of Doom's vault, and [[victor-von-doom-doctor-doom|Doom]] says no one gave him more trouble. The post-credits scene of _VisionQuest_ had already shown her waking up in Doom's hands. She's alive inside Doom's collection and rumored for _Secret Wars_.`,
+    doomsday: `Her "death" turned out not to be one. Doomsday shows her frozen at the very center of Doom's vault, and [[victor-von-doom-doctor-doom|Doom]] says no one gave him more trouble. An end-credits scene of _VisionQuest_ had already shown Doom waking her at Mount Wundagore. She's alive inside Doom's collection and rumored for _Secret Wars_.`,
   },
 
   "bruce-banner-hulk": {
     who: `Bruce Banner is a scientist who turns into the Hulk, a near-unstoppable green giant, after an experiment with gamma radiation.`,
     story: [
       `Edward Norton plays him on the run from the military in _The Incredible Hulk_ (2008); Mark Ruffalo takes over in _The Avengers_ (2012). After [[ultron|Ultron]] he leaves Earth, ends up a gladiator on Sakaar in _Thor: Ragnarok_ (2017), and in _Endgame_ (2019) merges brains and brawn into "Smart Hulk," then wears the Stark gauntlet to bring back everyone lost in the snap.`,
-      `In _She-Hulk: Attorney at Law_ (2022) his blood gives his cousin [[jennifer-walters-she-hulk|Jennifer Walters]] her powers, and the finale introduces his son, [[skaar|Skaar]]. In _Spider-Man: Brand New Day_ (2026) [[jean-grey-mcu|Jean Grey]]'s mind control turns him into the Savage Hulk, and he's last seen on a stretcher.`,
+      `In _She-Hulk: Attorney at Law_ (2022) his blood gives his cousin [[jennifer-walters-she-hulk|Jennifer Walters]] her powers, and the finale introduces his son, [[skaar|Skaar]]. In _Spider-Man: Brand New Day_ (2026) [[jean-grey-mcu|Jean Grey]] takes over his mind and uses him as the Hulk against Damage Control, until Peter calms him down.`,
     ],
     doomsday: `He's frozen in Doom's vault, and [[victor-von-doom-doctor-doom|Doom]] has been taking the frozen heroes' powers. He's alive inside Doom's collection, with a strong chance of returning, though nothing has been announced.`,
   },
@@ -57,7 +57,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "doctor-strange-variants-defender-sinister-earth-838-s-supreme": {
     who: `Other-universe versions of Stephen Strange, each showing a different way his story could go wrong.`,
     story: [
-      `_Doctor Strange in the Multiverse of Madness_ (2022) opens with Defender Strange dying while trying to take [[america-chavez|America Chavez]]'s power to save her. Earth-838's Strange, called Supreme, abused the Darkhold, caused an incursion and was executed by that world's [[earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x|Illuminati]]. Sinister Strange, a third-eyed variant who destroyed his own universe, is killed by the main [[stephen-strange-doctor-strange|Strange]]. The animated _What If…?_ explores yet another dark Strange.`,
+      `_Doctor Strange in the Multiverse of Madness_ (2022) opens with Defender Strange dying after trying to take [[america-chavez|America Chavez]]'s power to keep it from the creature hunting her. Earth-838's Strange, called Supreme, abused the Darkhold, caused an incursion and was executed by that world's [[earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x|Illuminati]]. Sinister Strange, a third-eyed variant who destroyed his own universe, is killed by the main [[stephen-strange-doctor-strange|Strange]]. The animated _What If…?_ explores yet another dark Strange.`,
     ],
     doomsday: `They're all dead before Doomsday. Their stories matter as warnings: Strange variants who meddled with the multiverse caused incursions, the same kind of world-ending collision that [[victor-von-doom-doctor-doom|Doom]] exploits. The main-MCU Strange is alive in Doom's vault.`,
   },
@@ -74,9 +74,9 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Peter Parker is the MCU's own Spider-Man, a teenager from Queens who was bitten by a radioactive spider and mentored by Tony Stark.`,
     story: [
       `Tony recruits him and gives him a high-tech suit in _Captain America: Civil War_ (2016), and in _Homecoming_ (2017) he takes on [[adrian-toomes-vulture|the Vulture]]. He's turned to dust in _Infinity War_, returns in _Endgame_ and loses his mentor. In _Far From Home_ (2019) [[quentin-beck-mysterio|Mysterio]] frames him and reveals his identity to the world.`,
-      `In _No Way Home_ (2021) he asks [[stephen-strange-doctor-strange|Doctor Strange]] for a spell to make people forget, which pulls in [[no-way-home-villains-green-goblin-doc-ock-electro-sandman-lizard|villains]] and two other Spider-Men, [[peter-parker-spider-man-tobey-maguire|Tobey Maguire's]] and [[peter-parker-spider-man-andrew-garfield|Andrew Garfield's]], from other universes. [[may-parker|Aunt May]] dies, and to fix the damage the whole world, including [[mj-michelle-jones-watson|MJ]] and [[ned-leeds|Ned]], forgets Peter Parker. In _Spider-Man: Brand New Day_ (2026) he's nearly killed when [[frank-castle-punisher|Frank Castle]] accidentally shoots him, and wakes from a coma; the post-credits scene tracks him "off-planet."`,
+      `In _No Way Home_ (2021) he asks [[stephen-strange-doctor-strange|Doctor Strange]] for a spell to make people forget, which pulls in [[no-way-home-villains-green-goblin-doc-ock-electro-sandman-lizard|villains]] and two other Spider-Men, [[peter-parker-spider-man-tobey-maguire|Tobey Maguire's]] and [[peter-parker-spider-man-andrew-garfield|Andrew Garfield's]], from other universes. [[may-parker|Aunt May]] dies, and to fix the damage the whole world, including [[mj-michelle-jones-watson|MJ]] and [[ned-leeds|Ned]], forgets Peter Parker. In _Spider-Man: Brand New Day_ (2026) he's nearly killed shielding [[jean-grey-mcu|Jean Grey]] from a shot fired by [[frank-castle-punisher|Frank Castle]], and wakes up in a hospital; the post-credits scene shows his tracker signal leaving Earth.`,
     ],
-    doomsday: `He's frozen in [[victor-von-doom-doctor-doom|Doom]]'s vault, which may explain where that "off-planet" signal led. Alive inside Doom's collection, he's rumored for _Secret Wars_.`,
+    doomsday: `He's frozen in [[victor-von-doom-doctor-doom|Doom]]'s vault, which may explain where that signal leaving Earth led. Alive inside Doom's collection, he's rumored for _Secret Wars_.`,
   },
 
   "peter-parker-spider-man-tobey-maguire": {
@@ -108,7 +108,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `James Marsden plays him in _X-Men_ (2000) and _X2_ (2003). In _The Last Stand_ (2006) he's killed by Jean Grey after she returns as the Phoenix. A changed timeline at the end of _Days of Future Past_ (2014) shows him alive again in a better future.`,
     ],
-    doomsday: `He dies a second time. As his Earth collapses, he takes off his visor for one last optic blast at Doom's Sentinels and stays behind so the others can escape. His whole world is destroyed, so a comeback is unlikely.`,
+    doomsday: `He dies a second time. In the opening battle he sends Wolverine and Deadpool to destroy Peter Parker's world with an anti-matter bomb. When Doom later turns the X-Men's own cannon on their world, he stays behind with one last optic blast so the others can escape. His whole world is destroyed, so a comeback is unlikely.`,
   },
 
   "hank-mccoy-beast": {
@@ -162,7 +162,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "cassandra-nova": {
     who: `Cassandra Nova is Charles Xavier's twin sister from another universe, a telepath who ruled the Void, the TVA's dumping ground for pruned things.`,
     story: [
-      `In _Deadpool & Wolverine_ (2024) she rules the Void from Ant-Man's giant skull, kills the Fox version of [[johnny-storm-human-torch-fox-version|Johnny Storm]], and plans to use the Time Ripper to destroy [[wade-wilson-deadpool|Deadpool]]'s universe. Wade and [[logan-wolverine|Logan]] stop her, and she's destroyed by the Time Ripper's blast.`,
+      `In _Deadpool & Wolverine_ (2024) she rules the Void from Ant-Man's giant skull, kills the Fox version of [[johnny-storm-human-torch-fox-version|Johnny Storm]], and seizes the Time Ripper, the machine set to destroy [[wade-wilson-deadpool|Deadpool]]'s universe. Wade and [[logan-wolverine|Logan]] stop her, and she's destroyed by the Time Ripper's blast.`,
     ],
     doomsday: `She died before Doomsday. Her role was to show that whole universes can be wiped out at will, a theme Doom takes to its limit.`,
   },
@@ -208,11 +208,11 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   },
 
   "doom-s-witches": {
-    who: `Doom's witches are his mostly faceless followers, who carry out his orders in Latveria and on the battlefield.`,
+    who: `Doom's witches are his followers, who carry out his orders in Latveria and on the battlefield, sometimes disguised as other people.`,
     story: [
       `They're new to the MCU in Doomsday.`,
     ],
-    doomsday: `They do much of Doom's dirty work: they freeze [[sue-storm-invisible-woman|Sue Storm]] when she nearly kills [[victor-von-doom-doctor-doom|Doom]], shut down [[bob-reynolds-sentry-the-void|the Sentry]] through his mental link with [[professor-charles-xavier|Xavier]], and stab [[yelena-belova|Yelena]] and [[remy-lebeau-gambit|Gambit]]. One witch is killed, but Doom later claims to have brought her back.`,
+    doomsday: `They do much of Doom's dirty work: they freeze [[sue-storm-invisible-woman|Sue Storm]] when she nearly kills [[victor-von-doom-doctor-doom|Doom]], shut down [[bob-reynolds-sentry-the-void|the Sentry]] through his mental link with [[professor-charles-xavier|Xavier]], and stab [[yelena-belova|Yelena]] and [[remy-lebeau-gambit|Gambit]]. One, disguised as Mobius, is waiting for Thor and Steve at the TVA, and Thor kills her.`,
   },
 
   "odin": {
@@ -228,11 +228,11 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `They appear only in a Doomsday post-credits scene that reportedly played only in Infinity Vision theaters. Who they are hasn't been confirmed. The MCU's first Red Hulk was President [[thaddeus-thunderbolt-ross-red-hulk|Thaddeus Ross]] in _Captain America: Brave New World_ (2025).`,
     ],
-    doomsday: `They're a glimpse of what Battleworld looks like after Doom remakes reality, with one of them riding [[devil-dinosaur|Devil Dinosaur]]. They're likely to matter in _Secret Wars_, but nothing is announced.`,
+    doomsday: `They're a glimpse of what Battleworld looks like after Doom remakes reality, with one of them riding a dinosaur widely identified as [[devil-dinosaur|Devil Dinosaur]]. They're likely to matter in _Secret Wars_, but nothing is announced.`,
   },
 
   "devil-dinosaur": {
-    who: `Devil Dinosaur is a giant red Tyrannosaurus, a cult-favorite Marvel creature, making his first MCU appearance.`,
+    who: `Devil Dinosaur is a giant red Tyrannosaurus, a cult-favorite Marvel creature. A dinosaur widely identified as him appears in Doomsday's post-credits scene, though Marvel hasn't named it.`,
     story: [
       `He has no earlier MCU history.`,
     ],

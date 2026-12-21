@@ -60,7 +60,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "t-challa-black-panther": {
     who: `T'Challa was the king of Wakanda and the Black Panther, played by Chadwick Boseman.`,
     story: [
-      `His father is killed in the bombing that opens _Captain America: Civil War_ (2016), and T'Challa hunts the man he blames before choosing justice over revenge. In _Black Panther_ (2018) he becomes king, survives his cousin [[erik-killmonger|Killmonger]]'s challenge, and opens Wakanda to the world. He's turned to dust in _Infinity War_ and returns for _Endgame_'s final battle.`,
+      `His father is killed in a bombing in _Captain America: Civil War_ (2016), and T'Challa hunts the man he blames before choosing justice over revenge. In _Black Panther_ (2018) he becomes king, survives his cousin [[erik-killmonger|Killmonger]]'s challenge, and opens Wakanda to the world. He's turned to dust in _Infinity War_ and returns for _Endgame_'s final battle.`,
       `Chadwick Boseman died in 2020, and Marvel chose not to recast the role. In _Black Panther: Wakanda Forever_ (2022) T'Challa dies of an illness off-screen, and the film becomes a story of grief for him.`,
     ],
     doomsday: `He died before Doomsday. His sister [[shuri-black-panther|Shuri]] is the Black Panther who fights Doom, and his son [[toussaint-t-challa-ii|Toussaint]] carries his name. Animated variants appear in _What If…?_.`,

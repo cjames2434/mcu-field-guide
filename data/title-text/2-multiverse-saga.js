@@ -5,7 +5,7 @@
 window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
   "wandavision": {
     summary: [
-      `[[wanda-maximoff-scarlet-witch|Wanda]] and [[vision|Vision]] are newlyweds in a black-and-white 1950s sitcom, and each episode jumps forward a decade. Something is wrong: Vision died in _Infinity War_, and the town of Westview, New Jersey, is sealed inside a hex of energy. S.W.O.R.D. agent [[monica-rambeau-photon|Monica Rambeau]], back from the Blip, is pushed through it and comes out with powers of her own.`,
+      `[[wanda-maximoff-scarlet-witch|Wanda]] and [[vision|Vision]] are newlyweds in a black-and-white 1950s sitcom, and each episode jumps forward a decade. Something is wrong: Vision died in _Infinity War_, and the town of Westview, New Jersey, is sealed inside a hex of energy. S.W.O.R.D. agent [[monica-rambeau-photon|Monica Rambeau]], back from the Blip, pushes her way through it and comes out with powers of her own.`,
       `Wanda has rewritten a whole town to live in her grief, and she has twin sons with Vision, [[billy-maximoff-wiccan|Billy]] and [[tommy-maximoff-speed|Tommy]]. Nosy neighbor "Agnes" turns out to be [[agatha-harkness|Agatha Harkness]], a centuries-old witch who has been pulling strings to learn Wanda's secret, and who names her: the Scarlet Witch. Outside, S.W.O.R.D.'s director has rebuilt Vision's real body as a weapon, the White Vision.`,
       `Wanda's Vision gives the White Vision his memories, and the White Vision flies away. Wanda traps Agatha in the "Agnes" role, then lets the hex fall, losing Vision and the boys a second time. In the post-credits scene she studies the Darkhold, a book of dark magic, and hears her sons calling for help.`,
     ],
@@ -18,7 +18,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `Sam and [[bucky-barnes-winter-soldier|Bucky]] break [[helmut-zemo|Zemo]] out of prison to find who's making the serum, and find [[sharon-carter-power-broker|Sharon Carter]] living as a fugitive in Madripoor. Sam meets [[isaiah-bradley|Isaiah Bradley]], a Black super-soldier the government imprisoned and experimented on for thirty years. Walker takes the serum himself and kills a Flag Smasher with the shield in front of a crowd, and is stripped of the title. [[valentina-allegra-de-fontaine|Valentina Allegra de Fontaine]] recruits him as U.S. Agent.`,
       `Sam takes up the shield, with a Wakandan suit, and saves the GRC council from Karli's attack in New York, calling on the senators to do better. Karli is killed, Bucky starts making amends, and Sharon is revealed as the Power Broker who has been running Madripoor's underworld. [[joaquin-torres-falcon|Joaquin Torres]] takes the Falcon wings.`,
     ],
-    matters: `Sam leads the new Avengers in Doomsday as Captain America, and Joaquin flies beside him. Both end up in Doom's vault, along with Bucky and Walker.`,
+    matters: `Sam leads the Avengers in Doomsday as Captain America, and Joaquin flies beside him. Both end up in Doom's vault, along with Bucky and Walker.`,
   },
 
   "loki": {
@@ -27,7 +27,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `Season 2 (2023): Loki starts slipping through time. With Mobius, [[hunter-b-15-verity-willis|B-15]] and the TVA's repairman [[ouroboros-o-b|O.B.]], he tries to save the Temporal Loom, the machine that weaves the timelines, which can't handle so many branches. He meets another variant of He Who Remains, the 19th-century inventor Victor Timely. The Loom fails, and Loki learns to control his time-slipping, living through the same days again and again for centuries trying to find another way.`,
       `There isn't one. Loki walks to the end of time, takes the dying branches in his hands and holds them together himself, sitting on a throne at the center of a great tree of timelines: the God of Stories, protecting the multiverse alone.`,
     ],
-    matters: `The tree Loki became is the multiverse, and Doomsday's plot begins with its heart. Doom kills Loki at the end of time and tears out the World Heart, then has most of the TVA killed, Mobius among them. The World Heart is what powers Battleworld.`,
+    matters: `The tree Loki became is the multiverse, and Doomsday's plot begins with its heart. Doom kills Loki at the end of time and tears out the World Heart, and most of the TVA, Mobius among them, is killed. The World Heart is what powers Battleworld.`,
     trivia: [
       `Several Loki variants appear, including the elderly Classic Loki and Alligator Loki.`,
     ],
@@ -54,7 +54,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
     summary: [
       `Shaun, a parking valet in San Francisco, is really [[shang-chi|Shang-Chi]], the son of [[xu-wenwu-the-mandarin|Xu Wenwu]], who has led the Ten Rings for a thousand years thanks to ten magic rings. Wenwu trained Shang-Chi as an assassin after his mother died. When his father's men come for his mother's pendant, Shang-Chi and his best friend [[katy|Katy]] go to find his sister, [[xu-xialing|Xialing]], in Macau.`,
       `Wenwu believes his wife is calling to him from behind a sealed gate in Ta Lo, her hidden home village, and plans to break it open. The voice belongs to the Dweller-in-Darkness, a soul-eating creature imprisoned there. [[trevor-slattery|Trevor Slattery]], held prisoner by Wenwu for impersonating him as "the Mandarin," helps guide the heroes to Ta Lo.`,
-      `Shang-Chi fights his father and then learns Ta Lo's way of fighting. The Dweller kills Wenwu, who passes the rings to his son, and Shang-Chi, Xialing and Katy destroy it. In the mid-credits scene [[wong|Wong]], Bruce Banner and Carol Danvers find that the rings are sending a signal to somewhere unknown. Xialing takes over the Ten Rings.`,
+      `Shang-Chi learns Ta Lo's way of fighting and faces his father. The Dweller kills Wenwu, who passes the rings to his son, and Shang-Chi, Xialing and Katy destroy it. In the mid-credits scene [[wong|Wong]], Bruce Banner and Carol Danvers find that the rings are sending a signal to somewhere unknown. Xialing takes over the Ten Rings.`,
     ],
     matters: `Shang-Chi fights on the X-Men's world in Doomsday and is last seen as the final worlds collide; his fate isn't shown. Where the rings' signal leads was never answered.`,
   },
@@ -121,7 +121,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
 
   "thor-love-and-thunder": {
     summary: [
-      `[[gorr-the-god-butcher|Gorr]]'s god mocked him as his [[love-gorr-s-daughter|daughter]] died, so he takes the Necrosword and starts killing gods. [[thor-odinson|Thor]], adrift after _Endgame_, finds his ex-girlfriend [[jane-foster-mighty-thor|Jane Foster]] wielding a rebuilt Mjolnir as the Mighty Thor. She has stage four cancer, and the hammer is draining her body's strength.`,
+      `After his [[love-gorr-s-daughter|daughter]] dies, [[gorr-the-god-butcher|Gorr]]'s god mocks him, so he takes the Necrosword and starts killing gods. [[thor-odinson|Thor]], adrift after _Endgame_, finds his ex-girlfriend [[jane-foster-mighty-thor|Jane Foster]] wielding a rebuilt Mjolnir as the Mighty Thor. She has stage four cancer, and the hammer is draining her body's strength.`,
       `Gorr kidnaps New Asgard's children. Thor, Jane, [[valkyrie|Valkyrie]] and [[korg|Korg]] go to Omnipotence City to ask [[zeus|Zeus]] for an army; he refuses, and Thor steals his lightning bolt. Gorr's real goal is Eternity, a being at the center of the universe that grants one wish, and he plans to wish all gods dead.`,
       `Jane takes up Mjolnir one last time, knowing it will kill her. Gorr uses his wish to bring back his daughter instead, and asks Thor to raise her. Jane dies in Thor's arms. In the mid-credits scene Zeus sends his son [[hercules|Hercules]] after Thor, and in the post-credits scene Jane arrives in Valhalla, where [[heimdall|Heimdall]] greets her.`,
     ],
@@ -151,7 +151,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `Ramonda drowns saving Riri during Namor's attack on Wakanda. Shuri remakes the destroyed heart-shaped herb and becomes Black Panther, and in the ancestral plane she sees [[erik-killmonger|Killmonger]], not her mother.`,
       `In the battle Shuri beats Namor and chooses mercy, and he yields. [[m-baku|M'Baku]] stands with her. In the mid-credits scene [[nakia|Nakia]] introduces T'Challa's son, [[toussaint-t-challa-ii|Toussaint]], whose Wakandan name is T'Challa.`,
     ],
-    matters: `Shuri, Namor and M'Baku all fight Doom in Doomsday. Shuri and Namor sink her team's cannon so it explodes underwater, and Namor helps hold the worlds apart, though he can't stop the collision.`,
+    matters: `Shuri, Namor and M'Baku all fight Doom in Doomsday. Namor and Sue Storm destroy the Earth-616 cannon after Doom takes control of it, but Namor can't stop the collision.`,
     trivia: [
       `Marvel chose not to recast T'Challa after Chadwick Boseman died in 2020.`,
     ],
@@ -170,7 +170,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `She met a stranded man there, helped him fix his ship, then learned he was [[kang-he-who-remains-variants|Kang the Conqueror]], exiled by his own variants, and used Pym particles to put its power core out of his reach, trapping him. Kang has ruled the realm since. He promises to send Scott home with Cassie if Scott helps him take the core back.`,
       `The family and the realm's rebels fight Kang, who is pulled into his own engine's core. In the mid-credits scene the Council of Kangs, thousands of his variants, gathers; in the post-credits scene Loki and Mobius watch another variant, Victor Timely, on stage in 1901.`,
     ],
-    matters: `The Kang story was meant to lead into _Avengers: The Kang Dynasty_. After Marvel let Jonathan Majors go in 2023, that film became Doomsday, with Doom as the villain. Scott dies in Doomsday inside a sabotaged cannon, and Cassie is last seen as the final catastrophe hits Earth-616.`,
+    matters: `The Kang story was meant to lead into _Avengers: The Kang Dynasty_. After Marvel let Jonathan Majors go in 2023, that film became Doomsday, with Doom as the villain. Scott dies in Doomsday inside a cannon Doom has taken over, and Cassie is last seen as the final catastrophe hits Earth-616.`,
   },
 
   "guardians-vol-3": {
@@ -232,13 +232,13 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `The mastermind is [[samuel-sterns-the-leader|Samuel Sterns]], given a huge mind after Bruce's blood got into his wound in {{the-incredible-hulk|The Incredible Hulk}}, and held prisoner by Ross for years. He's been controlling people with a song, and Ross's pills have been dosing him with gamma radiation. Meanwhile, the world is fighting over the adamantium in Celestial Island, the body of the Celestial from {{eternals|Eternals}}. [[joaquin-torres-falcon|Joaquin Torres]] is badly hurt in a dogfight there.`,
       `Sterns makes Ross lose his temper in public and Ross becomes the Red Hulk. Sam, flying a vibranium suit, talks him down. Ross gives himself up to the Raft, where his daughter [[betty-ross|Betty]] visits him. In the post-credits scene, Sterns warns Sam that other worlds are coming.`,
     ],
-    matters: `It's Sam's last outing before Doomsday, where he leads the new Avengers and ends up in Doom's vault. The film also brought in the Red Hulk; Doomsday's post-credits scene shows an [[red-hulk-army|army of Red Hulks]] riding dinosaurs across Battleworld.`,
+    matters: `It's Sam's last outing before Doomsday, where he leads the Avengers and ends up in Doom's vault. The film also brought in the Red Hulk; Doomsday's post-credits scene shows an [[red-hulk-army|army of Red Hulks]] riding dinosaurs across Battleworld.`,
   },
 
   "daredevil-born-again": {
     summary: [
       `Season 1 (2025): [[benjamin-poindexter-bullseye|Bullseye]] kills [[foggy-nelson|Foggy Nelson]], and [[matt-murdock-daredevil|Matt Murdock]] hangs up the suit. A year later [[wilson-fisk-kingpin|Wilson Fisk]] is elected mayor of New York, with his wife [[vanessa-fisk|Vanessa]] running his criminal business, and he turns the city against vigilantes. [[frank-castle-punisher|Frank Castle]] and [[karen-page|Karen Page]] are drawn back in.`,
-      `Season 2 (2026): [[jessica-jones|Jessica Jones]] joins Matt's fight. Bullseye attacks, fatally wounding Vanessa. Fisk's aide [[daniel-blake|Daniel Blake]] dies saving the journalist BB Urich. Matt reveals that he's Daredevil at a televised trial and is arrested, and in the finale Bullseye goes after Fisk.`,
+      `Season 2 (2026): [[jessica-jones|Jessica Jones]] joins Matt's fight. Bullseye attacks, and Vanessa dies of a wound from the fight. Fisk's aide [[daniel-blake|Daniel Blake]] lets the journalist BB Urich escape and is tortured and killed for it. In the finale Matt reveals in court that he's Daredevil, Bullseye tries to shoot Fisk, and Fisk takes a deal to leave New York while Matt goes to prison.`,
     ],
     matters: `None of these characters are in Doomsday. They're on Earth-616, which is fused into Battleworld, so their fates aren't shown.`,
   },
@@ -249,7 +249,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `With [[alexei-shostakov-red-guardian|Alexei]] and congressman [[bucky-barnes-winter-soldier|Bucky Barnes]], they escape. Bob is the one survivor of Valentina's Sentry Project, a hero with godlike power she can control. Then his darker side, the Void, takes over and covers New York in shadows that trap people inside their worst memories.`,
       `Yelena walks into the Void and the team follows, reaching Bob through his own memories and pulling him back. To save herself, Valentina presents them to the press as the "New Avengers." In the post-credits scene, fourteen months later, they're squabbling over the name when a ship from another dimension appears: the Fantastic Four's.`,
     ],
-    matters: `These are Doomsday's new Avengers. Bob is shut down through his link with Xavier and presumed dead, Yelena is stabbed and her fate left open, and Bucky, Walker, Ghost and Alexei end up in Doom's vault.`,
+    matters: `These are Doomsday's New Avengers. Bob is shut down through his link with Xavier and presumed dead, Yelena is stabbed and her fate left open, and Bucky, Walker, Ghost and Alexei end up in Doom's vault.`,
   },
 
   "ironheart": {
@@ -278,33 +278,33 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
 
   "the-punisher-one-last-kill": {
     summary: [
-      `A one-off special following [[frank-castle-punisher|Frank Castle]] over two days, set after the events of {{daredevil-born-again|Daredevil: Born Again}} season 1. A crime boss wants revenge on him for killing her son, and sends wave after wave of gunmen at him.`,
+      `A one-off special following [[frank-castle-punisher|Frank Castle]], set after the events of {{daredevil-born-again|Daredevil: Born Again}} season 1. A crime boss, Ma Gnucci, wants revenge on him for killing her son and puts a bounty on him, sending the city's criminals after him.`,
     ],
-    matters: `Frank's next stop is {{spider-man-brand-new-day|Brand New Day}}, where he accidentally shoots Peter Parker. Jon Bernthal has said he isn't in _Secret Wars_.`,
+    matters: `Frank's next stop is {{spider-man-brand-new-day|Brand New Day}}, where Peter Parker takes a bullet Frank meant for Jean Grey. Marvel hasn't announced him for _Secret Wars_.`,
   },
 
   "spider-man-brand-new-day": {
     summary: [
-      `Four years after the world forgot him, [[peter-parker-spider-man-tom-holland|Peter Parker]] is still Spider-Man, on his own. He crosses paths with [[jean-grey-mcu|Jean Grey]], whose sister [[sara-grey|Sara]] died in Damage Control's experiments. Jean's mind control turns [[bruce-banner-hulk|Bruce Banner]] into the Savage Hulk.`,
-      `[[frank-castle-punisher|Frank Castle]] accidentally shoots Peter, then gets him to a hospital, and Peter wakes from a coma. [[mac-gargan-scorpion|Mac Gargan]], the Scorpion, is arrested with the other villains, Bruce is last seen on a stretcher, and Jean escapes on a bus heading upstate. The post-credits scene tracks Peter "off-planet."`,
+      `Four years after the world forgot him, [[peter-parker-spider-man-tom-holland|Peter Parker]] is still Spider-Man, on his own. He crosses paths with [[jean-grey-mcu|Jean Grey]], a telepath whose sister [[sara-grey|Sara]] was kidnapped by Damage Control and died in its custody. [[mac-gargan-scorpion|Mac Gargan]], the Scorpion, breaks out of a prison transfer, and Jean takes over [[bruce-banner-hulk|Bruce Banner]]'s mind and attacks Damage Control's headquarters with him as the Hulk.`,
+      `Peter calms the Hulk and talks Jean out of killing Damage Control's director, Bill Metzger, then is critically wounded shielding her from a shot fired by [[frank-castle-punisher|Frank Castle]]. He wakes up in a hospital with a remorseful Castle beside him, and at the end Jean leaves the city. [[ned-leeds|Ned]] gets his memory of Peter back; [[mj-michelle-jones-watson|MJ]] doesn't. The post-credits scene shows Peter's tracker signal leaving Earth.`,
     ],
-    matters: `Brand New Day's post-credits scene tracks Peter "off-planet," and Doomsday shows him frozen in Doom's vault. And Jean Grey, separate from Famke Janssen's Fox version, arrives in the main MCU.`,
+    matters: `Brand New Day's post-credits scene shows Peter's signal leaving Earth, and Doomsday shows him frozen in Doom's vault. And Jean Grey, separate from Famke Janssen's Fox version, arrives in the main MCU.`,
   },
 
   "visionquest": {
     summary: [
-      `The rebuilt [[vision|Vision]], who flew off at the end of {{wandavision|WandaVision}}, searches for who he is. [[ultron|Ultron]], whom Vision had secretly kept alive, comes back and builds a new body. [[jocasta|Jocasta]] is introduced.`,
-      `In the final battle Vision dies and is then brought back. Ultron survives in his new body, and Jocasta is killed; the mid-credits scene shows Ultron holding a device that contains her mind. [[billy-maximoff-wiccan|Billy]] is reunited with his brother [[tommy-maximoff-speed|Tommy]]. The post-credits scene shows [[wanda-maximoff-scarlet-witch|Wanda]] waking up in [[victor-von-doom-doctor-doom|Doom]]'s hands.`,
+      `The rebuilt [[vision|Vision]], who flew off at the end of {{wandavision|WandaVision}}, searches for who he is. [[ultron|Ultron]], whom Vision had uploaded into his own mind, comes back. [[jocasta|Jocasta]] is introduced.`,
+      `Vision is struck down twice, and both times Wanda's sons bring him back: [[tommy-maximoff-speed|Tommy]] early on, and Tommy and [[billy-maximoff-wiccan|Billy]] together in the finale, which reunites the twins. Ultron gets a body back and survives, and Jocasta is killed; an end-credits scene shows Ultron holding her data drive. Another shows [[victor-von-doom-doctor-doom|Doom]] waking [[wanda-maximoff-scarlet-witch|Wanda]] at Mount Wundagore, where she seemed to die in {{doctor-strange-in-the-multiverse-of-madness|Multiverse of Madness}}.`,
     ],
     matters: `The last stop before Doomsday, and the one that reveals Wanda is alive: Doomsday shows her frozen at the center of Doom's vault.`,
   },
 
   "avengers-doomsday": {
     summary: [
-      `[[victor-von-doom-doctor-doom|Doctor Doom]] of Earth-828 blames [[steve-rogers|Steve Rogers]] for the deaths of his wife and son, [[valeria-malachi-von-doom|Valeria and Malachi]]: Steve and [[peggy-carter|Peggy]]'s arrival on Earth-828 blew up Doom's experiment. Before the story starts, Doom has killed [[loki-2012-variant-god-of-stories|Loki]] at the end of time and torn out the World Heart, has had most of the TVA killed, and has been collecting heroes from many Earths.`,
-      `In the opening battle, Magneto's anti-matter bomb destroys [[peter-parker-spider-man-tobey-maguire|Tobey Maguire's Spider-Man]]'s Earth and Peter dies. [[sam-wilson-captain-america|Sam Wilson]] leads the new Avengers, and [[reed-richards-mister-fantastic|Reed Richards]] builds giant cannons with Doom to hold the worlds apart, but Doom has sabotaged them. [[scott-lang-ant-man|Scott Lang]] dies inside one. Doom sends Sam's team away through portals, and [[sue-storm-invisible-woman|Sue]] finds his vault of frozen heroes, with Wanda at its center. On the X-Men's world, [[scott-summers-cyclops|Cyclops]] stays behind as his Earth collapses, [[kurt-wagner-nightcrawler|Nightcrawler]] dies of his wounds, and Doom kills [[hank-mccoy-beast|Beast]].`,
-      `[[thor-odinson|Thor]] beats Doom and tears off his mask. Underneath is [[tony-stark-iron-man-main-mcu|Tony Stark]]'s face. Thor hesitates, and Doom kills him. Doom sacrifices Steve's son, [[james-rogers|James]], to the World Heart, ends the multiverse and builds a single world from Earth-616 and Earth-828: Battleworld. The Fantastic Four serve him, remembering nothing. Steve remembers, and fights in the pits as "Nomad." In the final scene a [[tony-stark-variant-stark-solutions|Stark Solutions Tony]] crash-lands on Battleworld.`,
+      `[[victor-von-doom-doctor-doom|Doctor Doom]] of Earth-828 blames [[steve-rogers|Steve Rogers]] for the deaths of his wife and son, [[valeria-malachi-von-doom|Valeria and Malachi]]: Steve and [[peggy-carter|Peggy]]'s arrival on Earth-828 blew up Doom's experiment. Before the story starts, Doom has killed [[loki-2012-variant-god-of-stories|Loki]] at the end of time and torn out the World Heart, and has been collecting heroes from many Earths; most of the TVA has been killed too.`,
+      `In the opening battle, Magneto's anti-matter bomb destroys [[peter-parker-spider-man-tobey-maguire|Tobey Maguire's Spider-Man]]'s Earth and Peter dies. [[sam-wilson-captain-america|Sam Wilson]] leads the Avengers and [[yelena-belova|Yelena Belova]] the New Avengers, and [[reed-richards-mister-fantastic|Reed Richards]] builds giant cannons with Doom's help to stop the collision, but Doom takes control of them. [[scott-lang-ant-man|Scott Lang]] dies destroying one. Doom sends Sam's team away through portals, and [[sue-storm-invisible-woman|Sue]] finds his vault of frozen heroes, with Wanda at its center. Doom turns the X-Men's own cannon on their world, [[scott-summers-cyclops|Cyclops]] stays behind so the others can escape, [[kurt-wagner-nightcrawler|Nightcrawler]] dies of his wounds, and Doom kills [[hank-mccoy-beast|Beast]].`,
+      `[[thor-odinson|Thor]] nearly defeats Doom and tears off his mask. Underneath is [[tony-stark-iron-man-main-mcu|Tony Stark]]'s face. Thor hesitates, and Doom kills him. Doom sacrifices Steve's son, [[james-rogers|James]], to the World Heart, ends the multiverse and builds a single world from Earth-616 and Earth-828: Battleworld. The Fantastic Four serve him, remembering nothing, and Steve is made to fight in the pits as "Nomad." In the final scene a [[tony-stark-variant-stark-solutions|Stark Solutions Tony]] from another universe crash-lands on Battleworld.`,
     ],
-    matters: `The setup for _Avengers: Secret Wars_ (December 2027). Everyone frozen in Doom's vault is alive, Steve and the Stark Solutions Tony are the only two who remember the old reality, and [[franklin-richards|Franklin Richards]], who rebuilds the multiverse in the comics' _Secret Wars_, is in Doom's hands.`,
+    matters: `The setup for _Avengers: Secret Wars_ (December 2027). Everyone frozen in Doom's vault is alive, Steve seems to remember the old reality, the Stark Solutions Tony comes from outside it, and [[franklin-richards|Franklin Richards]], who rebuilds the multiverse in the comics' _Secret Wars_, is in Doom's hands.`,
   },
 });

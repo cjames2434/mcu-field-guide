@@ -39,7 +39,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Vision is a synthetic being created from Ultron's work, Tony Stark's AI J.A.R.V.I.S. and the Mind Stone, and Wanda Maximoff's great love.`,
     story: [
       `He's born in _Age of Ultron_ (2015), lifts Mjolnir, and helps defeat [[ultron|Ultron]]. He falls for [[wanda-maximoff-scarlet-witch|Wanda]], and in _Infinity War_ (2018) Thanos rips the Mind Stone from his head and kills him. In _WandaVision_ (2021) the Vision Wanda creates with her powers fades when her spell ends, while the government's rebuilt "White Vision" recovers the original's memories and flies away.`,
-      `In _VisionQuest_ (2026) he dies in the final battle and is then brought back.`,
+      `In _VisionQuest_ (2026) he's struck down twice, and both times Wanda's sons bring him back: [[tommy-maximoff-speed|Tommy]] early on, and Tommy and [[billy-maximoff-wiccan|Billy]] together in the finale.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown. He's already come back twice, and his _Secret Wars_ return has been reported.`,
   },
@@ -47,7 +47,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "ultron": {
     who: `Ultron is a murderous artificial intelligence created by Tony Stark and Bruce Banner to protect the world, who decided humanity was the threat.`,
     story: [
-      `In _Avengers: Age of Ultron_ (2015) he builds himself a body, recruits the Maximoff twins, and tries to wipe out humanity by dropping the city of Sokovia from the sky. [[vision|Vision]] seemingly destroys his last body. _VisionQuest_ (2026) reveals that Vision had secretly kept him alive; he builds a new body and survives the finale.`,
+      `In _Avengers: Age of Ultron_ (2015) he builds himself a body, recruits the Maximoff twins, and tries to wipe out humanity by dropping the city of Sokovia from the sky. [[vision|Vision]] seemingly destroys his last body. _VisionQuest_ (2026) reveals that Vision had uploaded him into his own mind; Ultron gets a body back and survives the finale.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown, but he's already back from the dead once.`,
   },
@@ -55,9 +55,9 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "jocasta": {
     who: `Jocasta is an artificial being introduced in _VisionQuest_; in the comics she's an android Ultron built as his bride.`,
     story: [
-      `She first appears in _VisionQuest_ (2026) and is killed in its finale. The mid-credits scene shows [[ultron|Ultron]] holding a device that contains her consciousness.`,
+      `She first appears in _VisionQuest_ (2026) and is killed in its finale. An end-credits scene shows [[ultron|Ultron]] holding her data drive.`,
     ],
-    doomsday: `She died before Doomsday, but with her mind saved by Ultron she has a possible way back.`,
+    doomsday: `She died before Doomsday, but with Ultron holding her data she has a possible way back.`,
   },
 
   "pietro-maximoff-quicksilver": {

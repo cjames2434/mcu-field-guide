@@ -36,7 +36,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "mantis": {
     who: `Mantis is an empath who can feel and change other people's emotions, and Peter Quill's half-sister.`,
     story: [
-      `She's raised by [[ego|Ego]] and turns on him in _Guardians of the Galaxy Vol. 2_ (2017). She's turned to dust in the snap and restored, learns in _The Guardians of the Galaxy Holiday Special_ that Ego was her father too, and at the end of _Vol. 3_ (2023) leaves to find out who she is on her own.`,
+      `She's raised by [[ego|Ego]] and turns on him in _Guardians of the Galaxy Vol. 2_ (2017). She's turned to dust in the snap and restored, tells Peter in _The Guardians of the Galaxy Holiday Special_ that Ego was her father too, and at the end of _Vol. 3_ (2023) leaves to find out who she is on her own.`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown.`,
   },

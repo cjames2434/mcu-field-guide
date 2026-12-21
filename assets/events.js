@@ -27,7 +27,7 @@
   // dd: true means "use this character's Doomsday note as the text".
   const EXPLICIT = {
     "peggy-carter": [
-      { year: 2016, kind: "death", src: "Captain America: Civil War", text: "The main-timeline Peggy dies of old age; her funeral is in the film. The Peggy that Steve stayed with is from another branch of reality." },
+      { year: 2016, kind: "death", src: "Captain America: Civil War", text: "The main-timeline Peggy dies of old age; her funeral is in the film. _Avengers: Doomsday_ later shows the Peggy Steve stayed with in the past living with him on Earth-828." },
     ],
     "bucky-barnes-winter-soldier": [
       { year: 2011, kind: "faked", src: "Captain America: The First Avenger", text: "Falls from a train and is presumed dead, but survives." },
@@ -39,7 +39,7 @@
     ],
     "wanda-maximoff-scarlet-witch": [
       { year: 2022, kind: "death", src: MOM, text: "Brings Mount Wundagore down on herself, with no body shown." },
-      { year: 2026, kind: "return", src: "VisionQuest", text: "The post-credits scene shows her waking up in Doom's hands. In _Avengers: Doomsday_ she's alive, frozen in Doom's vault." },
+      { year: 2026, kind: "return", src: "VisionQuest", text: "An end-credits scene shows Doom waking her at Mount Wundagore. In _Avengers: Doomsday_ she's alive, frozen in Doom's vault." },
     ],
     "professor-charles-xavier": [
       { year: 2017, kind: "death", src: "Logan", text: "Logan's version of Xavier is killed by X-24." },
@@ -54,7 +54,7 @@
       { year: 2026, kind: "death", src: DD, text: "Seen in flashback: killed when Steve and Peggy's arrival on Earth-828 blew up Doom's experiment." },
     ],
     "doom-s-witches": [
-      { year: 2026, kind: "death", src: DD, text: "One witch is killed, though Doom later claims to have brought her back." },
+      { year: 2026, kind: "death", src: DD, text: "One witch, disguised as Mobius, is killed by Thor." },
     ],
     "kang-he-who-remains-variants": [
       { year: 2021, kind: "death", src: "Loki (season 1)", text: "He Who Remains is killed by Sylvie." },
@@ -65,12 +65,12 @@
       { year: 2018, kind: "death", src: "Avengers: Infinity War", text: "Thanos rips the Mind Stone out of his head." },
       { year: 2021, kind: "death", src: "WandaVision", text: "The Vision Wanda made fades when her hex ends." },
       { year: 2021, kind: "return", src: "WandaVision", text: "The rebuilt White Vision leaves with the old Vision's memories." },
-      { year: 2026, kind: "death", src: "VisionQuest", text: "Dies in the final battle." },
-      { year: 2026, kind: "return", src: "VisionQuest", text: "Brought back after the final battle." },
+      { year: 2026, kind: "death", src: "VisionQuest", text: "Mortally wounded early in the series, and struck down again in the finale." },
+      { year: 2026, kind: "return", src: "VisionQuest", text: "Revived both times by Wanda's sons: by Tommy, then by Tommy and Billy together." },
     ],
     "ultron": [
       { year: 2015, kind: "death", src: "Avengers: Age of Ultron", text: "Seemingly destroyed by Vision." },
-      { year: 2026, kind: "return", src: "VisionQuest", text: "Vision secretly kept him alive. He builds a new body and survives the finale." },
+      { year: 2026, kind: "return", src: "VisionQuest", text: "Revealed to be alive: Vision had uploaded him into his own mind. He gets a body back and survives the finale." },
     ],
     "agatha-harkness": [
       { year: 2024, kind: "death", src: "Agatha All Along", text: "Taken by Death (Rio Vidal)." },
@@ -116,7 +116,7 @@
       { year: 2021, kind: "death", src: "WandaVision", text: "Revealed to have died of cancer between _Captain Marvel_ and _WandaVision_." },
     ],
     "sara-grey": [
-      { year: 2026, kind: "death", src: "Spider-Man: Brand New Day", text: "Revealed to have died before the film, from Damage Control's experiments." },
+      { year: 2026, kind: "death", src: "Spider-Man: Brand New Day", text: "Jean learns that Sara died after Damage Control kidnapped her." },
     ],
     "doctor-strange-variants-defender-sinister-earth-838-s-supreme": [
       { year: 2022, kind: "death", src: MOM, text: "All die in or just before the film." },

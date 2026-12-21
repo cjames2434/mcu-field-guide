@@ -15,7 +15,7 @@ window.MCU_PREDICTIONS = {
     {
       id: "beats-doom",
       q: "Who finally beats Doom?",
-      context: `Only [[steve-rogers|Steve]] and the [[tony-stark-variant-stark-solutions|Stark Solutions Tony]] remember the old reality. In the comics' _Secret Wars_ (2015), it's Reed Richards who faces Doom at the end.`,
+      context: `[[steve-rogers|Steve]] seems to remember the old reality, and the [[tony-stark-variant-stark-solutions|Stark Solutions Tony]] arrived from outside it. In the comics' _Secret Wars_ (2015), it's Reed Richards who faces Doom at the end.`,
       options: ["Steve Rogers", "The Stark Solutions Tony", "Reed Richards", "Franklin Richards", "Wanda Maximoff", "It takes everyone together"],
     },
     {
@@ -63,7 +63,7 @@ window.MCU_PREDICTIONS = {
     {
       id: "steve",
       q: "How does Steve's story end?",
-      context: `He's fighting in the pits as "Nomad," remembering everything, and in Doomsday's final act he couldn't lift Mjolnir.`,
+      context: `He's fighting in the pits as "Nomad," apparently still remembering the old reality, and in Doomsday's final act he couldn't lift Mjolnir.`,
       options: ["He gets his family back", "He dies saving everyone", "He survives, but without them", "Something else"],
     },
     {
@@ -75,7 +75,7 @@ window.MCU_PREDICTIONS = {
     {
       id: "red-hulks",
       q: "Who leads the Red Hulk army?",
-      context: `In the post-credits scene a mohawked Red Hulk rides [[devil-dinosaur|Devil Dinosaur]]. In the comics' Battleworld, a Hulk called the Red King rules a land of Hulks.`,
+      context: `In the post-credits scene a mohawked Red Hulk rides a dinosaur widely identified as [[devil-dinosaur|Devil Dinosaur]]. In the comics' Battleworld, a Hulk called the Red King rules a land of Hulks.`,
       options: ["Thaddeus Ross", "A Bruce Banner variant", "A Hulk we've never met", "Someone else"],
     },
     {
@@ -96,7 +96,7 @@ window.MCU_PREDICTIONS = {
     },
     {
       name: "On Battleworld",
-      note: "Doom's court, the two who remember, and the post-credits newcomers.",
+      note: "Doom's court, Steve, the Stark Solutions Tony and the post-credits newcomers.",
       ids: ["victor-von-doom-doctor-doom", "steve-rogers", "tony-stark-variant-stark-solutions", "reed-richards-mister-fantastic", "sue-storm-invisible-woman", "johnny-storm-human-torch", "ben-grimm-the-thing", "red-hulk-army", "devil-dinosaur"],
     },
     {

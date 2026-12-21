@@ -22,23 +22,23 @@ window.MCU_MULTIVERSE = {
     {
       id: "earth-828", name: "Earth-828", sub: "The Fantastic Four's world", fate: "fused", x: 575, y: 300,
       universe: "Earth-828 (Fantastic Four)",
-      who: ["victor-von-doom-doctor-doom", "reed-richards-mister-fantastic", "sue-storm-invisible-woman", "johnny-storm-human-torch", "ben-grimm-the-thing", "franklin-richards", "valeria-malachi-von-doom", "galactus", "shalla-bal-silver-surfer", "harvey-elder-mole-man"],
+      who: ["victor-von-doom-doctor-doom", "reed-richards-mister-fantastic", "sue-storm-invisible-woman", "johnny-storm-human-torch", "ben-grimm-the-thing", "franklin-richards", "valeria-malachi-von-doom", "galactus", "shalla-bal-silver-surfer", "harvey-elder-mole-man", "steve-rogers", "peggy-carter", "james-rogers"],
       titles: ["the-fantastic-four-first-steps", "thunderbolts", "avengers-doomsday"],
-      note: `A retro-futuristic 1960s, home of the Fantastic Four and of Doom, whose wife and son died here when Steve and Peggy's arrival blew up his experiment. It collides with Earth-616 to become Battleworld.`,
+      note: `A retro-futuristic 1960s, home of the Fantastic Four and of Doom, whose wife and son died here when Steve and Peggy's arrival blew up his experiment. A Loki variant had brought Steve and Peggy here from Earth-616 to hide them from the TVA, and they were raising their son James here when Doom took Peggy and James. It collides with Earth-616 to become Battleworld.`,
     },
     {
       id: "earth-10005", name: "Earth-10005", sub: "The X-Men's world, and Deadpool's", fate: "destroyed", x: 391, y: 174,
       universe: "Fox universes & the Void",
       who: ["professor-charles-xavier", "erik-lehnsherr-magneto", "scott-summers-cyclops", "hank-mccoy-beast", "kurt-wagner-nightcrawler", "raven-darkholme-mystique", "other-fox-x-men-jean-grey-storm-rogue-etc", "wade-wilson-deadpool", "logan-wolverine"],
       titles: ["x-men", "x-men-days-of-future-past", "deadpool", "logan", "deadpool-and-wolverine", "avengers-doomsday"],
-      note: `The world of Fox's X-Men films and of Deadpool. In {{deadpool-and-wolverine|Deadpool & Wolverine}} the TVA said it was dying because its Wolverine was dead, until Wade brought in [[logan-wolverine|another Logan]]. In Doomsday it collapses during the fight with Doom's Sentinels: Cyclops stays behind, Nightcrawler and Beast die, and Mystique is never found.`,
+      note: `The world of Fox's X-Men films and of Deadpool. In {{deadpool-and-wolverine|Deadpool & Wolverine}} the TVA said it was dying because its Wolverine was dead, until Wade brought in [[logan-wolverine|another Logan]]. In Doomsday, Doom's Sentinels attack it and Doom turns its own cannon on it, destroying it: Cyclops stays behind, Nightcrawler and Beast die, and Mystique is never found.`,
     },
     {
       id: "raimi", name: "Tobey Maguire's Earth", sub: "Sam Raimi's Spider-Man world", fate: "destroyed", x: 290, y: 214,
       universe: "Sony Spider-Man worlds",
       who: ["peter-parker-spider-man-tobey-maguire"],
       titles: ["spider-man-2002", "spider-man-2", "spider-man-3", "spider-man-no-way-home", "avengers-doomsday"],
-      note: `In Doomsday's opening battle it's colliding with the X-Men's Earth. Magneto sends an anti-matter bomb that destroys it, and Peter dies in the fall. The Green Goblin, Doctor Octopus and the Sandman of {{spider-man-no-way-home|No Way Home}} came from here.`,
+      note: `In Doomsday's opening battle it's colliding with the X-Men's Earth. Magneto sets off an anti-matter bomb that destroys it, and Peter dies in a fall Magneto causes. The Green Goblin, Doctor Octopus and the Sandman of {{spider-man-no-way-home|No Way Home}} came from here.`,
     },
     {
       id: "webb", name: "Andrew Garfield's Earth", sub: "The Amazing Spider-Man world", fate: "gone", x: 203, y: 277,
@@ -58,12 +58,6 @@ window.MCU_MULTIVERSE = {
       id: "what-if", name: "The What If…? worlds", sub: "Animated alternate universes", fate: "gone", x: 94, y: 456,
       titles: ["what-if"],
       note: `The Watcher's worlds: Captain Carter's, Strange Supreme's, the zombie Avengers'. Doomsday says every universe outside the last three is gone.`,
-    },
-    {
-      id: "steve-peggy", name: "Steve and Peggy's reality", sub: "The branch where Steve stayed in the past", fate: "unclear", x: 609, y: 174,
-      who: ["steve-rogers", "peggy-carter", "james-rogers"],
-      titles: ["avengers-endgame", "avengers-doomsday"],
-      note: `The life Steve chose at the end of {{avengers-endgame|Endgame}}, where he and Peggy raised their son James. Their arrival on Earth-828 blew up Doom's experiment. Doom took Peggy and James; what became of this reality itself isn't shown.`,
     },
     {
       id: "binary", name: "Binary's world", sub: "Where Monica is stranded", fate: "unclear", x: 710, y: 214,
@@ -106,7 +100,7 @@ window.MCU_MULTIVERSE = {
       universe: "TVA",
       who: ["mobius-m-mobius", "hunter-b-15-verity-willis", "ouroboros-o-b"],
       titles: ["loki", "deadpool-and-wolverine", "avengers-doomsday"],
-      note: `The agency that once pruned every timeline but one, and after _Loki_ watched over the branches. Doom had most of it killed, Mobius among them.`,
+      note: `The agency that once pruned every timeline but one, and after _Loki_ watched over the branches. By Doomsday most of it has been killed, Mobius among them.`,
     },
     {
       id: "void", name: "The Void", sub: "The TVA's dumping ground", x: 910, y: 600,
@@ -148,27 +142,27 @@ window.MCU_MULTIVERSE = {
     {
       id: "pits", name: "The pits", x: 250, y: 250, icon: "pits",
       who: ["steve-rogers"],
-      note: `Doom left Steve alive and remembering, fighting in Battleworld's pits as the gladiator "Nomad."`,
+      note: `Doom left Steve alive, fighting in Battleworld's pits as the gladiator "Nomad." Recaps say he still remembers the old reality.`,
     },
     {
       id: "crash", name: "The crash site", x: 210, y: 430, icon: "crash",
       who: ["tony-stark-variant-stark-solutions"],
-      note: `In the final scene before the credits, an escape pod marked "Stark Solutions" crash-lands, and a long-haired Tony Stark opens his eyes. He and Steve are the only two people on Battleworld who remember the old reality.`,
+      note: `In the final scene before the credits, an escape pod marked "Stark Solutions" crash-lands, and a long-haired Tony Stark opens his eyes. He's a Tony from Earth-1438 who escaped an incursion, so he comes from outside Doom's new world.`,
     },
     {
       id: "red-hulks", name: "The Red Hulks' land", x: 790, y: 330, icon: "hulk", postCredits: true,
       who: ["red-hulk-army", "devil-dinosaur"],
-      note: `A post-credits scene shown only in Infinity Vision theaters: an army of Red Hulks riding dinosaurs across Battleworld, led by one with a mohawk riding Devil Dinosaur. Who they are isn't confirmed.`,
+      note: `A post-credits scene shown only in Infinity Vision theaters: an army of Red Hulks riding dinosaurs across Battleworld, led by one with a mohawk riding a dinosaur widely identified as Devil Dinosaur. Marvel hasn't said who they are.`,
     },
   ],
 
   /* How the last worlds ended, in the order Avengers: Doomsday shows. */
   ending: [
-    { text: `Before the film: Doom kills Loki at the end of time and tears out the World Heart. Most of the TVA, Mobius among them, is killed on his orders.` },
+    { text: `Before the film: Doom kills Loki at the end of time and tears out the World Heart. Most of the TVA, Mobius among them, is killed.` },
     { text: `Every universe but four is already gone, among them Andrew Garfield's and the Void survivors' worlds.` },
     { text: `Opening battle: Magneto's anti-matter bomb destroys Tobey Maguire's Earth, which was colliding with the X-Men's. Three universes are left.` },
-    { text: `The cannons meant to hold the worlds apart fail; Doom sabotaged them. Scott Lang dies in one.` },
-    { text: `Earth-10005, the X-Men's world, collapses during the fight with Doom's Sentinels.` },
+    { text: `Doom takes over the cannons meant to stop the collision. Scott Lang dies destroying one, and Sue Storm and Namor destroy another.` },
+    { text: `Doom turns Earth-10005's own cannon on it, destroying the X-Men's world.` },
     { text: `Doom sacrifices James Rogers to the World Heart. Earth-616 and Earth-828 collide, and Doom builds Battleworld from them.` },
   ],
 };

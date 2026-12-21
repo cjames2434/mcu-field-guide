@@ -69,7 +69,7 @@ window.MCU_GLOSSARY = [
     def: [
       `The world of Fox's X-Men films, as the TVA numbers it in {{deadpool-and-wolverine|Deadpool & Wolverine}} (2024). Its anchor being, Logan, died in {{logan|Logan}} (2017), so the whole universe has started to fade.`,
     ],
-    dd: `One of the last three universes. It collapses during the fight with Doom's Sentinels, after Cyclops stays behind so the others can escape.`,
+    dd: `One of the last three universes. Doom turns its own cannon on it and destroys it; Cyclops stays behind so the others can escape.`,
     first: "deadpool-and-wolverine", seen: ["avengers-doomsday"],
     chars: ["wade-wilson-deadpool", "logan-wolverine", "professor-charles-xavier", "erik-lehnsherr-magneto", "scott-summers-cyclops"],
     see: ["anchor-being", "x-men", "sentinels"],
@@ -108,7 +108,7 @@ window.MCU_GLOSSARY = [
   {
     id: "branch", term: "Branch timeline", aka: ["branched reality"], cat: "multiverse",
     def: [
-      `A new timeline that splits off when the past changes. {{avengers-endgame|Endgame}} sets the rule: going back and changing the past doesn't rewrite your own future, it creates a new reality. That's why the Avengers return each Infinity Stone after the time heist, and why Steve's life with Peggy plays out in a reality of its own.`,
+      `A new timeline that splits off when the past changes. {{avengers-endgame|Endgame}} sets the rule: going back and changing the past doesn't rewrite your own future, it creates a new reality. That's why the Avengers return each Infinity Stone after the time heist. Whether Steve's life with Peggy split off a branch of its own is something the _Endgame_ filmmakers disagreed about; Doomsday has a Loki variant move Steve and Peggy from Earth-616 to Earth-828 to hide them from the TVA.`,
     ],
     first: "avengers-endgame", seen: ["loki"],
     chars: ["steve-rogers", "peggy-carter"],
@@ -121,7 +121,7 @@ window.MCU_GLOSSARY = [
       `The Time Variance Authority: a bureaucracy outside time that kept history on the Sacred Timeline, arresting variants and "pruning" branches. Its agents were variants themselves, taken from their timelines and made to forget. He Who Remains founded it.`,
       `After {{loki|Loki}} season 2, the TVA's job changes from cutting branches to watching over them. In {{deadpool-and-wolverine|Deadpool & Wolverine}}, one of its agents, Mr. Paradox, tries to speed up a universe's end.`,
     ],
-    dd: `Before the film starts, most of the TVA, Mobius among them, has been killed on Doom's orders.`,
+    dd: `Before the film starts, most of the TVA, Mobius among them, has been killed off-screen. The "Mobius" Thor and Steve meet there is one of Doom's witches in disguise.`,
     first: "loki", seen: ["deadpool-and-wolverine", "avengers-doomsday"],
     chars: ["mobius-m-mobius", "hunter-b-15-verity-willis", "ouroboros-o-b", "loki-2012-variant-god-of-stories"],
     see: ["sacred-timeline", "variant", "the-void", "time-ripper"],
@@ -288,7 +288,7 @@ window.MCU_GLOSSARY = [
     id: "battleworld", term: "Battleworld", cat: "doomsday",
     def: [
       `The one world Doom builds after ending the multiverse. The collision of Earth-616 and Earth-828 gives him the ground, and the World Heart, with James Rogers inside it, powers it.`,
-      `Its people were given new memories, so almost no one knows anything was ever different. Only Steve Rogers and the newly arrived Stark Solutions Tony remember the old reality.`,
+      `Its people were given new memories, so almost no one knows anything was ever different. Steve Rogers seems to remember the old reality, and the newly arrived Stark Solutions Tony comes from outside it.`,
     ],
     comics: `Battleworld comes from the comics. In _Secret Wars_ (1984), it's a planet the godlike Beyonder builds as a battleground for heroes and villains. In _Secret Wars_ (2015), it's Doom's patchwork world, stitched from the fragments of dead universes and ruled by him as God Emperor.`,
     first: "avengers-doomsday",
@@ -323,7 +323,7 @@ window.MCU_GLOSSARY = [
     id: "doom-vault", term: "Doom's vault", cat: "doomsday",
     def: [
       `Where Doom keeps the heroes he captured, frozen, with Wanda Maximoff at its center; he says no one gave him more trouble. He has been taking the frozen heroes' powers. Sue Storm finds it during the attack on Latveria.`,
-      `Everyone in the vault is alive, so they can be freed. Among them: Carol Danvers, Bruce Banner, Doctor Strange, Tom Holland's Spider-Man, Peggy Carter, most of the new Avengers, and Deadpool and Wolverine.`,
+      `Everyone in the vault is alive, so they can be freed. Among them: Carol Danvers, Bruce Banner, Doctor Strange, Tom Holland's Spider-Man, Peggy Carter, Sam Wilson, Shuri, Bucky Barnes, most of the New Avengers, and Deadpool and Wolverine.`,
     ],
     first: "avengers-doomsday",
     chars: ["wanda-maximoff-scarlet-witch", "franklin-richards", "carol-danvers-captain-marvel", "peter-parker-spider-man-tom-holland"],
@@ -333,7 +333,7 @@ window.MCU_GLOSSARY = [
   {
     id: "doom-witches", term: "Doom's witches", cat: "doomsday",
     def: [
-      `Doom's followers in Doomsday. One attacks Professor X and uses his mental link with Bob Reynolds to shut Bob down; they stab Yelena Belova and Gambit, and freeze Sue Storm when she nearly kills Doom. One witch is killed, though Doom later claims to have brought her back.`,
+      `Doom's followers in Doomsday. One attacks Professor X and uses his mental link with Bob Reynolds to shut Bob down; they stab Yelena Belova and Gambit, and freeze Sue Storm when she nearly kills Doom. One, disguised as Mobius, is waiting for Thor and Steve at the TVA, and Thor kills her. On Earth-616 the witches overpower the heroes holding the worlds apart.`,
     ],
     first: "avengers-doomsday",
     chars: ["doom-s-witches", "victor-von-doom-doctor-doom"],
@@ -343,17 +343,17 @@ window.MCU_GLOSSARY = [
   {
     id: "cannons", term: "The cannons", cat: "doomsday",
     def: [
-      `Giant cannons Reed Richards builds with Doom to hold the colliding worlds apart. The heroes split into cannon teams, but Doom has secretly sabotaged them. Scott Lang dies when his cannon blows, and Shuri and Namor sink theirs so it explodes underwater.`,
+      `Giant cannons, one on each of the last three Earths, that Reed Richards builds with Doom's help to stop the collision. Doom takes control of the Earth-616 and Earth-828 cannons and aims them at the X-Men's world. Scott Lang dies destroying the Earth-828 cannon, Sue Storm and Namor destroy the Earth-616 one, and Doom turns the X-Men's own cannon on their world.`,
     ],
     first: "avengers-doomsday",
-    chars: ["reed-richards-mister-fantastic", "scott-lang-ant-man", "shuri-black-panther", "namor"],
+    chars: ["reed-richards-mister-fantastic", "scott-lang-ant-man", "sue-storm-invisible-woman", "namor"],
     see: ["incursion", "battleworld"],
     link: [],
   },
   {
     id: "nomad", term: "Nomad", cat: "doomsday",
     def: [
-      `The name Steve Rogers fights under as a gladiator in Battleworld's pits. Doom left him alive and remembering the old reality.`,
+      `The name Steve Rogers fights under as a gladiator in Battleworld's pits. Doom left him alive, and recaps say he still remembers the old reality.`,
     ],
     comics: `Steve first took the name Nomad, "the man without a country," in _Captain America_ #180 (1974), when he gave up being Captain America after losing faith in his government.`,
     first: "avengers-doomsday",
@@ -364,7 +364,7 @@ window.MCU_GLOSSARY = [
   {
     id: "stark-solutions", term: "Stark Solutions", cat: "doomsday",
     def: [
-      `The name on the escape pod that crash-lands on Battleworld in Doomsday's last scene before the credits. Inside is a long-haired Tony Stark variant, who opens his eyes. He and Steve are the only two people on Battleworld who remember the old reality.`,
+      `The name on the escape pod that crash-lands on Battleworld in Doomsday's last scene before the credits. Inside is a long-haired Tony Stark variant, who opens his eyes. He's a Tony from Earth-1438 who escaped an incursion, so he comes from outside Doom's new world.`,
     ],
     first: "avengers-doomsday",
     chars: ["tony-stark-variant-stark-solutions"],
@@ -387,7 +387,7 @@ window.MCU_GLOSSARY = [
     def: [
       `Giant robots built to hunt mutants. In {{x-men-days-of-future-past|Days of Future Past}} (2014) they wipe out most mutants in a dark future.`,
     ],
-    dd: `On the X-Men's world, Shang-Chi, Thor, Yelena, Reed and the mutants fight Doom's Sentinels as the Earth collapses.`,
+    dd: `On the X-Men's world, Shang-Chi, Thor, Yelena, Reed and the mutants fight Doom's Sentinels, which kill several X-Men, before Doom turns the X-Men's own cannon on their world.`,
     seen: ["x-men-days-of-future-past", "avengers-doomsday"],
     see: ["mutant", "x-men", "earth-10005"],
     link: ["Sentinels"],
@@ -547,7 +547,7 @@ window.MCU_GLOSSARY = [
     def: [
       `The power of Asgard's king. In the comics, Thor inherits it from his father Odin.`,
     ],
-    dd: `Thor unleashes it to beat Doom and tear off his mask, then hesitates at Tony Stark's face underneath, and Doom kills him.`,
+    dd: `Thor unleashes it, nearly defeats Doom and tears off his mask, then hesitates at Tony Stark's face underneath, and Doom kills him.`,
     seen: ["avengers-doomsday"],
     chars: ["thor-odinson", "odin"],
     see: ["mjolnir", "valhalla"],
@@ -568,7 +568,7 @@ window.MCU_GLOSSARY = [
     def: [
       `Thaddeus Ross's Hulk form, revealed in {{captain-america-brave-new-world|Brave New World}} (2025).`,
     ],
-    dd: `A post-credits scene shown only in Infinity Vision theaters finds an army of Red Hulks riding dinosaurs across Battleworld, led by one with a mohawk riding Devil Dinosaur. Who they are isn't confirmed.`,
+    dd: `A post-credits scene shown only in Infinity Vision theaters finds an army of Red Hulks riding dinosaurs across Battleworld, led by one with a mohawk riding a dinosaur widely identified as Devil Dinosaur. Marvel hasn't said who they are.`,
     comics: `In _Planet Hulk_ (2015), a _Secret Wars_ tie-in, Doom sends a gladiator Steve Rogers, with Devil Dinosaur, into Greenland, a Battleworld domain full of Hulks, to rescue Bucky from the Red King.`,
     first: "captain-america-brave-new-world", seen: ["avengers-doomsday"],
     chars: ["thaddeus-thunderbolt-ross-red-hulk", "red-hulk-army", "devil-dinosaur"],
@@ -723,7 +723,7 @@ window.MCU_GLOSSARY = [
   {
     id: "mirror-dimension", term: "Mirror Dimension", cat: "places",
     def: [
-      `A reflection of the real world where sorcerers can fight unseen; nothing that happens there touches reality. Strange traps Peter Parker in it in {{spider-man-no-way-home|No Way Home}}, and loses.`,
+      `A reflection of the real world where sorcerers can fight unseen; nothing that happens there touches reality. Strange pulls Peter Parker into it in {{spider-man-no-way-home|No Way Home}}, and Peter traps him there instead.`,
     ],
     first: "doctor-strange", seen: ["spider-man-no-way-home"],
     chars: ["stephen-strange-doctor-strange", "peter-parker-spider-man-tom-holland"],
@@ -787,7 +787,7 @@ window.MCU_GLOSSARY = [
     def: [
       `Earth's mightiest heroes. Nick Fury first mentions the "Avengers Initiative" in the post-credits scene of {{iron-man|Iron Man}} (2008); the team forms in {{the-avengers|The Avengers}} (2012), splits in {{captain-america-civil-war|Civil War}} and comes back together for {{avengers-endgame|Endgame}}.`,
     ],
-    dd: `Sam Wilson, now Captain America, leads the new Avengers into the fight against Doom.`,
+    dd: `Sam Wilson, now Captain America, leads the Avengers into the fight against Doom.`,
     first: "iron-man", seen: ["the-avengers", "avengers-endgame", "avengers-doomsday"],
     chars: ["sam-wilson-captain-america", "tony-stark-iron-man-main-mcu", "steve-rogers", "thor-odinson", "natasha-romanoff-black-widow", "clint-barton-hawkeye"],
     see: ["new-avengers", "sokovia-accords", "shield"],
@@ -798,7 +798,7 @@ window.MCU_GLOSSARY = [
     def: [
       `In {{thunderbolts|Thunderbolts*}} (2025), a team of misfit agents Valentina tried to dispose of, led by Yelena Belova, saves New York from the Void. Valentina then presents them to the public as "the New Avengers."`,
     ],
-    dd: `Most of the new Avengers end up frozen in Doom's vault.`,
+    dd: `Yelena leads the New Avengers in Doomsday, and most of them end up frozen in Doom's vault.`,
     first: "thunderbolts", seen: ["avengers-doomsday"],
     chars: ["yelena-belova", "bob-reynolds-sentry-the-void", "john-walker-u-s-agent", "alexei-shostakov-red-guardian", "ava-starr-ghost", "bucky-barnes-winter-soldier", "valentina-allegra-de-fontaine"],
     see: ["sentry", "avengers", "red-room"],
@@ -850,7 +850,7 @@ window.MCU_GLOSSARY = [
     def: [
       `Professor Charles Xavier's team of mutants, fighting for a world that fears them. Fox made their films from 2000 to 2020. In the main MCU, new mutants are starting to appear, from Kamala Khan to Jean Grey.`,
     ],
-    dd: `The Fox X-Men fight Doom on their collapsing Earth. Cyclops, Nightcrawler and Beast die there; Xavier, Magneto, Mystique and Gambit's fates are left open.`,
+    dd: `The Fox X-Men fight Doom's Sentinels on their own Earth before Doom destroys it with its own cannon. Cyclops, Nightcrawler and Beast die there; Xavier, Magneto, Mystique and Gambit's fates are left open.`,
     first: "x-men", seen: ["x-men-days-of-future-past", "deadpool-and-wolverine", "avengers-doomsday"],
     chars: ["professor-charles-xavier", "erik-lehnsherr-magneto", "scott-summers-cyclops", "hank-mccoy-beast", "kurt-wagner-nightcrawler", "raven-darkholme-mystique", "remy-lebeau-gambit", "logan-wolverine"],
     see: ["mutant", "sentinels", "earth-10005", "fox-deal"],
@@ -859,7 +859,7 @@ window.MCU_GLOSSARY = [
   {
     id: "fantastic-four", term: "Fantastic Four", aka: ["Marvel's First Family"], cat: "groups",
     def: [
-      `Reed Richards, Sue Storm, Johnny Storm and Ben Grimm, astronauts changed by cosmic rays. Stan Lee and Jack Kirby created them in 1961, starting Marvel's age of superheroes. Fox made films about them in 2005, 2007 and 2015; the MCU's arrive on Earth-828 in {{the-fantastic-four-first-steps|First Steps}} (2025).`,
+      `Reed Richards, Sue Storm, Johnny Storm and Ben Grimm, astronauts changed by cosmic rays. Stan Lee and Jack Kirby created them in 1961, starting Marvel's age of superheroes. Fox made films about them in 2005, 2007 and 2015; the MCU's own version, from Earth-828, arrives in {{the-fantastic-four-first-steps|First Steps}} (2025).`,
     ],
     dd: `On Battleworld, none of them remembers the old reality: Reed is Doom's herald, Sue stands in his court dressed in black, Johnny's flames burn sideways, and Ben is made of black stone and molten lava.`,
     first: "fantastic-four-2005", seen: ["the-fantastic-four-first-steps", "avengers-doomsday"],

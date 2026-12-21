@@ -189,7 +189,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "gorr-the-god-butcher": {
     who: `Gorr was a grieving father who turned on the gods with a sword that can kill them.`,
     story: [
-      `In _Thor: Love and Thunder_ (2022) his daughter dies while the god he worships mocks him, and he takes up the Necrosword and swears to kill every god. He kidnaps Asgard's children to reach Eternity, but in the end uses his wish to bring back his daughter, [[love-gorr-s-daughter|Love]], and dies, leaving her with Thor.`,
+      `In _Thor: Love and Thunder_ (2022) his daughter dies and the god he worships mocks him, so he takes up the Necrosword and swears to kill every god. He kidnaps Asgard's children to reach Eternity, but in the end uses his wish to bring back his daughter, [[love-gorr-s-daughter|Love]], and dies, leaving her with Thor.`,
     ],
     doomsday: `He died before Doomsday.`,
   },

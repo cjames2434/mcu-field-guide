@@ -88,7 +88,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "reed-richards-mister-fantastic": {
     moments: [
       ["the-fantastic-four-first-steps", `Faces Galactus on Earth-828 and sends him through a portal, with the whole family's help.`],
-      ["avengers-doomsday", `Builds giant cannons with Doom to hold the worlds apart, not knowing Doom is sabotaging them. He fights the Sentinels on the X-Men's world.`],
+      ["avengers-doomsday", `Builds giant cannons with Doom's help to stop the collision, not knowing Doom will take them over. He fights the Sentinels on the X-Men's world.`],
       ["avengers-doomsday", `Ends the film with his memory wiped, dressed in white as Doom's herald, announcing that Doom built Battleworld for his "chosen children."`],
     ],
     bonds: [

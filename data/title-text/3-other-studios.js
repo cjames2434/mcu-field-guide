@@ -73,10 +73,10 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
 
   "x-men-days-of-future-past": {
     summary: [
-      `In a bleak future, Sentinels, robots that can adapt to any power, have nearly wiped out mutants. The old [[professor-charles-xavier|Xavier]] and [[erik-lehnsherr-magneto|Magneto]] send Logan's mind back to 1973, to stop a young Mystique from killing the Sentinels' inventor, Bolivar Trask: her capture after the killing gave the program her DNA.`,
+      `In a bleak future, Sentinels, robots that can adapt to any power, have nearly wiped out mutants. The old [[professor-charles-xavier|Xavier]] and [[erik-lehnsherr-magneto|Magneto]] have Kitty Pryde send Logan's mind back to 1973, to stop a young Mystique from killing the Sentinels' inventor, Bolivar Trask: her capture after the killing gave the program her DNA.`,
       `Logan gathers the younger Charles and Erik, played by James McAvoy and Michael Fassbender, and Mystique spares Trask. The future is rewritten: Logan wakes in a happy school where Jean Grey and [[scott-summers-cyclops|Cyclops]] are alive.`,
     ],
-    matters: `The film that reset Fox's timeline. Doom's Sentinels fight the X-Men in Doomsday as their world collapses.`,
+    matters: `The film that reset Fox's timeline. Doom's Sentinels fight the X-Men in Doomsday before Doom destroys their world.`,
   },
 
   "deadpool": {
@@ -108,7 +108,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
     summary: [
       `Fox made X-Men films from 2000 to 2020: the original trilogy ({{x-men|X-Men}}, {{x2|X2}} and {{x-men-the-last-stand|The Last Stand}}), three Wolverine films ending with {{logan|Logan}}, a younger cast starting with _First Class_ (2011), and {{x-men-days-of-future-past|Days of Future Past}}, which brought both casts together. Disney bought Fox in 2019, which brought the X-Men, the Fantastic Four and Deadpool to Marvel Studios.`,
     ],
-    matters: `Doomsday treats the original cast's world, Earth-10005, as one of the last three universes, and it's destroyed during the fight with Doom's Sentinels. Xavier, Magneto, Cyclops, Nightcrawler, Mystique and Beast all return for it.`,
+    matters: `Doomsday treats the original cast's world, Earth-10005, as one of the last three universes, and Doom destroys it by turning its own cannon on it. Xavier, Magneto, Cyclops, Nightcrawler, Mystique and Beast all return for it.`,
   },
 
   "spider-man-2002": {

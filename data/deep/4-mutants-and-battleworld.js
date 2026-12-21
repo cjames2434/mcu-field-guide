@@ -26,7 +26,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["x-men", `Runs the school where mutants learn to control their powers, and leads the X-Men against Magneto.`],
       ["x-men-the-last-stand", `Disintegrated by Jean Grey as the Phoenix. After the credits, his mind speaks from another man's body.`],
-      ["x-men-days-of-future-past", `In a dying future, sends Logan's mind back to 1973 to save everyone.`],
+      ["x-men-days-of-future-past", `In a dying future, he and Magneto have Kitty Pryde send Logan's mind back to 1973 to save everyone.`],
       ["avengers-doomsday", `Helps Bob Reynolds join the fight, until one of Doom's witches attacks him and uses his mental link to shut Bob down. Most recaps count him dead.`],
     ],
     bonds: [
@@ -67,7 +67,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["x-men", `The X-Men's field leader, rivals with Logan over Jean.`],
       ["x-men-the-last-stand", `Killed by Jean Grey after she returns as the Phoenix.`],
       ["x-men-days-of-future-past", `Alive again in the better future Logan wakes up in.`],
-      ["avengers-doomsday", `As his Earth collapses, takes off his visor for one last optic blast at Doom's Sentinels and stays behind so the others can escape.`],
+      ["avengers-doomsday", `When Doom turns the X-Men's own cannon on their world, stays behind with one last optic blast so the others can escape.`],
     ],
     bonds: [
       ["professor-charles-xavier", `His teacher.`],
@@ -90,7 +90,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["victor-von-doom-doctor-doom", `His killer.`],
     ],
     powers: `A blue-furred genius with great strength and agility.`,
-    comics: `Created by Stan Lee and Jack Kirby in _X-Men_ #1 (1963). He looked human until 1972, when an experiment gave him his blue fur.`,
+    comics: `Created by Stan Lee and Jack Kirby in _X-Men_ #1 (1963). He looked human until 1972, when an experiment covered him in fur, soon colored blue.`,
   },
 
   "kurt-wagner-nightcrawler": {
@@ -181,7 +181,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "red-hulk-army": {
     moments: [
       ["captain-america-brave-new-world", `The MCU's first Red Hulk: President Ross, transformed by Samuel Sterns's gamma pills.`],
-      ["avengers-doomsday", `In a post-credits scene shown only in Infinity Vision theaters, an army of Red Hulks rides dinosaurs across Battleworld, led by one with a mohawk riding Devil Dinosaur. Who they are isn't confirmed.`],
+      ["avengers-doomsday", `In a post-credits scene shown only in Infinity Vision theaters, an army of Red Hulks rides dinosaurs across Battleworld, led by one with a mohawk riding a dinosaur widely identified as Devil Dinosaur. Who they are isn't confirmed.`],
     ],
     bonds: [
       ["thaddeus-thunderbolt-ross-red-hulk", `The first Red Hulk.`],

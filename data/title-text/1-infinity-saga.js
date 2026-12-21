@@ -30,7 +30,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
   "iron-man-2": {
     summary: [
       `Tony has refused to hand his armor to the government, but the arc reactor keeping him alive is slowly poisoning him with palladium. [[ivan-vanko-whiplash|Ivan Vanko]], whose father worked with [[howard-stark|Howard Stark]] and was deported, builds his own reactor and attacks Tony at the Monaco Grand Prix as Whiplash.`,
-      `Drunk and dying, Tony makes [[pepper-potts-rescue|Pepper]] CEO, and [[james-rhodey-rhodes-war-machine|Rhodey]] takes one of his suits, the start of War Machine. [[nick-fury|Nick Fury]] and his agent [[natasha-romanoff-black-widow|Natasha Romanoff]], undercover as Tony's new assistant, point him to his father's work, and Tony finds a new element hidden in Howard's model of the 1974 Stark Expo. He builds a reactor that doesn't poison him.`,
+      `Dying, Tony makes [[pepper-potts-rescue|Pepper]] CEO, and after his drunken birthday party [[james-rhodey-rhodes-war-machine|Rhodey]] takes one of his suits, the start of War Machine. [[nick-fury|Nick Fury]] and his agent [[natasha-romanoff-black-widow|Natasha Romanoff]], undercover as Tony's new assistant, point him to his father's work, and Tony finds a new element hidden in Howard's model of the 1974 Stark Expo. He builds a reactor that doesn't poison him.`,
       `Vanko teams up with rival arms maker Justin Hammer and takes over Hammer's drones and Rhodey's armor at the Stark Expo. Tony and Rhodey beat him. Fury tells Tony he isn't suitable for the Avengers Initiative but can consult. After the credits, [[phil-coulson|Coulson]] finds a hammer in a crater in New Mexico.`,
     ],
     matters: `Natasha Romanoff's first film, and the start of War Machine. It also sets up Howard Stark as a man whose work outlives him, which pays off in _Endgame_ when Tony meets his father in 1970.`,
@@ -51,11 +51,11 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
 
   "captain-america-the-first-avenger": {
     summary: [
-      `In 1942, scrawny Brooklyn kid [[steve-rogers|Steve Rogers]] keeps getting turned down by the army until Dr. Abraham Erskine picks him for a super-soldier program, where he meets Agent [[peggy-carter|Peggy Carter]] and [[howard-stark|Howard Stark]]. The serum works, but a HYDRA assassin kills Erskine, and Steve ends up on stage selling war bonds as "Captain America."`,
+      `During World War II, scrawny Brooklyn kid [[steve-rogers|Steve Rogers]] keeps getting turned down by the army until Dr. Abraham Erskine picks him for a super-soldier program, where he meets Agent [[peggy-carter|Peggy Carter]] and [[howard-stark|Howard Stark]]. The serum works, but a HYDRA assassin kills Erskine, and Steve ends up on stage selling war bonds as "Captain America."`,
       `When his best friend [[bucky-barnes-winter-soldier|Bucky Barnes]]' unit is captured, Steve goes alone behind enemy lines and frees them. With the Howling Commandos he takes down HYDRA bases and captures the scientist [[arnim-zola|Arnim Zola]] from a train in the Alps, but Bucky falls from the train and is presumed dead.`,
       `HYDRA's leader, the [[red-skull|Red Skull]], is using the Tesseract to power his weapons. Steve fights him aboard a bomber headed for America; the Skull grabs the Tesseract and vanishes in a beam of light. With no way to land the plane safely, Steve says goodbye to Peggy over the radio, promising her a dance, and crashes into the Arctic. He wakes up in present-day New York, nearly seventy years later.`,
     ],
-    matters: `Doomsday is built on this film's love story. Steve finally got his dance with Peggy at the end of _Endgame_, and Doomsday shows the life he made with her and their son [[james-rogers|James]] in another branch of reality: the life [[victor-von-doom-doctor-doom|Doom]] tears apart to punish him.`,
+    matters: `Doomsday is built on this film's love story. Steve finally got his dance with Peggy at the end of _Endgame_, and Doomsday shows the life he made with her and their son [[james-rogers|James]] on Earth-828, where a Loki variant had hidden them from the TVA: the life [[victor-von-doom-doctor-doom|Doom]] tears apart to punish him.`,
     trivia: [
       `The Tesseract is the Space Stone, one of the six Infinity Stones.`,
       `Both "deaths" here are fake: Bucky survives his fall and becomes the Winter Soldier, and the Red Skull turns up on Vormir in _Infinity War_.`,
@@ -99,7 +99,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `Branded a fugitive, Steve teams up with Natasha and the veteran [[sam-wilson-captain-america|Sam Wilson]]. [[arnim-zola|Arnim Zola]], his mind saved in an old computer, tells them HYDRA has been growing inside S.H.I.E.L.D. since the war. The senior official [[alexander-pierce|Alexander Pierce]] is HYDRA, and Insight's targets are millions of people who might resist it, Steve among them.`,
       `The Winter Soldier is [[bucky-barnes-winter-soldier|Bucky Barnes]], brainwashed and kept on ice since his fall. Fury, alive, joins Steve, Sam and [[maria-hill|Maria Hill]] to bring down the Helicarriers. Steve refuses to fight Bucky and falls into the river; Bucky pulls him out. Natasha dumps S.H.I.E.L.D.'s secrets online, and S.H.I.E.L.D. collapses. In the mid-credits scene, Baron Strucker has Loki's scepter, and two prisoners: the twins [[pietro-maximoff-quicksilver|Pietro]] and [[wanda-maximoff-scarlet-witch|Wanda Maximoff]].`,
     ],
-    matters: `Sam Wilson enters here, and Steve's loyalty to Bucky starts to split the Avengers. In Doomsday, Sam is the Captain America leading the new Avengers, and he and Bucky both end up frozen in Doom's vault.`,
+    matters: `Sam Wilson enters here, and Steve's loyalty to Bucky starts to split the Avengers. In Doomsday, Sam is the Captain America leading the Avengers, and he and Bucky both end up frozen in Doom's vault.`,
     trivia: [
       `[[sharon-carter-power-broker|Sharon Carter]], Peggy's great-niece, first appears as Steve's neighbor, "Agent 13."`,
     ],
@@ -129,7 +129,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `Hank's former protégé Darren Cross has nearly copied the shrinking technology as the Yellowjacket suit and plans to sell it, to HYDRA among others. Hank and his daughter [[hope-van-dyne-wasp|Hope van Dyne]] train Scott for a heist. A flashback shows Hank's wife, [[janet-van-dyne|Janet]], the original Wasp, shrinking between molecules to disarm a missile in 1987 and getting lost in the Quantum Realm.`,
       `Scott and Cross fight in Cassie's bedroom. To destroy Cross's suit, Scott goes subatomic and drifts into the Quantum Realm, then finds his way back, which gives Hank hope that Janet is alive. In the mid-credits scene Hope gets her own Wasp suit; after the credits, Steve and Sam have found Bucky.`,
     ],
-    matters: `Scott's way out of the Quantum Realm is what lets him escape it in _Endgame_ and suggest the time heist. In Doomsday, Scott dies shrinking down inside a sabotaged cannon, just after giving Cassie the family sponge-cake recipe.`,
+    matters: `Scott's way out of the Quantum Realm is what lets him escape it in _Endgame_ and suggest the time heist. In Doomsday, Scott dies shrinking down inside a cannon Doom has taken over, just after giving Cassie the family sponge-cake recipe.`,
   },
 
   "captain-america-civil-war": {
@@ -138,7 +138,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `Both sides recruit. Tony brings in [[peter-parker-spider-man-tom-holland|Peter Parker]] and [[t-challa-black-panther|T'Challa]], who wants revenge for his father; Steve has [[sam-wilson-captain-america|Sam]], [[wanda-maximoff-scarlet-witch|Wanda]], [[clint-barton-hawkeye|Clint]] and [[scott-lang-ant-man|Scott]]. They fight at a German airport, and [[james-rhodey-rhodes-war-machine|Rhodey]] is paralyzed in a fall.`,
       `The bombing was set up by [[helmut-zemo|Helmut Zemo]], who lost his family in Sokovia. In a Siberian bunker he shows Tony footage of the brainwashed Bucky killing Tony's parents, [[howard-stark|Howard]] and Maria Stark, in 1991, and Tony learns Steve knew. Steve and Bucky beat Tony, and Steve leaves his shield behind. T'Challa takes Zemo alive and later gives Bucky shelter in Wakanda.`,
     ],
-    matters: `The Avengers are still broken when Thanos arrives, and the rift between Steve and Tony isn't mended until _Endgame_. The Peggy who dies here is the main-timeline Peggy; the Peggy in Doomsday is from the branch of reality where Steve stayed with her.`,
+    matters: `The Avengers are still broken when Thanos arrives, and the rift between Steve and Tony isn't mended until _Endgame_. The Peggy who dies here is the main-timeline Peggy; the Peggy in Doomsday is the one Steve stayed with in the past, whom a Loki variant later moved to Earth-828.`,
   },
 
   "doctor-strange": {
