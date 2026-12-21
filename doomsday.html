@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCU Field Guide · Avengers: Doomsday</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Characters</a>
+      <a href="doomsday.html" aria-current="page">Doomsday</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="mastersheet.html">Mastersheet</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <p class="eyebrow">Avengers: Doomsday · released December 18, 2026</p>
+      <h1>How Doom won</h1>
+      <p class="lede">Avengers: Doomsday ends with Doctor Doom victorious and the multiverse gone. Here's how it happens, the world he builds in its place, and where every character ends up.</p>
+      <div class="spoiler-note">⚠ Full spoilers for Avengers: Doomsday</div>
+      <nav class="page-nav" aria-label="On this page">
+        <a href="#plot">The plot</a>
+        <a href="#battleworld">Battleworld</a>
+        <a href="#where">Who ended up where</a>
+        <a href="#next">What's next</a>
+      </nav>
+    </section>
+
+    <section class="dd-section" id="plot" aria-labelledby="plot-h">
+      <div class="section-head">
+        <p class="eyebrow">01 · The story</p>
+        <h2 id="plot-h">The plot</h2>
+        <p id="plot-note"></p>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </section>
+
+    <section class="dd-section" id="battleworld" aria-labelledby="bw-h">
+      <div class="section-head">
+        <p class="eyebrow">02 · The world he built</p>
+        <h2 id="bw-h">Battleworld</h2>
+      </div>
+      <div class="bw-text" id="bw-text"></div>
+      <div id="worlds"></div>
+    </section>
+
+    <section class="dd-section" id="where" aria-labelledby="where-h">
+      <div class="section-head">
+        <p class="eyebrow">03 · The aftermath</p>
+        <h2 id="where-h">Who ended up where</h2>
+        <p>Every character in the guide who is in the film, or whose fate the film decides, grouped by where Doom left them. Pick a group to jump to it.</p>
+      </div>
+      <div class="stats dd-tiles" id="where-tiles"></div>
+      <div id="where-groups"></div>
+      <section class="fate-group rest" id="where-rest"></section>
+    </section>
+
+    <section class="dd-section" id="next" aria-labelledby="next-h">
+      <div class="section-head">
+        <p class="eyebrow">04 · What's next</p>
+        <h2 id="next-h"><span id="next-film">Avengers: Secret Wars</span></h2>
+      </div>
+      <div class="next-grid">
+        <div class="panel threads-panel">
+          <h3>Threads left open</h3>
+          <ul class="threads" id="threads"></ul>
+        </div>
+        <div class="panel cast-panel">
+          <h3>Who's been linked to Secret Wars</h3>
+          <div id="cast"></div>
+          <a class="cast-link" id="cast-link" href="index.html">See them all in the character grid →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+
+  <script src="data/characters.js"></script>
+  <script src="data/doomsday-plot.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/doomsday.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCU Field Guide · Characters</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Characters</a>
+      <a href="doomsday.html">Doomsday</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="mastersheet.html">Mastersheet</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Who's who after Avengers: Doomsday</p>
+      <h1>Every character, one place</h1>
+      <p class="lede" id="lede">Search the roster, then narrow it down by team, universe, who's alive, who Doom has, and who might come back for Secret Wars.</p>
+      <div class="spoiler-note">⚠ Full spoilers for Avengers: Doomsday (December 2026)</div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="browser">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button type="button" class="link-btn" id="clear-all" hidden>Clear all</button>
+        </div>
+        <div id="facets"></div>
+      </aside>
+      <div class="scrim" id="scrim" hidden></div>
+
+      <div class="results">
+        <div class="toolbar">
+          <button type="button" class="filters-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="false">☰ Filters</button>
+          <label class="search">
+            <span class="visually-hidden">Search characters</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search names, actors, teams or films…" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <label>
+            <span class="visually-hidden">Sort by</span>
+            <select class="select" id="sort">
+              <option value="featured">Sort: Doomsday focus</option>
+              <option value="name">Sort: Name A–Z</option>
+              <option value="first-asc">Sort: First on screen (oldest)</option>
+              <option value="first-desc">Sort: First on screen (newest)</option>
+              <option value="status">Sort: Status</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="result-line" id="result-line" aria-live="polite"></div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="empty" id="empty" hidden>
+          <b>No characters match</b>
+          Try a different search, or <button type="button" class="link-btn" id="empty-clear">clear all filters</button>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+
+  <script src="data/characters.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>

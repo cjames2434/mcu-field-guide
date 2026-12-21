@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCU Field Guide · Timeline</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Characters</a>
+      <a href="doomsday.html">Doomsday</a>
+      <a href="timeline.html" aria-current="page">Timeline</a>
+      <a href="mastersheet.html">Mastersheet</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <p class="eyebrow">Deaths and returns, <span id="span"></span></p>
+      <h1>Timeline</h1>
+      <p class="lede">Every death, presumed death, faked death and comeback in the guide, placed in the year its film or show came out. A few pre-MCU Spider-Man and X-Men films appear because their characters later crossed over.</p>
+      <div class="spoiler-note">⚠ Full spoilers, up to Avengers: Doomsday</div>
+      <div class="stats tl-headline" id="headline"></div>
+    </section>
+
+    <div class="tl-focus" id="focus" role="status" hidden></div>
+
+    <section class="tl-chart-section" aria-labelledby="chart-h">
+      <h2 class="visually-hidden" id="chart-h">Deaths and returns per year</h2>
+      <div class="tl-filters" id="filters" role="group" aria-label="Show these kinds of event"></div>
+      <div class="chart-card">
+        <div class="chart-wrap" id="chart-wrap"><div id="chart"></div></div>
+        <p class="chart-hint">Deaths stack above the line, returns hang below it. Point at a year for its numbers, or click it to jump there.</p>
+        <details class="chart-table">
+          <summary>Show the numbers as a table</summary>
+          <div id="chart-table"></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tl-years" id="years" aria-label="Events by year"></section>
+  </main>
+
+  <footer class="site-footer" id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+
+  <script src="data/characters.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/events.js"></script>
+  <script src="assets/timeline.js"></script>
+</body>
+</html>

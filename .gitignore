@@ -1,0 +1,7 @@
+# Windows and editor clutter
+Thumbs.db
+desktop.ini
+*.lnk
+~$*
+*.tmp
+__pycache__/

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCU Field Guide · Mastersheet</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Characters</a>
+      <a href="doomsday.html">Doomsday</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="mastersheet.html" aria-current="page">Mastersheet</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap ms-page">
+    <section class="hero">
+      <p class="eyebrow">The original spreadsheet</p>
+      <h1>Mastersheet</h1>
+      <p class="lede" id="ms-lede"></p>
+    </section>
+
+    <div class="ms-tools">
+      <label class="visually-hidden" for="ms-filter">Filter rows</label>
+      <input class="ms-filter" id="ms-filter" type="search" placeholder="Filter rows…" autocomplete="off">
+      <span class="ms-count" id="ms-count" role="status"></span>
+    </div>
+
+    <div class="ms-scroll" id="ms-scroll" tabindex="0" aria-label="Characters sheet, scrolls sideways"></div>
+
+    <div class="ms-blocks" id="ms-blocks"></div>
+  </main>
+
+  <footer class="site-footer" id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+
+  <script src="data/characters.js"></script>
+  <script src="data/mastersheet.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/mastersheet.js"></script>
+</body>
+</html>
