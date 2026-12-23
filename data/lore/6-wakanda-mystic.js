@@ -238,7 +238,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "marc-spector-moon-knight": {
     who: `Marc Spector is Moon Knight, a former mercenary with dissociative identity disorder who serves as the avatar of the Egyptian moon god Khonshu.`,
     story: [
-      `In _Moon Knight_ (2022) a gift-shop worker named Steven Grant discovers he shares a body with Marc. Together they stop [[arthur-harrow|Arthur Harrow]] from freeing the goddess Ammit, with help from Marc's wife, [[layla-el-faouly-scarlet-scarab|Layla]]. The post-credits scene reveals a third identity, Jake Lockley.`,
+      `In _Moon Knight_ (2022) a gift-shop worker named Steven Grant discovers he shares a body with Marc. [[arthur-harrow|Arthur Harrow]] shoots them dead and frees the goddess Ammit, but they come back from the Egyptian afterlife and stop them both, with help from Marc's wife, [[layla-el-faouly-scarlet-scarab|Layla]]. The mid-credits scene reveals a third identity, Jake Lockley.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },

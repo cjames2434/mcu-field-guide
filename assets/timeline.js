@@ -23,7 +23,7 @@
     $("focus").hidden = false;
     $("focus").innerHTML = `${M.portraitHTML(who)}<div>
         <b>Only ${esc(name)}</b>
-        <p>${n === 1 ? "One entry" : `${n} entries`} in the list below. The chart still has everyone, with theirs picked out. <a href="${url(who)}">Back to their page</a>, or <a href="timeline.html">show everyone</a>.</p>
+        <p>${n ? `${n === 1 ? "One entry" : `${n} entries`} in the list below. The chart still has everyone, with theirs picked out.` : "The timeline is about deaths and returns, and has none for them."} <a href="${url(who)}">Back to their page</a>, or <a href="timeline.html">show everyone</a>.</p>
       </div>`;
     M.loadPortrait($("focus").querySelector(".pic"));
   }
@@ -61,7 +61,14 @@
   const lastYear = Math.max(...allYears);
   const KIND_ORDER = KINDS.map((k) => k.key);
   const byKind = (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || M.nameParts(a.c).name.localeCompare(M.nameParts(b.c).name);
-  const eventId = (e) => `e-${e.year}-${e.kind}-${e.c.id}`;
+
+  // Every entry's own address. Somebody can die twice in a year, like Kang in 2023.
+  const ids = new Map();
+  EVENTS.forEach((e) => {
+    let id = `e-${e.year}-${e.kind}-${e.c.id}`;
+    while ([...ids.values()].includes(id)) id += "-2";
+    ids.set(e, id);
+  });
 
   function counts(events) {
     const map = new Map();
@@ -79,7 +86,7 @@
     // With one person picked, everyone else's entries are on the full page.
     const to = (id, here) => (here ? "" : "timeline.html") + "#" + id;
     const own = who ? new Set(listed().map((e) => e.year).concat(listedSnaps().map((s) => s.year))) : null;
-    const faces = (list) => list.map((e) => `<a href="${to(eventId(e), !who || e.c === who)}" tabindex="-1"${e.c === who ? ' class="me"' : ""} data-tip="${esc(M.shortName(e.c))}|${esc(KIND[e.kind].one + (e.src ? ", " + e.src : ""))}">${picHTML(e.c, e.kind)}</a>`).join("");
+    const faces = (list) => list.map((e) => `<a href="${to(ids.get(e), !who || e.c === who)}" tabindex="-1"${e.c === who ? ' class="me"' : ""} data-tip="${esc(M.shortName(e.c))}|${esc(KIND[e.kind].one + (e.src ? ", " + e.src : ""))}">${picHTML(e.c, e.kind)}</a>`).join("");
     let html = "";
     for (let y = firstYear; y <= lastYear; y++) {
       const list = events.filter((e) => e.year === y);
@@ -97,7 +104,7 @@
     const kinds = KINDS.filter((k) => on.has(k.key));
     $("chart-table").innerHTML = `<table>
         <thead><tr><th scope="col">Year</th>${kinds.map((k) => `<th scope="col">${esc(k.label)}</th>`).join("")}</tr></thead>
-        <tbody>${[...perYear.keys()].sort((a, b) => a - b).map((y) => `<tr><th scope="row"><a href="#y${y}">${y}</a></th>${kinds.map((k) => `<td>${perYear.get(y)[k.key] || ""}</td>`).join("")}</tr>`).join("")}</tbody>
+        <tbody>${[...perYear.keys()].sort((a, b) => a - b).map((y) => `<tr><th scope="row"><a href="${to(`y${y}`, !who || own.has(y))}">${y}</a></th>${kinds.map((k) => `<td>${perYear.get(y)[k.key] || ""}</td>`).join("")}</tr>`).join("")}</tbody>
       </table>`;
   }
 
@@ -147,7 +154,7 @@
     // Don't repeat "(Tobey Maguire)" in both the name and the alias.
     const extra = M.shortName(e.c).slice(name.length).trim();
     const also = extra && alias.endsWith(extra) ? alias.slice(0, -extra.length).trim() : alias;
-    return `<li id="${eventId(e)}">${picHTML(e.c, e.kind)}<div>
+    return `<li id="${ids.get(e)}">${picHTML(e.c, e.kind)}<div>
       <h4><a href="${url(e.c)}">${esc(M.shortName(e.c))}</a></h4>
       ${also ? `<p class="soft">${esc(also)}</p>` : ""}
       <p><strong>${esc(KIND[e.kind].one)}.</strong> ${e.text ? M.rich(e.text) : ""}</p>
@@ -163,7 +170,7 @@
     const ys = [...new Set(events.map((e) => e.year).concat(snaps.map((s) => s.year)))].sort((a, b) => a - b);
 
     if (!ys.length) {
-      $("years").innerHTML = `<div class="empty"><b>Nothing to show</b>${who ? `None of ${esc(M.shortName(who))}'s entries are of the kinds turned on above.` : "Turn on at least one kind above."}</div>`;
+      $("years").innerHTML = `<div class="empty"><b>Nothing to show</b>${!who ? "Turn on at least one kind above." : EVENTS.some((e) => e.c === who) || whoDusted ? `None of ${esc(M.shortName(who))}'s entries are of the kinds turned on above.` : `The timeline has no entries for ${esc(M.shortName(who))}.`}</div>`;
       return;
     }
 

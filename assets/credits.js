@@ -23,8 +23,9 @@
     .sort((a, b) => a.title.released.localeCompare(b.title.released) || a.i - b.i);
   scenes.forEach((s) => {
     s.studio = studioOf(s.title.group);
-    s.hay = [s.title.title, s.ep, s.scene, s.setup, s.payoff].map(plain).join(" ").toLowerCase();
+    s.hay = M.searchable([s.title.title, s.ep, s.scene, s.setup, s.payoff].map(plain), [s.title.title]);
   });
+  const texts = scenes.map((s) => s.hay);
 
   const state = { status: "", studio: "", q: "" };
 
@@ -64,7 +65,7 @@
     state.studio = b.dataset.studio;
     render();
   });
-  $("cr-q").addEventListener("input", () => { state.q = $("cr-q").value.trim().toLowerCase(); render(); });
+  $("cr-q").addEventListener("input", () => { state.q = $("cr-q").value.trim(); render(); });
 
   /* ---------- the roll ---------- */
 
@@ -78,10 +79,11 @@
     $("cr-stats").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.status === state.status)));
     $("cr-studio").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.studio === state.studio)));
 
+    const typed = M.finder(state.q, texts);
     const shown = scenes.filter((s) =>
       (!state.status || s.status === state.status) &&
       (!state.studio || s.studio === state.studio) &&
-      (!state.q || s.hay.includes(state.q)));
+      typed(s.hay));
 
     const groups = [];
     shown.forEach((s) => {
@@ -118,5 +120,11 @@
     }).join("")}</dl>`;
 
   // credits.html#<title-id> jumps to that title's scenes.
-  M.landOn(M.fromHash());
+  M.keepReachable((id) => {
+    if ($(id) || !scenes.some((s) => s.t === id)) return false;
+    Object.assign(state, { status: "", studio: "", q: "" });
+    $("cr-q").value = "";
+    render();
+    return true;
+  });
 })();

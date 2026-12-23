@@ -326,7 +326,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "khonshu": {
     who: `Khonshu is the Egyptian god of the moon, a towering bird skull in bandages who makes [[marc-spector-moon-knight|Marc Spector]] his fist of vengeance.`,
     story: [
-      `He finds Marc dying in the desert and saves him, for a price. In _Moon Knight_ (2022) he bullies Marc and his other self, Steven, into stopping [[arthur-harrow|Arthur Harrow]], who served Khonshu before him, from freeing the goddess Ammit. The other gods turn him to stone for interfering, until [[layla-el-faouly-scarlet-scarab|Layla]] frees him.`,
+      `He finds Marc dying in the desert and saves him, for a price. In _Moon Knight_ (2022) he bullies Marc and his other self, Steven, into going after [[arthur-harrow|Arthur Harrow]], who served Khonshu before him and wants to free the goddess Ammit. The other gods turn him to stone for interfering, until [[layla-el-faouly-scarlet-scarab|Layla]] frees him.`,
       `At the end he agrees to let Marc go. He doesn't mention that a third personality, Jake Lockley, still works for him.`,
     ],
     doomsday: `He isn't in the film.`,

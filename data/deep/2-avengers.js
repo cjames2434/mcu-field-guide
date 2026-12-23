@@ -336,7 +336,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["captain-marvel", `Remembers who she is, breaks the Kree's hold and helps the Skrulls.`],
       ["avengers-endgame", `Rescues Tony from space and carries the gauntlet through Thanos's army.`],
       ["shang-chi", `Looks over the ten rings with Bruce and Wong. She has never seen anything like them, and they're sending out a signal.`],
-      ["ms-marvel", `After the credits she appears in [[kamala-khan-ms-marvel|Kamala]]'s bedroom, where Kamala was a second ago, and finds the walls covered in pictures of herself.`],
+      ["ms-marvel", `During the credits she appears in [[kamala-khan-ms-marvel|Kamala]]'s bedroom, where Kamala was a second ago, and finds the walls covered in pictures of herself.`],
       ["the-marvels", `Swaps places with Monica and Kamala whenever they use their powers, and stops Dar-Benn.`],
       ["avengers-doomsday", `Frozen in Doom's vault.`],
     ],

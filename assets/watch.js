@@ -124,15 +124,17 @@
   let kind = "";
   let groupBy = "phase";
   let query = "";
+  let typed = null; // the test for it
 
   // Search text: title, logline, summary and the names of everyone in it.
   const searchText = new Map(T.map((t) => {
     const tx = M.titleText[t.id] || {};
-    const cast = M.castOf(t.id).map((x) => `${x.c.character} ${x.c.actor}`).join(" ");
-    const s = [t.title, t.logline, (tx.summary || []).join(" "), tx.matters || "", cast, t.by || ""].join(" ")
-      .replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, "$1").replace(/\{\{[a-z0-9-]+\|([^}]+)\}\}/g, "$1");
-    return [t.id, s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()];
+    const cast = M.castOf(t.id).flatMap((x) => [x.c.character, x.c.actor]);
+    const list = [t.title, t.logline, ...(tx.summary || []), tx.matters, ...cast, t.by].filter(Boolean)
+      .map((s) => s.replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, "$1").replace(/\{\{[a-z0-9-]+\|([^}]+)\}\}/g, "$1").replace(/_/g, ""));
+    return [t.id, M.searchable(list, [t.title])];
   }));
+  const allText = [...searchText.values()];
 
   const homework = new Set((M.WATCH_PATHS.find((p) => p.id === "homework") || { steps: [] }).steps.map((x) => x[0]));
 
@@ -144,9 +146,7 @@
 
   function matches(t) {
     if (kind && !(t.kind === kind || (kind === "Film" && t.kind === "Films") || (kind === "Special" && t.kind === "Shorts"))) return false;
-    if (!query) return true;
-    const s = searchText.get(t.id);
-    return query.split(/\s+/).every((w) => s.includes(w));
+    return !query || typed(searchText.get(t.id));
   }
 
   function renderAll() {
@@ -197,7 +197,8 @@
   $("t-search").addEventListener("input", (e) => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      query = e.target.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      query = e.target.value.trim();
+      typed = M.finder(query, allText);
       renderAll();
     }, 120);
   });

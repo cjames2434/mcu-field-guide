@@ -98,6 +98,18 @@
     "other-loki-variants-classic-kid-boastful-alligator": [
       { year: 2021, kind: "death", src: "Loki (season 1)", text: "Classic Loki dies distracting Alioth. The others were last seen in the Void." },
     ],
+    "love-gorr-s-daughter": [
+      { year: 2022, kind: "death", src: "Thor: Love and Thunder", text: "Dies in the desert in her father's arms, which sets him against the gods." },
+      { year: 2022, kind: "return", src: "Thor: Love and Thunder", text: "Gorr uses his one wish to bring her back." },
+    ],
+    "marc-spector-moon-knight": [
+      { year: 2022, kind: "death", src: "Moon Knight", text: "Shot dead by Arthur Harrow." },
+      { year: 2022, kind: "return", src: "Moon Knight", text: "The goddess Taweret helps him and Steven, who shares his body, back from the Egyptian afterlife." },
+    ],
+    "wade-wilson-deadpool": [
+      { year: 2018, kind: "death", src: "Deadpool 2", text: "Takes a bullet meant for the young mutant Russell, wearing a collar that switches off his healing factor." },
+      { year: 2018, kind: "return", src: "Deadpool 2", text: "Cable goes a few minutes back in time and saves him." },
+    ],
     "zeus": [
       { year: 2022, kind: "faked", src: "Thor: Love and Thunder", text: "Seemingly killed by Thor with his own thunderbolt, but the mid-credits scene shows him alive." },
     ],

@@ -61,7 +61,7 @@
   // The big number: how many days, or months when there's no day yet.
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
   function countdown(x) {
-    const n = x.w.d ? daysTo(startOf(x.w)) : (x.w.y - today.getFullYear()) * 12 + x.w.m - 1 - today.getMonth();
+    const n = x.w.d ? daysTo(startOf(x.w)) : x.w.m ? (x.w.y - today.getFullYear()) * 12 + x.w.m - 1 - today.getMonth() : 0;
     const [big, unit] = n > 1 ? [n, x.w.d ? "days until" : "months until"] : [cap(howLong(x.w)), ""];
     return `<a href="#${esc(x.id)}"><b class="${n > 1 ? "number" : "word"}">${big}</b><span>${unit}<b>${esc(x.title)}</b>${esc(longDate(x.when))}, ${esc(where(x))}</span></a>`;
   }
@@ -157,14 +157,17 @@
     M.glossify($("calendar"));
   }
 
-  kindsEl.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    if ("main" in b.dataset) state.main = !state.main;
-    else { state.kind = b.dataset.kind; if (!state.kind) state.main = false; }
+  function pick(kind, main) {
+    Object.assign(state, { kind, main });
     const on = (c) => ("main" in c.dataset ? state.main : c.dataset.kind ? c.dataset.kind === state.kind : !state.kind && !state.main);
     kindsEl.querySelectorAll("button").forEach((c) => c.setAttribute("aria-pressed", String(on(c))));
     render();
+  }
+  kindsEl.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if ("main" in b.dataset) pick(state.kind, !state.main);
+    else pick(b.dataset.kind, b.dataset.kind ? state.main : false);
   });
 
   render();
@@ -230,5 +233,9 @@
   }).join("");
 
   // next.html#<id> goes to one entry.
-  M.landOn(M.fromHash());
+  M.keepReachable((id) => {
+    if ($(id) || !items.some((x) => x.id === id)) return false;
+    pick("", false);
+    return true;
+  });
 })();

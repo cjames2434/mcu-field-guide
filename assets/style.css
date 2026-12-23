@@ -346,12 +346,14 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 .tabs small { margin-left: 7px; font-size: 16px; font-weight: 700; font-stretch: 75%; opacity: .8; }
 
 /* What you've picked, each with a cross to take it off again. */
-.picked { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 4px 11px 5px; border: 0; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; font-stretch: 92%; line-height: 1.2; }
+.picked { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; min-height: 36px; padding: 4px 11px 5px; border: 0; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; font-stretch: 92%; line-height: 1.2; overflow-wrap: anywhere; }
 .picked:hover { background: var(--red); }
-.picked i { font-size: 19px; font-style: normal; font-weight: 700; line-height: 1; }
+.picked i { flex: none; font-size: 19px; font-style: normal; font-weight: 700; line-height: 1; }
 
 .empty { margin-top: 30px; padding: 26px 28px 28px; background: var(--caption); font-size: 18px; }
 .empty b { display: block; margin-bottom: 6px; font-size: 30px; line-height: 1; }
+/* These repeat what somebody typed, which can be one endless word. */
+.empty, .lost + p, .sr-say, .vote-friend, #pr-add-msg { overflow-wrap: break-word; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pic img { transition: filter .15s; }
@@ -393,8 +395,6 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 .facet-list label:hover { color: var(--red); }
 .facet-list label span { margin-left: auto; padding-left: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .facet-list .none { opacity: .45; }
-/* The ones on the right open leftwards, so they stay on the screen. */
-.facet.to-left .facet-list { left: auto; right: -18px; }
 
 .key { max-width: 62em; margin: 16px 0 0; }
 .key a { font-weight: 700; }
@@ -407,6 +407,7 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 .tile { display: block; text-decoration: none; }
 .tile .pic { aspect-ratio: 4 / 5; }
 .tile b { display: block; margin-top: 8px; font-size: 18px; line-height: .98; overflow-wrap: break-word; }
+.long { display: inline-block; }
 .tile small { display: block; margin-top: 4px; color: #555; font-size: 13.5px; line-height: 1.3; }
 .tile small + small { margin-top: 0; }
 
@@ -438,7 +439,7 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
   .facet { border-bottom: 2px solid var(--ink); }
   .facet > summary { height: 58px; font-size: 19px; }
   .facet > summary::after { margin-left: auto; }
-  .facet-list, .facet-list.many, .facet.to-left .facet-list { position: static; width: auto; max-width: none; max-height: none; padding: 0 0 14px; border: 0; }
+  .facet-list, .facet-list.many { position: static; width: auto; max-width: none; max-height: none; padding: 0 0 14px; border: 0; }
   .facet-list.many div { columns: auto; }
   .facet-list label { min-height: 44px; font-size: 17px; }
 
@@ -1068,7 +1069,7 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 @media (min-width: 1061px) and (max-width: 1290px) { .comics-pile a { width: 18.2vw; } }
 
 /* A comic's cover made of nothing but its name. */
-.comic { --cc: var(--ink); position: relative; display: flex; flex-direction: column; aspect-ratio: 2 / 3; padding: 11px 12px 12px; background: var(--cc); color: #fff; overflow: hidden; container-type: inline-size; }
+.comic { --cc: var(--ink); position: relative; display: flex; flex-direction: column; aspect-ratio: 2 / 3; padding: 11px 12px 12px; background: var(--cc); color: #fff; overflow: hidden; overflow: clip; container-type: inline-size; }
 .comic::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at center, var(--cd, #333) 34%, transparent 36%) 0 0 / 8px 8px; -webkit-mask-image: linear-gradient(-20deg, #000, transparent 55%); mask-image: linear-gradient(-20deg, #000, transparent 55%); }
 .comic > * { position: relative; }
 .comic p { font-size: 14px; font-weight: 600; font-stretch: 88%; line-height: 1.22; }
@@ -1175,7 +1176,7 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 
 .next-cover { display: block; padding: 0 var(--side) 40px; }
 .next-head > div { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; margin-top: 36px; }
-.next-cover .next-head h1 { font-size: clamp(66px, 9.4vw, 124px); }
+.next-cover .next-head h1 { font-size: clamp(min(66px, 18vw), 9.4vw, 124px); }
 .next-head .lede { flex: 1 1 300px; max-width: 26em; margin: 0 0 4px; }
 .next-count { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 34px 48px; margin-top: 44px; }
 .next-count a { display: flex; align-items: flex-end; gap: 18px; color: #fff; font-size: 17px; line-height: 1.4; text-decoration: none; }

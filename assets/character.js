@@ -251,4 +251,5 @@
   // Link the first mention of each glossary term, reading down the page.
   const used = new Set();
   page.querySelectorAll(".char-main article, .doom-band-text > p, .moments p, .people p, .two-up p, .talk li").forEach((el) => M.glossify(el, used));
+  M.landOn(M.fromHash());
 })();

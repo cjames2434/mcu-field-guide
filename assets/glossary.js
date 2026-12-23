@@ -18,8 +18,11 @@
     .replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, "$1")
     .replace(/\{\{[a-z0-9-]+\|([^}]+)\}\}/g, "$1")
     .replace(/_([^_]+)_/g, "$1");
-  const haystack = new Map(entries.map((g) => [g.id, [g.term, (g.aka || []).join(" "), ...g.def, g.dd, g.comics]
-    .map(plain).join(" ").toLowerCase()]));
+  const haystack = new Map(entries.map((g) => {
+    const names = [g.term, ...(g.aka || [])];
+    return [g.id, M.searchable([...names, ...g.def, g.dd, g.comics].map(plain), names)];
+  }));
+  const texts = [...haystack.values()];
 
   const titleLink = (id) => {
     const t = M.titleById.get(id);
@@ -70,12 +73,11 @@
     .map(([k, name, n]) => `<button type="button" data-cat="${esc(k)}">${esc(name)}<small>${n}</small></button>`).join("");
 
   function apply() {
-    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const typed = M.finder(q.value, texts);
     let shown = 0;
     $("g-cats").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
     list.querySelectorAll(".entry").forEach((el) => {
-      const hay = haystack.get(el.id);
-      const ok = (!cat || el.dataset.cat === cat) && words.every((w) => hay.includes(w));
+      const ok = (!cat || el.dataset.cat === cat) && typed(haystack.get(el.id));
       el.hidden = !ok;
       if (ok) shown += 1;
     });
@@ -102,13 +104,7 @@
 
   function showHash() {
     const el = M.fromHash();
-    if (!el || !el.classList.contains("entry")) return M.landOn(el);
-    if (el.hidden) {
-      // Take the filters off so that it shows.
-      q.value = "";
-      cat = "";
-      apply();
-    }
+    if (!el || !el.classList.contains("entry")) return;
     list.querySelectorAll(".is-target").forEach((x) => x.classList.remove("is-target"));
     el.classList.add("is-target");
     M.landOn(el);
@@ -116,6 +112,14 @@
   }
 
   apply();
+  M.keepReachable((id) => {
+    const el = $(id);
+    if (!el || !el.hidden) return false;
+    q.value = "";
+    cat = "";
+    apply();
+    return true;
+  });
   window.addEventListener("hashchange", showHash);
   showHash();
 })();

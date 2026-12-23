@@ -359,13 +359,22 @@
     ["children", "kids", "sons", "twins"],
     ["doom", "dooms"],
     ["mr", "mister"],
+    ["ms", "miss"],
     VARIANT,
   ];
+
+  // "dead pool" and "end game" are one word in the guide.
+  const joinUp = (words) => words.reduce((out, w) => {
+    const last = out[out.length - 1] || "";
+    if (last.length > 2 && w.length > 2 && nameWords.has(last + w)) out[out.length - 1] = last + w;
+    else out.push(w);
+    return out;
+  }, []);
 
   function readQuery(raw) {
     const NUM = ["", "one", "two", "three", "four", "five", "six", "seven"];
     const typed = wordsOf(raw.replace(/-/g, " ").replace(/\b(fantastic|phase) ([1-7])\b/gi, (m, w, n) => `${w} ${NUM[n]}`));
-    const words = typed.flatMap((w) => (SHORT[w] || w).split(" "));
+    const words = joinUp(typed).flatMap((w) => (SHORT[w] || w).split(" "));
     let need = words.filter((w) => !SMALL.has(w));
     if (!need.length) need = words;
     const toks = [...new Set(need)].map((w) => {
@@ -399,9 +408,9 @@
 
   // How well one entry answers the question, or null. `spare` words may be missing (used when nothing has them all).
   function rate(e, q, spare) {
-    const named = q.names.some((n) => e.n.includes(n));
+    const named = q.names.findIndex((n) => e.n.includes(n)); // 0 is all they typed, 1 is without the small words: "she hulk" is She-Hulk first, then Hulk
     for (const k of ["fate", "home"]) {
-      if (q[k] && e[k] && !named && q[k].every((tok) => hit(e.t, tok))) return { e, s: 100 + 40 * q[k].length + e.w, p: e[k] };
+      if (q[k] && e[k] && named < 0 && q[k].every((tok) => hit(e.t, tok))) return { e, s: 100 + 40 * q[k].length + e.w, p: e[k] };
     }
     let s = 0;
     const open = [];
@@ -411,7 +420,7 @@
       else if (hit(e.a, tok)) s += whole(e.a, tok) ? 16 : 8;
       else open.push(tok);
     });
-    if (named) s += e.borrowed ? 80 : 200;
+    if (named >= 0) s += e.borrowed ? 80 : named ? 200 : 220;
     else if (q.all > 1 && e.t.includes(` ${q.phrase}`)) s += 60;
     else if (q.all > 1 && e.a.includes(` ${q.phrase}`)) s += 30;
     if (inTitle === q.toks.length) s += 25;
@@ -433,16 +442,7 @@
     return { e, s: s + bs + (s || bs ? e.w : 0), p: everyOne || (!open.length && inTitle === q.toks.length) ? null : best };
   }
 
-  function search(q) {
-    const run = (spare) => items.map((e) => rate(e, q, spare)).filter((r) => r && r.s > 0);
-    let found = run(0);
-    let note = "";
-    if (!found.length && q.toks.length > 2) {
-      found = run(q.toks.length - 2).sort((a, b) => b.s - a.s).slice(0, 30);
-      if (found.length) note = "Nothing has all of those words together. These come closest.";
-    }
-    return { found, note };
-  }
+  const search = (q, spare) => items.map((e) => rate(e, q, spare)).filter((r) => r && r.s > 0);
 
   /* ---------- typos ---------- */
 
@@ -479,16 +479,47 @@
     }
     return prev[b.length];
   }
-  function fixTypos(q) {
-    let changed = false;
-    const words = q.phrase.split(" ").map((w) => {
-      const tok = q.toks.find((t) => t.w === w);
-      if (!tok || items.some((e) => hit(e.t, tok) || hit(e.a, tok) || e.p.some((p) => hit(p.i, tok)))) return w;
-      const c = closest(w);
-      if (c) changed = true;
-      return c || w;
+  // "moonknight" is two words in the guide, side by side in a name.
+  function takeApart(w) {
+    for (let i = 2; i <= w.length - 2; i++) {
+      const two = `${w.slice(0, i)} ${w.slice(i)}`;
+      if (nameWords.has(w.slice(0, i)) && items.some((e) => e.n.some((n) => ` ${n} `.includes(` ${two} `)))) return two;
+    }
+    return "";
+  }
+  // The words that are nowhere in the guide, each swapped for one that is.
+  const fixUnknown = (q) => q.phrase.split(" ").map((w) => {
+    const tok = q.toks.find((t) => t.w === w);
+    const known = !tok || items.some((e) => hit(e.t, tok) || hit(e.a, tok) || e.p.some((p) => hit(p.i, tok)));
+    return known ? w : takeApart(w) || closest(w) || w;
+  }).join(" ");
+  // Or one word swapped for the nearest in a name that has the others: "scarlett witch" and "hank pim".
+  function fixOne(q) {
+    let best = { rank: Infinity, phrase: "" };
+    if (q.toks.length > 1) q.toks.filter((t) => !t.whole && t.w.length > 2).forEach((tok) => {
+      const max = tok.w.length < 6 ? 1 : 2;
+      items.forEach((e) => {
+        [e.t, e.t + e.a].forEach((name, i) => {
+          if (!q.toks.every((t) => t === tok || hit(name, t))) return;
+          name.split(" ").forEach((w) => {
+            if (w[0] !== tok.w[0] || Math.abs(w.length - tok.w.length) > max) return;
+            const d = distance(tok.w, w, max);
+            const rank = d * 10 + i * 12;
+            if (d && d <= max && rank < best.rank) best = { rank, phrase: q.phrase.split(" ").map((x) => (x === tok.w ? w : x)).join(" ") };
+          });
+        });
+      });
     });
-    return changed ? words.join(" ") : "";
+    return best.phrase;
+  }
+  // What they probably meant, as long as that finds something.
+  function fixTypos(q) {
+    for (const fix of [fixOne, fixUnknown]) {
+      const phrase = fix(q);
+      const found = phrase && phrase !== q.phrase ? search(readQuery(phrase)) : [];
+      if (found.length) return { phrase, found };
+    }
+    return null;
   }
 
   /* ---------- showing results ---------- */
@@ -585,17 +616,17 @@
       return;
     }
     let q = readQuery(state.q);
-    let { found, note } = q.toks.length ? search(q) : { found: [], note: "" };
+    let found = q.toks.length ? search(q) : [];
+    let note = "";
     if (!found.length && q.toks.length) {
       const fixed = fixTypos(q);
       if (fixed) {
-        const q2 = readQuery(fixed);
-        const again = search(q2);
-        if (again.found.length) {
-          q = q2;
-          found = again.found;
-          note = `Nothing for “${state.q}”. Showing “${fixed}” instead.`;
-        }
+        q = readQuery(fixed.phrase);
+        found = fixed.found;
+        note = `Nothing for “${state.q}”. Showing “${fixed.phrase}” instead.`;
+      } else if (q.toks.length > 1) {
+        found = search(q, Math.max(1, q.toks.length - 2)).sort((a, b) => b.s - a.s).slice(0, 30);
+        if (found.length) note = "Nothing has all of those words together. These come closest.";
       }
     }
     found.sort((a, b) => b.s - a.s);

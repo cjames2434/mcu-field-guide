@@ -78,6 +78,34 @@
 
   MCU.isBlank = (v) => v == null || v === "" || v === "—" || v === "-";
 
+  /* ---------- search boxes (search.html has its own way, in search.js) ---------- */
+
+  // Only the words: no capitals, accents, apostrophes, dots or hyphens, so "T’Challa" is tchalla, "S.H.I.E.L.D." is
+  // shield and "X-Men" is x men. "Dr." and "Mr." are written out, because people type either.
+  MCU.words = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f'’‘.]/g, "").toLowerCase()
+    .replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bdr\b/g, "doctor").replace(/\bmr\b/g, "mister").trim();
+  const together = (s) => MCU.words(s).replace(/ /g, "");
+
+  // Something to search in: a text, or a list of them. Hyphenated words are also there as one (spiderman, xmen), and so
+  // are the names that come with it (ironman). The | keeps words apart that only stand side by side in a list.
+  MCU.searchable = function (text, names) {
+    const list = [].concat(text).filter(Boolean);
+    const hyphened = list.join(" ").match(/[\p{L}\p{N}'’.]+(?:-[\p{L}\p{N}'’.]+)+/gu) || [];
+    return { words: ` ${list.join(",").split(/[,;]/).map(MCU.words).join(" | ")} `, joined: ` ${hyphened.concat(names || []).map(together).join(" ")} ` };
+  };
+
+  // What somebody typed, as a test for the things it's looked for in. The words side by side come first: "the thing" is
+  // Ben Grimm. If that's nowhere, each word has to start a word: "ant" finds Ant-Man, and not "want". And if that's
+  // nowhere either, they can be in the middle of one ("monger").
+  MCU.finder = function (typed, all) {
+    const say = String(typed).replace(/\b(fantastic) 4\b/i, "$1 four");
+    const has = (w, before) => (t) => t.words.includes(before + w) || t.joined.includes(` ${w.replace(/ /g, "")}`);
+    const words = say.split(/\s+/).map(MCU.words).filter(Boolean);
+    const each = (before) => (t) => words.every((w) => has(w, before)(t)) || t.words.includes(` ${together(say)}`); // "wanda vision"
+    const ways = [has(MCU.words(say), " "), each(" "), each("")];
+    return ways.find((way) => all.some(way)) || ways[0];
+  };
+
   /* ---------- groupings for filters ---------- */
 
   // cls: a cover in that color. pic: what it does to their picture. Color is life in this guide:
@@ -221,11 +249,23 @@
     ["wheel", "touchstart", "pointerdown", "keydown"].forEach((t) => window.addEventListener(t, () => { left = true; }, { once: true, passive: true }));
     document.fonts.ready.then(() => { if (!left) el.scrollIntoView(); });
   };
-  // The part of the page that the address points to, if there is one.
-  MCU.fromHash = function () {
-    let id = location.hash.slice(1);
-    try { id = decodeURIComponent(id); } catch (e) { /* not one of ours */ }
-    return id ? document.getElementById(id) : null;
+  // The id that an address's # names, and the part of the page that has it, if there is one.
+  MCU.hashId = function (hash) {
+    const id = (hash == null ? location.hash : hash).slice(1);
+    try { return decodeURIComponent(id); } catch (e) { return id; } // not one of ours
+  };
+  MCU.fromHash = () => document.getElementById(MCU.hashId());
+
+  // For a page with filters: a link to something they've hidden would do nothing. `unhide` gets the id that a link on the
+  // page or the address points to, and if the filters are in the way, takes them off and returns true.
+  MCU.keepReachable = function (unhide) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) unhide(MCU.hashId(a.hash)); // then the browser goes there
+    });
+    window.addEventListener("hashchange", () => { if (unhide(MCU.hashId())) MCU.landOn(MCU.fromHash()); });
+    unhide(MCU.hashId());
+    MCU.landOn(MCU.fromHash());
   };
 
   /* ---------- lore text ---------- */
@@ -433,13 +473,16 @@
   // A name that won't break a line inside "X-Men", "B-15" or "Spider-Man".
   MCU.nameHTML = (s) => MCU.esc(s).replace(/(?<![\w-])\w{1,7}-\w{1,4}(?![\w-])/g, `<span class="nb">$&</span>`);
 
+  // Long names that get a hyphen where they're wider than the picture they're under, on a small phone. Takes HTML.
+  MCU.softBreaks = (name) => name.replace(/([^\s<>]*(?:Cassan|Dark|Evolu|Grand|Kill|Mac|Night|Poin|Roma|Thunder))((?:dra|holme|tionary|master|monger|Taggert|crawler|dexter|noff|bolt)[^\s<>]*)/g, `<span class="long">$1&shy;$2</span>`);
+
   // A small face with a name under or beside it, linking to a character page.
   MCU.faceHTML = function (c) {
     return `<a class="face" href="character.html?id=${encodeURIComponent(c.id)}" title="${MCU.esc(c.character)}">${MCU.portraitHTML(c)}<b>${MCU.nameHTML(MCU.shortName(c))}</b></a>`;
   };
 
   // Lots of people in little space: faces with the names under them.
-  MCU.tilesHTML = (people) => `<ul class="tiles">${people.map((c) => `<li><a class="tile" href="character.html?id=${encodeURIComponent(c.id)}">${MCU.portraitHTML(c)}<b>${MCU.nameHTML(MCU.shortName(c))}</b></a></li>`).join("")}</ul>`;
+  MCU.tilesHTML = (people) => `<ul class="tiles">${people.map((c) => `<li><a class="tile" href="character.html?id=${encodeURIComponent(c.id)}">${MCU.portraitHTML(c)}<b>${MCU.softBreaks(MCU.nameHTML(MCU.shortName(c)))}</b></a></li>`).join("")}</ul>`;
 
   // A cut gem in the color of an Infinity Stone. big: with all its facets.
   MCU.gemHTML = function (color, big) {
@@ -454,9 +497,8 @@
 
   // People as a strip of slanted panels, like a tier on a comic page. On a phone, more than four go on two tiers.
   MCU.tiers = (n) => (n < 5 ? "" : n === 5 || n === 6 || n === 9 ? " in-3" : " in-4");
-  const SPLIT = /(Evolu|Kill|Roma|Dark|Poin|Cassan)(?=tionary|monger|noff|holme|dexter|dra)/g; // too long for a panel on a small phone, so they may break here
   // The name as it fits on a panel: no nickname, and only first names for Doom's wife and son.
-  const panelName = (c) => MCU.nameHTML(MCU.plainName(MCU.nameParts(c).name).replace(/ '[^']+'(?= )/, "").replace(/ & (\w+) von Doom$/, " &\u00a0$1")).replace(SPLIT, "$1&shy;");
+  const panelName = (c) => MCU.softBreaks(MCU.nameHTML(MCU.plainName(MCU.nameParts(c).name).replace(/ '[^']+'(?= )/, "").replace(/ & (\w+) von Doom$/, " &\u00a0$1")));
   MCU.panelsHTML = function (people, opts) {
     const o = opts || {};
     return `<div class="panels${MCU.tiers(people.length)}"${o.label ? ` role="group" aria-label="${MCU.esc(o.label)}"` : ""}>${people.map((c) =>

@@ -40,12 +40,11 @@
   const rows = chars.map((c, index) => {
     const vals = {};
     FACETS.forEach((f) => (vals[f.key] = f.get(c)));
-    const text = [c.character, c.actor, c.team, c.universe, vals.universe.join(" "), (c.appearances || []).join(" ")]
-      .join(" ")
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
+    const text = M.searchable([c.character, c.actor, c.team, c.universe, ...vals.universe, ...(c.appearances || [])], M.splitSlash(c.character).map(M.plainName));
     return { c, index, vals, text, el: null };
   });
+
+  const texts = rows.map((r) => r.text);
 
   // Option lists: known order first, then anything unexpected in the data.
   FACETS.forEach((f) => {
@@ -68,7 +67,7 @@
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     state.q = p.get("q") || "";
-    state.sort = p.get("sort") || "featured";
+    state.sort = Object.keys(sorters).includes(p.get("sort")) ? p.get("sort") : "featured";
     FACETS.forEach((f) => {
       const raw = p.get(f.key);
       state.sel[f.key] = new Set(raw ? raw.split("|").filter((v) => f.options.includes(v)) : []);
@@ -89,12 +88,8 @@
 
   /* ---------- matching ---------- */
 
-  function tokens() {
-    return state.q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).filter(Boolean);
-  }
-
-  function matches(r, toks, skipKey) {
-    for (const t of toks) if (!r.text.includes(t)) return false;
+  function matches(r, typed, skipKey) {
+    if (!typed(r.text)) return false;
     for (const f of FACETS) {
       if (f.key === skipKey) continue;
       const sel = state.sel[f.key];
@@ -117,7 +112,7 @@
     const line = alias && named.get(shown) === 1 ? M.plainName(alias) : actor || M.plainName(alias);
     const li = document.createElement("li");
     li.innerHTML = `<a class="tile" href="character.html?id=${encodeURIComponent(c.id)}" title="${M.esc(c.character + (actor ? `, played by ${actor}` : ""))}">
-      ${M.portraitHTML(c)}<b>${M.esc(shown)}</b>${line ? `<small>${M.esc(line)}</small>` : ""}<small>${M.esc(M.statusWords(c))}</small></a>`;
+      ${M.portraitHTML(c)}<b>${M.softBreaks(M.esc(shown))}</b>${line ? `<small>${M.esc(line)}</small>` : ""}<small>${M.esc(M.statusWords(c))}</small></a>`;
     rows[i].el = li;
   });
 
@@ -127,7 +122,7 @@
   const wide = window.matchMedia("(min-width: 721px)");
 
   function buildFacets() {
-    facetsEl.innerHTML = FACETS.map((f, i) => `<details class="facet${i > 3 ? " to-left" : ""}">
+    facetsEl.innerHTML = FACETS.map((f) => `<details class="facet">
       <summary>${M.esc(f.label)}<em data-on="${f.key}"></em></summary>
       <fieldset class="facet-list${f.options.length > 14 ? " many" : ""}"><legend class="unseen">${M.esc(f.label)}</legend><div>
         ${f.options.map((v) => `<label><input type="checkbox" data-facet="${f.key}" value="${M.esc(v)}">${M.esc(v)}<span data-count="${f.key}" data-value="${M.esc(v)}"></span></label>`).join("")}
@@ -145,7 +140,19 @@
     // On a wide screen only one is open at a time, and it closes when you're done with it.
     const all = Array.from(facetsEl.children);
     const shut = (but) => all.forEach((d) => { if (d !== but) d.open = false; });
-    all.forEach((d) => d.addEventListener("toggle", () => { if (d.open && wide.matches) shut(d); }));
+    // A list that would go over the right edge of the window moves left until it fits.
+    const fit = (d) => {
+      const list = d.querySelector(".facet-list");
+      list.style.marginLeft = "";
+      const over = list.getBoundingClientRect().right + 12 - document.documentElement.clientWidth;
+      if (wide.matches && over > 0) list.style.marginLeft = `${-over}px`;
+    };
+    all.forEach((d) => d.addEventListener("toggle", () => {
+      if (!d.open) return;
+      if (wide.matches) shut(d);
+      fit(d);
+    }));
+    window.addEventListener("resize", () => all.forEach((d) => { if (d.open) fit(d); }));
     document.addEventListener("click", (e) => { if (wide.matches && !facetsEl.contains(e.target)) shut(); });
     document.addEventListener("keydown", (e) => {
       const d = all.find((x) => x.open);
@@ -163,11 +170,11 @@
     });
   }
 
-  function updateCounts(toks) {
+  function updateCounts(typed) {
     FACETS.forEach((f) => {
       const counts = new Map();
       rows.forEach((r) => {
-        if (!matches(r, toks, f.key)) return;
+        if (!matches(r, typed, f.key)) return;
         r.vals[f.key].forEach((v) => counts.set(v, (counts.get(v) || 0) + 1));
       });
       facetsEl.querySelectorAll(`[data-count="${f.key}"]`).forEach((el) => {
@@ -235,8 +242,8 @@
     const out = [];
     if (state.q) out.push(`<button type="button" class="picked" data-clear="q">“${M.esc(state.q)}”${cross}</button>`);
     FACETS.forEach((f) => state.sel[f.key].forEach((v) => {
-      // "Yes" and "N/A" say nothing without the question.
-      const label = /^(Yes|No|N\/A|Not |Unclear|Unknown|Post)/.test(v) ? `${f.label} ${v}` : v;
+      // "Yes" and "Slim" say nothing without the question.
+      const label = /^(Yes|No|N\/A|Not |Unclear|Unknown|Post|Partly|Confirmed|Reported|Expected|Says|Already|Strong|Possible|Slim)/.test(v) ? `${f.label} ${v}` : v;
       out.push(`<button type="button" class="picked" data-clear="${f.key}" data-value="${M.esc(v)}">${M.esc(label)}${cross}</button>`);
     }));
     if (out.length > 1) out.push('<button type="button" class="link" data-clear="all">Clear all</button>');
@@ -244,19 +251,19 @@
   }
 
   function update() {
-    const toks = tokens();
+    const typed = M.finder(state.q, texts);
     const sorted = rows.slice().sort(sorters[state.sort] || sorters.featured);
     let shown = 0;
     const frag = document.createDocumentFragment();
     sorted.forEach((r) => {
-      const ok = matches(r, toks);
+      const ok = matches(r, typed);
       r.el.hidden = !ok;
       if (ok) shown++;
       frag.appendChild(r.el);
     });
     grid.appendChild(frag);
 
-    updateCounts(toks);
+    updateCounts(typed);
 
     const anyFilter = !!state.q || FACETS.some((f) => state.sel[f.key].size);
     $("#result-line").innerHTML = !anyFilter ? "" :

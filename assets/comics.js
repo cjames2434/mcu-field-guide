@@ -38,8 +38,9 @@
     .sort((a, b) => a.title.released.localeCompare(b.title.released));
   roots.forEach((r) => {
     r.mcu = MCU_GROUPS.has(r.title.group);
-    r.hay = [r.title.title, r.took, ...r.src.map((s) => s.join(" "))].map(plain).join(" ").toLowerCase();
+    r.hay = M.searchable([r.title.title, r.took, ...r.src.map((s) => s.join(" "))].map(plain), [r.title.title]);
   });
+  const texts = roots.map((r) => r.hay);
 
   const state = { studio: "", q: "" };
   $("cm-studio").innerHTML = [["", "All"], ["mcu", "Marvel Studios"], ["other", "Fox, Sony and TV"]].map(([k, label]) =>
@@ -50,7 +51,7 @@
     state.studio = b.dataset.studio;
     render();
   });
-  $("cm-q").addEventListener("input", () => { state.q = $("cm-q").value.trim().toLowerCase(); render(); });
+  $("cm-q").addEventListener("input", () => { state.q = $("cm-q").value.trim(); render(); });
 
   function rootHTML(r) {
     const t = r.title;
@@ -64,9 +65,10 @@
 
   function render() {
     $("cm-studio").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.studio === state.studio)));
+    const typed = M.finder(state.q, texts);
     const shown = roots.filter((r) =>
       (!state.studio || (state.studio === "mcu") === r.mcu) &&
-      (!state.q || r.hay.includes(state.q)));
+      typed(r.hay));
     $("cm-list").innerHTML = shown.length ? shown.map(rootHTML).join("")
       : `<div class="empty"><b>Nothing matches</b>Try another word, or go back to All.</div>`;
     $("cm-count").textContent = `${shown.length} ${shown.length === 1 ? "title" : "titles"}`;
@@ -75,5 +77,11 @@
   render();
 
   // comics.html#<title-id> jumps to that title.
-  M.landOn(M.fromHash());
+  M.keepReachable((id) => {
+    if ($(id) || !roots.some((r) => r.t === id)) return false;
+    Object.assign(state, { studio: "", q: "" });
+    $("cm-q").value = "";
+    render();
+    return true;
+  });
 })();

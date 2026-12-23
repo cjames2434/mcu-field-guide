@@ -153,14 +153,14 @@
 
   /* ---------- one person, many worlds ---------- */
 
-  const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f'’.]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
   const strip = (s) => s.replace(/(?:\[\[|\{\{)[a-z0-9-]+\|([^\]}]+)(?:\]\]|\}\})/g, "$1").replace(/_/g, "");
   const titleOf = (id) => (M.titleById.get(id) || {}).title || "";
   const crowd = X.people.map((p) => ({
     p,
-    names: [p.name, p.aka].filter(Boolean).map((s) => fold(s).replace(/^the /, "")),
-    text: ` ${fold([p.name, p.aka, p.note, ...p.versions.flatMap((v) => [M.versionName(v), v.by || (page(v) ? M.byId.get(v.id).actor : ""), v.w.full, v.w.name, v.to ? v.to.full : "", titleOf(v.t), v.note])].map((s) => strip(s || "")).join(" "))} `,
+    names: [p.name, p.aka].filter(Boolean).map((s) => M.words(s).replace(/^the /, "")),
+    text: M.searchable([p.name, p.aka, p.note, ...p.versions.flatMap((v) => [M.versionName(v), v.by || (page(v) ? M.byId.get(v.id).actor : ""), v.w.full, v.w.name, v.to ? v.to.full : "", titleOf(v.t), v.note])].map((s) => strip(s || "")), [p.name, p.aka]),
   })).sort((a, b) => b.p.versions.length - a.p.versions.length || a.p.name.localeCompare(b.p.name));
+  const texts = crowd.map((x) => x.text);
 
   const cards = $("vp-cards");
   const box = $("vp-q");
@@ -180,10 +180,10 @@
 
   // Everyone whose name, actors, worlds or notes have all the words. Someone whose own name was typed comes first, opened.
   function drawPeople() {
-    const q = fold(box.value).replace(/^the (?=.)/, "");
-    const words = q.split(" ").filter(Boolean);
+    const q = M.words(box.value).replace(/^the (?=.)/, "");
+    const typed = M.finder(box.value.trim().replace(/^the (?=.)/i, ""), texts);
     const exact = q ? crowd.filter((x) => x.names.includes(q)) : [];
-    const list = exact.concat(crowd.filter((x) => !exact.includes(x) && words.every((w) => x.text.includes(` ${w}`))));
+    const list = exact.concat(crowd.filter((x) => !exact.includes(x) && typed(x.text)));
     const show = all ? list : list.slice(0, FIRST);
     cards.innerHTML = show.map((x, i) => cardHTML(x, exact.includes(x) || (q ? list.length === 1 : !i && !all))).join("")
       || `<div class="empty"><b>Nobody by that name</b>No one in this list matches “${esc(box.value.trim())}”. Try <a href="search.html?q=${encodeURIComponent(box.value.trim())}">the whole guide</a>.</div>`;
@@ -239,27 +239,34 @@
   M.observePortraits($("mv-lost"));
 
   // Links pick what to show: ?place=vault#battleworld, ?place=earth-838#mv-panel, ?place=what-if:zombies#mv-part, ?q=Loki#versions.
+  let at = ""; // the ? part of the address that the page shows now
   function follow(address, jump) {
     const q = new URLSearchParams(address.search);
     const want = q.get("place") || "";
     if (D.battleworld.some((p) => p.id === want)) bwSel.select(want);
-    else if (X.world(want)) treeSel.select(want);
-    else if (!jump) treeSel.start();
-    if (jump || q.has("q")) { box.value = q.get("q") || ""; all = false; }
-    drawPeople();
+    else if (X.places.has(want.split(":")[0])) treeSel.select(want);
+    // What's typed in the search box stays, unless the address has a search in it or had one before.
+    if (q.has("q") || new URLSearchParams(at).has("q")) {
+      box.value = q.get("q") || "";
+      all = false;
+      drawPeople();
+    }
+    at = address.search;
     const spot = address.hash && document.getElementById(address.hash.slice(1));
     if (jump || want || q.has("q")) M.landOn(spot);
   }
-  if (D.battleworld.some((p) => p.id === new URLSearchParams(location.search).get("place"))) treeSel.start();
+  treeSel.start();
+  drawPeople();
   follow(location, false);
 
-  // Links from here to here don't need to load the page again.
+  // Links from here to here don't need to load the page again. The plain one, in the menu, starts it over.
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('a[href^="multiverse.html"]');
-    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (!a || !(a.search || a.hash) || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     try { history.pushState(null, "", a.href); } catch (err) { return; } // opened straight from disk: a normal link
     e.preventDefault();
     follow(a, true);
   });
-  window.addEventListener("popstate", () => follow(location, true));
+  // Browsers also say "popstate" for a link to a part of this page, and then there's nothing to pick.
+  window.addEventListener("popstate", () => { if (location.search !== at) follow(location, true); });
 })();

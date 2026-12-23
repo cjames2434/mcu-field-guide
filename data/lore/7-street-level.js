@@ -13,7 +13,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "arthur-harrow": {
     who: `Arthur Harrow was a cult leader and former avatar of Khonshu who served the crocodile goddess Ammit.`,
     story: [
-      `In _Moon Knight_ (2022) he wants to free Ammit so she can judge people for crimes they haven't committed yet. [[marc-spector-moon-knight|Moon Knight]] and [[layla-el-faouly-scarlet-scarab|the Scarlet Scarab]] stop him, and in the post-credits scene Marc's third identity, Jake Lockley, kills him.`,
+      `In _Moon Knight_ (2022) he wants to free Ammit so she can judge people for crimes they haven't committed yet. [[marc-spector-moon-knight|Moon Knight]] and [[layla-el-faouly-scarlet-scarab|the Scarlet Scarab]] stop him, and in the mid-credits scene Marc's third identity, Jake Lockley, kills him.`,
     ],
     doomsday: `He died before Doomsday.`,
   },

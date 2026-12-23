@@ -25,7 +25,7 @@
 
   /* ---------- share codes ---------- */
 
-  const cleanName = (s) => String(s || "").replace(/[^\p{L}\p{N} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 24);
+  const cleanName = (s) => String(s || "").replace(/[‘’]/g, "'").replace(/[^\p{L}\p{N} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 24);
 
   function encode(pick) {
     const a = P.questions.map((q) => (q.id in pick.a ? (pick.a[q.id] + 1).toString(36) : "0")).join("");
@@ -252,16 +252,21 @@
 
   /* ---------- opened from a friend's link ---------- */
 
-  const incoming = codeFrom(location.hash);
-  if (incoming) {
+  function openLink() {
+    const incoming = codeFrom(location.hash);
+    if (!incoming) return;
     const pick = addFriend(incoming, true);
-    if (pick) {
-      $("pr-banner").hidden = false;
-      $("pr-banner").innerHTML = `You opened <strong>${esc(pick.name)}</strong>'s picks. They're in your <a href="#compare">comparison</a>. Make your own to see how you line up.`;
-    }
+    $("pr-banner").hidden = false;
+    $("pr-banner").innerHTML = pick
+      ? `You opened <strong>${esc(pick.name)}</strong>'s picks. They're in your <a href="#compare">comparison</a>. Make your own to see how you line up.`
+      : esc($("pr-add-msg").textContent);
     // Drop the code from the address so a reload doesn't add it again or get shared by mistake.
     history.replaceState(null, "", location.pathname + location.search);
+    return true;
   }
+  openLink();
+  // Pasted into the address bar while this page was open already.
+  window.addEventListener("hashchange", () => { if (openLink()) $("pr-banner").scrollIntoView({ block: "center" }); });
 
   if (hasResults) $("pr-caption").textContent = `${P.film}: the results are in`;
 

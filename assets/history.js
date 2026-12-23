@@ -153,12 +153,11 @@
   renderBox();
   M.observePortraits(document.querySelector("main"));
 
-  function fromHash() {
-    const id = location.hash.slice(1);
-    // An event that's filtered out: show everything again.
-    if (id && !document.getElementById(id) && events.some((e) => e.id === id)) { state.kind = ""; renderEras(); }
-    M.landOn(M.fromHash());
-  }
-  window.addEventListener("hashchange", fromHash);
-  fromHash();
+  // An event or a whole era that's filtered out: show everything again.
+  M.keepReachable((id) => {
+    if ($(id) || !H.eras.concat(events).some((x) => x.id === id)) return false;
+    state.kind = "";
+    renderEras();
+    return true;
+  });
 })();

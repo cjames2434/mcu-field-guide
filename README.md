@@ -168,7 +168,7 @@ The Doomsday page's groups and counts, who's from each world on the multiverse p
 timeline are worked out from the data, so they follow your edits. These parts are written by hand and won't
 change on their own:
 the story text in `data/doomsday-plot.js`; the Stones, teams, credits, comics, history and calendar pages;
-the timeline entries for about 20 characters with tangled histories (faked deaths, comebacks, several versions), listed under `EXPLICIT`
+the timeline entries for about 30 characters with tangled histories (faked deaths, comebacks, several versions), listed under `EXPLICIT`
 near the top of `assets/events.js`; the title summaries, in-depth sections and glossary; and
 who stands where on Battleworld (`data/multiverse.js`), except Doom's vault, which is worked out from the data.
 

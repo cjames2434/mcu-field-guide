@@ -209,7 +209,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["x-men-origins-wolverine", `A talkative swordsman on Stryker's team, whom Stryker turns into Weapon XI with his mouth sewn shut. In {{deadpool-2|Deadpool 2}} Wade goes back in time and shoots him.`],
       ["deadpool", `Cancer, a cure that ruins his skin and a healing factor that keeps him alive.`],
-      ["deadpool-2", `Forms X-Force to protect a young mutant from Cable.`],
+      ["deadpool-2", `Forms X-Force to protect a young mutant from Cable, and dies taking a bullet for him, until Cable goes back in time and saves him.`],
       ["deadpool-and-wolverine", `Saves his dying universe from the TVA and joins the MCU.`],
       ["avengers-doomsday", `Sent with Wolverine to trigger the anti-matter bomb. He seems to die in the opening battle, then turns up frozen in Doom's vault.`],
     ],
@@ -218,7 +218,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["hunter-b-15-verity-willis", `Took over the TVA operation that saved his world.`],
       ["remy-lebeau-gambit", `A Void survivor he fought beside.`],
     ],
-    powers: `A healing factor so strong he's never really died, swords, guns and the knowledge that he's in a movie.`,
+    powers: `A healing factor that gets him through almost anything, swords, guns and the knowledge that he's in a movie.`,
     comics: `Created by Rob Liefeld and Fabian Nicieza in _The New Mutants_ #98 (1991).`,
     questions: [
       `His return has been reported. Does he know he's on Battleworld?`,

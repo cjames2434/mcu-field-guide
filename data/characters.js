@@ -859,7 +859,7 @@ window.MCU_DATA = {
         "Captain Marvel",
         "Avengers: Endgame",
         "Shang-Chi (mid-credits)",
-        "Ms. Marvel (post-credits)",
+        "Ms. Marvel (mid-credits)",
         "The Marvels",
         "Avengers: Doomsday"
       ],
@@ -1248,10 +1248,10 @@ window.MCU_DATA = {
       "actor": "Ryan Reynolds",
       "inDoomsday": "Yes",
       "status": "Captured by Doom",
-      "deathYear": "—",
+      "deathYear": "2018 (came back)",
       "doomControl": "Yes – captured in his vault",
       "doomsday": "Sent with Wolverine to trigger the anti-matter bomb. Seems to die in the opening battle, but turns up in Doom's collection.",
-      "deaths": "Never died (healing factor).",
+      "deaths": "Died in Deadpool 2 (2018), shielding a young mutant while a collar switched off his healing factor. Cable went back in time and saved him.",
       "blipped": "N/A",
       "comebackLoophole": "GameRant says he returns in Avengers: Secret Wars (2027).",
       "secretWars": "Reported",
@@ -1265,7 +1265,7 @@ window.MCU_DATA = {
         "Deadpool & Wolverine",
         "Avengers: Doomsday"
       ],
-      "firstOnScreen": 2016,
+      "firstOnScreen": 2009,
       "id": "wade-wilson-deadpool"
     },
     {
@@ -1870,7 +1870,7 @@ window.MCU_DATA = {
         "Avengers: Endgame",
         "Ant-Man and the Wasp: Quantumania"
       ],
-      "firstOnScreen": 2018,
+      "firstOnScreen": 2015,
       "id": "janet-van-dyne"
     },
     {
@@ -2735,12 +2735,12 @@ window.MCU_DATA = {
       "actor": "India Rose Hemsworth",
       "inDoomsday": "Yes",
       "status": "Unknown",
-      "deathYear": "Unknown",
+      "deathYear": "2022 (came back)",
       "doomControl": "Unclear",
       "doomsday": "Thor fights to get home to her, and thinks of her as he dies. The recaps don't say what happens to her.",
-      "deaths": "Brought back to life by Gorr's wish; Thor was raising her.",
+      "deaths": "Died at the start of Thor: Love and Thunder (2022) and was brought back to life by Gorr's wish; Thor was raising her.",
       "blipped": "N/A",
-      "comebackLoophole": "No death shown.",
+      "comebackLoophole": "No death shown in Doomsday.",
       "secretWars": "Not announced",
       "comebackChance": "Strong",
       "team": "Asgard",
@@ -3467,7 +3467,7 @@ window.MCU_DATA = {
         "Captain Marvel (as a child)",
         "Secret Invasion"
       ],
-      "firstOnScreen": 2023,
+      "firstOnScreen": 2019,
       "id": "g-iah"
     },
     {
@@ -3830,7 +3830,7 @@ window.MCU_DATA = {
         "Avengers: Endgame",
         "Black Panther: Wakanda Forever"
       ],
-      "firstOnScreen": 2016,
+      "firstOnScreen": 2018,
       "id": "ramonda"
     },
     {
@@ -4255,12 +4255,12 @@ window.MCU_DATA = {
       "actor": "Oscar Isaac",
       "inDoomsday": "No",
       "status": "Alive before Doomsday",
-      "deathYear": "—",
+      "deathYear": "2022 (came back)",
       "doomControl": "Not in the film",
       "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
-      "deaths": "Never died.",
+      "deaths": "Shot dead by Arthur Harrow in Moon Knight (2022). He came back from the Egyptian afterlife with the goddess Taweret's help.",
       "blipped": "Not stated",
-      "comebackLoophole": "—",
+      "comebackLoophole": "He's already come back from the dead.",
       "secretWars": "Not announced",
       "comebackChance": "N/A – not dead",
       "team": "Moon Knight",
@@ -4544,7 +4544,7 @@ window.MCU_DATA = {
         "The Punisher: One Last Kill",
         "Spider-Man: Brand New Day"
       ],
-      "firstOnScreen": 2025,
+      "firstOnScreen": 2016,
       "id": "frank-castle-punisher"
     },
     {
@@ -4570,7 +4570,7 @@ window.MCU_DATA = {
         "Echo",
         "Daredevil: Born Again (seasons 1–2)"
       ],
-      "firstOnScreen": 2021,
+      "firstOnScreen": 2015,
       "id": "matt-murdock-daredevil"
     },
     {
@@ -4594,7 +4594,7 @@ window.MCU_DATA = {
         "Echo",
         "Daredevil: Born Again (seasons 1–2)"
       ],
-      "firstOnScreen": 2021,
+      "firstOnScreen": 2015,
       "id": "wilson-fisk-kingpin"
     },
     {
@@ -4616,7 +4616,7 @@ window.MCU_DATA = {
         "Marvel's Daredevil",
         "Daredevil: Born Again (seasons 1–2)"
       ],
-      "firstOnScreen": 2025,
+      "firstOnScreen": 2015,
       "id": "vanessa-fisk"
     },
     {
@@ -4639,7 +4639,7 @@ window.MCU_DATA = {
         "Marvel's The Defenders",
         "Daredevil: Born Again"
       ],
-      "firstOnScreen": 2025,
+      "firstOnScreen": 2015,
       "id": "foggy-nelson"
     },
     {
@@ -4664,7 +4664,7 @@ window.MCU_DATA = {
         "Daredevil: Born Again (seasons 1–2)",
         "The Punisher: One Last Kill (a vision)"
       ],
-      "firstOnScreen": 2025,
+      "firstOnScreen": 2015,
       "id": "karen-page"
     },
     {
@@ -4686,7 +4686,7 @@ window.MCU_DATA = {
         "Marvel's Daredevil (season 3)",
         "Daredevil: Born Again (seasons 1–2)"
       ],
-      "firstOnScreen": 2025,
+      "firstOnScreen": 2018,
       "id": "benjamin-poindexter-bullseye"
     },
     {
@@ -4709,7 +4709,7 @@ window.MCU_DATA = {
         "Marvel's The Defenders",
         "Daredevil: Born Again season 2"
       ],
-      "firstOnScreen": 2026,
+      "firstOnScreen": 2015,
       "id": "jessica-jones"
     },
     {

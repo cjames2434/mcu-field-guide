@@ -39,7 +39,7 @@
     return i === 0 ? `<th scope="row">${esc(text)}</th>` : `<td>${esc(text)}</td>`;
   };
 
-  const lower = S.rows.map((r) => r.join("\n").toLowerCase());
+  const texts = S.rows.map((r) => M.searchable(r, M.splitSlash(r[0] || "").map(M.plainName)));
 
   $("#ms-scroll").innerHTML =
     `<table><thead><tr>${S.columns
@@ -51,10 +51,11 @@
   const trs = [...document.querySelectorAll("#ms-scroll tbody tr")];
 
   function applyFilter() {
-    const q = $("#ms-filter").value.trim().toLowerCase();
+    const q = $("#ms-filter").value.trim();
+    const typed = M.finder(q, texts);
     let shown = 0;
     trs.forEach((tr, n) => {
-      const hit = !q || lower[n].includes(q);
+      const hit = typed(texts[n]);
       tr.hidden = !hit;
       if (hit) shown++;
     });

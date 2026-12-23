@@ -492,7 +492,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
 
   "marc-spector-moon-knight": {
     moments: [
-      ["moon-knight", `Steven Grant learns he shares a body with Marc. Together they stop Arthur Harrow from freeing Ammit, and after the credits a third identity, Jake Lockley, kills Harrow.`],
+      ["moon-knight", `Steven Grant learns he shares a body with Marc. Arthur Harrow shoots them dead and frees Ammit, and they come back from the afterlife to stop them both. During the credits a third identity, Jake Lockley, kills Harrow.`],
     ],
     bonds: [
       ["layla-el-faouly-scarlet-scarab", `His wife, who becomes the Scarlet Scarab.`],

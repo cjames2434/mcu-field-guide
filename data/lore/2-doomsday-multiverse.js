@@ -166,7 +166,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `Ryan Reynolds first played him in _X-Men Origins: Wolverine_ (2009), which sewed his mouth shut. He has been making jokes about it ever since.`,
       `After cancer and a brutal experiment, Wade becomes Deadpool in _Deadpool_ (2016) and forms X-Force in _Deadpool 2_ (2018). In _Deadpool & Wolverine_ (2024) the TVA tells him his universe is dying because its Wolverine is dead. He recruits [[logan-wolverine|a Logan from another universe]], gets thrown into the Void, defeats [[cassandra-nova|Cassandra Nova]] and saves his world, joining the MCU in the process.`,
     ],
-    doomsday: `He's sent with Wolverine to trigger the anti-matter bomb. He seems to die in the opening battle but turns up in [[victor-von-doom-doctor-doom|Doom]]'s collection; with his healing factor he has never really died, and his _Secret Wars_ return has been reported.`,
+    doomsday: `He's sent with Wolverine to trigger the anti-matter bomb. He seems to die in the opening battle but turns up in [[victor-von-doom-doctor-doom|Doom]]'s collection, and his _Secret Wars_ return has been reported.`,
   },
 
   "cassandra-nova": {

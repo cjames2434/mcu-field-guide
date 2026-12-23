@@ -35,13 +35,14 @@
     const c = Array.isArray(p) ? null : M.byId.get(p);
     return c ? M.portraitHTML(c, look == null ? {} : { plain: true, look }) : M.blankHTML(nameOf(p));
   };
-  const linked = (p, cls, inner) => {
-    const k = `class="${cls}" data-p="${esc(whoOf(p))}"`;
+  // quiet: for a picture right beside the same link in words, so that keys and screen readers don't meet it twice.
+  const linked = (p, cls, inner, quiet) => {
+    const k = `class="${cls}" data-p="${esc(whoOf(p))}"${quiet ? ` tabindex="-1" aria-hidden="true"` : ""}`;
     return hasPage(p) ? `<a ${k} href="character.html?id=${encodeURIComponent(idOf(p))}">${inner}</a>` : `<span ${k}>${inner}</span>`;
   };
   const tilesHTML = (list, tagOf, look) => `<ul class="tiles">${list.map((p) => {
     const tag = tagOf ? tagOf(p) : "";
-    return `<li>${linked(p, "tile", `${picHTML(p, look)}<b>${esc(nameOf(p))}</b>${tag ? `<small${tag === "Leads" ? ` class="leads"` : ""}>${esc(tag)}</small>` : ""}`)}</li>`;
+    return `<li>${linked(p, "tile", `${picHTML(p, look)}<b>${M.softBreaks(esc(nameOf(p)))}</b>${tag ? `<small${tag === "Leads" ? ` class="leads"` : ""}>${esc(tag)}</small>` : ""}`)}</li>`;
   }).join("")}</ul>`;
   const titleLink = (id) => {
     const t = M.titleById.get(id);
@@ -82,12 +83,13 @@
   const allPeople = Array.from(people.values()).map((x) => {
     const c = M.byId.get(x.key);
     x.name = nameOf(x.p);
-    x.hay = `${x.name} ${c ? c.character : ""}`.toLowerCase();
+    x.hay = M.searchable([x.name, c && c.character], [M.plainName(x.name), ...(c ? M.splitSlash(c.character).map(M.plainName) : [])]);
     return x;
   });
+  const texts = allPeople.map((x) => x.hay);
 
   // Someone and all their teams.
-  const loyalHTML = (x) => `<li data-p="${esc(x.key)}">${linked(x.p, "", picHTML(x.p))}<div>${linked(x.p, "", `<b>${esc(x.name)}</b>`)}
+  const loyalHTML = (x) => `<li data-p="${esc(x.key)}">${linked(x.p, "", picHTML(x.p), true)}<div>${linked(x.p, "", `<b>${esc(x.name)}</b>`)}
       <p>${Array.from(x.teams.values()).map((t) => `<a class="to-team" href="#${t.hash}">${esc(t.name)}</a>`).join(", ")}</p></div></li>`;
 
   /* ---------- picking a team ---------- */
@@ -144,13 +146,13 @@
     const on = l.on || [];
     const tagOf = (p) => (has(on, p) ? l.tags.get(keyOf(p)) : "Not on the team");
     return `<li class="lineup" id="${team.id}-${l.id}">
-      <div class="lineup-when"><b>${esc(l.y)}</b><p>${titleLink(l.t)}</p>${on.length ? `<p>${on.length} ${on.length === 1 ? "member" : "members"}</p>` : ""}</div>
+      <div class="lineup-when"><b>${esc(l.y)}</b>${M.titleById.has(l.t) ? `<p>${titleLink(l.t)}</p>` : ""}${on.length ? `<p>${on.length} ${on.length === 1 ? "member" : "members"}</p>` : ""}</div>
       <div>
         <h3>${esc(l.label)}</h3>
         <p class="lineup-text">${M.rich(l.text)}</p>
         ${l.sides ? `<div class="sides">${l.sides.map(([name, list]) => `<div><h4>${M.rich(name)}</h4>${tilesHTML(list, tagOf, "")}</div>`).join("")}</div>` : on.length ? tilesHTML(on, tagOf, "") : ""}
         ${l.with ? `<h4>Beside them</h4><div class="beside">${tilesHTML(l.with, null, "")}</div>` : ""}
-        ${l.out ? `<h4>By the end</h4><ul class="outs">${l.out.map(([p, kind, why]) => `<li>${linked(p, "", picHTML(p, OUT[kind][1]))}<p>${linked(p, "", `<b>${esc(nameOf(p))}</b>`)}<strong>${OUT[kind][0]}</strong>${why ? `: ${M.rich(why)}` : ""}</p></li>`).join("")}</ul>` : ""}
+        ${l.out ? `<h4>By the end</h4><ul class="outs">${l.out.map(([p, kind, why]) => `<li>${linked(p, "", picHTML(p, OUT[kind][1]), true)}<p>${linked(p, "", `<b>${esc(nameOf(p))}</b>`)}<strong>${OUT[kind][0]}</strong>${why ? `: ${M.rich(why)}` : ""}</p></li>`).join("")}</ul>` : ""}
       </div>
     </li>`;
   }
@@ -189,11 +191,12 @@
   const resEl = $("tm-res");
 
   function find() {
-    const q = qEl.value.trim().toLowerCase();
+    const q = M.words(qEl.value);
     if (q.length < 2) { resEl.innerHTML = ""; state.person = ""; mark(); return; }
-    const words = q.split(/\s+/);
-    const hits = allPeople.filter((x) => words.every((w) => x.hay.includes(w)))
-      .sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)) || b.teams.size - a.teams.size)
+    const typed = M.finder(qEl.value, texts);
+    const first = (x) => x.hay.words.startsWith(` ${q}`);
+    const hits = allPeople.filter((x) => typed(x.hay))
+      .sort((a, b) => first(b) - first(a) || b.teams.size - a.teams.size)
       .slice(0, 6);
     state.person = hits.length === 1 ? hits[0].key : "";
     resEl.innerHTML = hits.length
@@ -227,7 +230,7 @@
   /* ---------- links straight to a team or lineup ---------- */
 
   function fromHash(first) {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = M.hashId();
     const team = BIG.find((t) => h === t.id || t.lineups.some((l) => h === `${t.id}-${l.id}`));
     document.querySelectorAll(".is-target").forEach((el) => el.classList.remove("is-target"));
     if (team && (first || team.id !== state.team)) show(team.id);
