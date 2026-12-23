@@ -13,6 +13,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `The rest of the X-Men from Fox's films, including Famke Janssen's Jean Grey, Halle Berry's Storm and Anna Paquin's Rogue.`,
     story: [
       `They fight beside [[professor-charles-xavier|Xavier]], [[scott-summers-cyclops|Cyclops]] and [[logan-wolverine|Wolverine]] from _X-Men_ (2000) through _Days of Future Past_ (2014). Jean dies saving the team in _X2_ and returns as the destructive Phoenix in _The Last Stand_ (2006).`,
+      `Rogue can't touch anyone without hurting them, and in _The Last Stand_ she takes a "cure" that ends her powers. Storm takes over the school in the same film.`,
     ],
     doomsday: `They aren't in the film, but their Earth, the Fox X-Men world, is destroyed, and most recaps count its people as likely dead along with it.`,
   },
@@ -38,8 +39,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "vision": {
     who: `Vision is a synthetic being created from Ultron's work, Tony Stark's AI J.A.R.V.I.S. and the Mind Stone, and Wanda Maximoff's great love.`,
     story: [
-      `He's born in _Age of Ultron_ (2015), lifts Mjolnir, and helps defeat [[ultron|Ultron]]. He falls for [[wanda-maximoff-scarlet-witch|Wanda]], and in _Infinity War_ (2018) Thanos rips the Mind Stone from his head and kills him. In _WandaVision_ (2021) the Vision Wanda creates with her powers fades when her spell ends, while the government's rebuilt "White Vision" recovers the original's memories and flies away.`,
-      `In _VisionQuest_ (2026) he's struck down twice, and both times Wanda's sons bring him back: [[tommy-maximoff-speed|Tommy]] early on, and Tommy and [[billy-maximoff-wiccan|Billy]] together in the finale.`,
+      `He's born in _Age of Ultron_ (2015), lifts Mjolnir, and helps defeat [[ultron|Ultron]]. In _Civil War_ (2016) he sides with the Accords, and a blast he aims at someone else cripples [[james-rhodey-rhodes-war-machine|Rhodey]]. He falls for [[wanda-maximoff-scarlet-witch|Wanda]], and in _Infinity War_ (2018) Thanos rips the Mind Stone from his head and kills him. In _WandaVision_ (2021) the Vision Wanda creates with her powers fades when her spell ends, while the government's rebuilt "White Vision" recovers the original's memories and flies away.`,
+      `_VisionQuest_ (2026) finds the White Vision living as a human in Edinburgh. He has the memories of the man Wanda loved but won't call them his. Then a teenage thief turns up saying he's his son. Vision is struck down twice, and both times Wanda's sons bring him back: [[tommy-maximoff-speed|Tommy]] early on, and Tommy and [[billy-maximoff-wiccan|Billy]] together in the finale. By then he has accepted the memories, and the boys, as his own.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown. He's already come back twice, and his _Secret Wars_ return has been reported.`,
   },
@@ -53,9 +54,10 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   },
 
   "jocasta": {
-    who: `Jocasta is an artificial being introduced in _VisionQuest_; in the comics she's an android Ultron built as his bride.`,
+    who: `Jocasta is a synthetic woman built from the mind of a dead scientist, and the killer Vision hunts in _VisionQuest_. In the comics she's the robot Ultron built to be his bride.`,
     story: [
-      `She first appears in _VisionQuest_ (2026) and is killed in its finale. An end-credits scene shows [[ultron|Ultron]] holding her data drive.`,
+      `Jo Carrington helped create the first stable artificial mind, then died of a brain tumor in 2008. Years later her husband, Virgil Horton, secretly used the government project that was rebuilding [[vision|Vision]] to put her mind into a body like his.`,
+      `In _VisionQuest_ (2026) she hunts down her old partners as the "Butcherbird Killer", collecting the keys to a vault of tiny robots that can control people's minds. She and [[ultron|Ultron]] grow close, down to a kiss. In the finale Virgil destroys her when she turns on him, and an end-credits scene shows Ultron holding her data drive.`,
     ],
     doomsday: `She died before Doomsday, but with Ultron holding her data she has a possible way back.`,
   },
@@ -79,7 +81,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "tommy-maximoff-speed": {
     who: `Tommy Maximoff is Wanda's other son, Billy's twin, who has super-speed like his uncle Pietro.`,
     story: [
-      `He's one of the twins Wanda creates in _WandaVision_ (2021), and his brother [[billy-maximoff-wiccan|Billy]] spends _Agatha All Along_ searching for him. They're reunited in _VisionQuest_ (2026), where he's played by Ruaridh Mollica.`,
+      `He's one of the twins Wanda creates in _WandaVision_ (2021), and he disappears with the rest of her family when the spell ends. In _Agatha All Along_ (2024) his brother [[billy-maximoff-wiccan|Billy]] finds his soul and gives it a new body, a boy who's drowning.`,
+      `That boy is Thomas Shepherd, played by Ruaridh Mollica. In _VisionQuest_ (2026) he's getting by in London as a thief, afraid of water and of his own speed, when a bounty hunter uses him to catch [[vision|Vision]]. Vision won't think of him as a son at first. Tommy uses his speed to bring him back to life in a swimming pool, and in the finale does it again with Billy's help. At the end he and Vision set out to visit Billy together.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown. He's rumored for _Secret Wars_.`,
   },
@@ -129,7 +132,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `She starts as Tony's assistant in _Iron Man_ (2008) and becomes CEO in _Iron Man 2_. She survives the Extremis virus in _Iron Man 3_ (2013) and gets engaged to Tony in _Spider-Man: Homecoming_. After the snap they marry and raise their daughter [[morgan-stark|Morgan]]. In _Endgame_ (2019) she fights in the final battle in the Rescue armor and stays with Tony as he dies.`,
     ],
-    doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown. Her husband's face turns up on [[victor-von-doom-doctor-doom|Doom]], a Tony variant.`,
+    doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown. Her husband's face turns up on [[victor-von-doom-doctor-doom|Doom]].`,
   },
 
   "morgan-stark": {
@@ -143,7 +146,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "happy-hogan": {
     who: `Happy Hogan is Tony Stark's driver, bodyguard and friend, and later Peter Parker's minder.`,
     story: [
-      `He's at Tony's side through the _Iron Man_ films, then keeps an eye on [[peter-parker-spider-man-tom-holland|Peter Parker]] in _Homecoming_ (2017) and _Far From Home_ (2019), where he dates [[may-parker|May Parker]]. In _No Way Home_ (2021) the spell makes him forget Peter entirely.`,
+      `He's at Tony's side through the _Iron Man_ films, and is badly hurt in an explosion in the third. He keeps an eye on [[peter-parker-spider-man-tom-holland|Peter Parker]] in _Homecoming_ (2017) and _Far From Home_ (2019), where he dates [[may-parker|May Parker]]. In _No Way Home_ (2021) the spell makes him forget Peter entirely. He also turns Deadpool down for a place in the Avengers in _Deadpool & Wolverine_ (2024).`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -151,7 +154,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "james-rhodey-rhodes-war-machine": {
     who: `James "Rhodey" Rhodes is War Machine, an Air Force officer and Tony Stark's best friend.`,
     story: [
-      `Terrence Howard plays him in _Iron Man_ (2008), then Don Cheadle takes over and suits up as War Machine in _Iron Man 2_. He's partly paralyzed by a fall in _Civil War_ (2016) and walks again with Tony's leg braces. He fights Thanos in _Infinity War_ and _Endgame_. _Secret Invasion_ (2023) reveals a Skrull had been posing as him.`,
+      `Terrence Howard plays him in _Iron Man_ (2008), then Don Cheadle takes over and suits up as War Machine in _Iron Man 2_ (2010). The government repaints him as the Iron Patriot in _Iron Man 3_ (2013), and he joins the new Avengers at the end of _Age of Ultron_ (2015). He's partly paralyzed by a fall in _Civil War_ (2016) and walks again with Tony's leg braces. He fights Thanos in _Infinity War_ and _Endgame_. _Secret Invasion_ (2023) reveals a Skrull had been posing as him.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -159,7 +162,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "nick-fury": {
     who: `Nick Fury is the former director of S.H.I.E.L.D., the spymaster who brought the Avengers together.`,
     story: [
-      `He first appears after the credits of _Iron Man_ (2008) to talk about the "Avengers Initiative." _Captain Marvel_ (2019) shows his younger self in 1995, meeting [[carol-danvers-captain-marvel|Carol Danvers]], [[talos|Talos]] and the cat [[goose|Goose]], who scratches out his eye. He fakes his death in _The Winter Soldier_ (2014), is turned to dust in the snap after sending a message to Carol, and later runs S.A.B.E.R., a space station.`,
+      `He first appears after the credits of _Iron Man_ (2008) to talk about the "Avengers Initiative," and by _The Avengers_ (2012) he has his team. _Captain Marvel_ (2019) shows his younger self in 1995, meeting [[carol-danvers-captain-marvel|Carol Danvers]], [[talos|Talos]] and the cat [[goose|Goose]], who scratches out his eye. He fakes his death in _The Winter Soldier_ (2014), comes back with a Helicarrier in _Age of Ultron_ (2015), and is turned to dust in the snap after sending a message to Carol. Later he runs S.A.B.E.R., a space station. The Fury in _Far From Home_ (2019) is Talos, standing in for him.`,
       `In _Secret Invasion_ (2023) a group of Skrull rebels led by [[gravik|Gravik]], angry that Fury never found them a home, infiltrates Earth's governments, and his friend [[maria-hill|Maria Hill]] is killed. In _The Marvels_ (2023) he works with Carol, Monica and Kamala.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown, but his _Secret Wars_ return has been reported.`,
@@ -168,7 +171,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "maria-hill": {
     who: `Maria Hill was Nick Fury's trusted second-in-command at S.H.I.E.L.D.`,
     story: [
-      `She runs operations on the Helicarrier in _The Avengers_ (2012), helps bring down HYDRA in _The Winter Soldier_, and works for the Avengers in _Age of Ultron_. She's turned to dust with Fury in the snap and restored. In the first episode of _Secret Invasion_ (2023) she's shot dead by the Skrull [[gravik|Gravik]], disguised as [[nick-fury|Fury]].`,
+      `She runs operations on the Helicarrier in _The Avengers_ (2012), helps bring down HYDRA in _The Winter Soldier_, and works for the Avengers in _Age of Ultron_. She's turned to dust with Fury in the snap and restored. The Maria Hill in _Far From Home_ (2019) is a Skrull. In the first episode of _Secret Invasion_ (2023) she's shot dead by the Skrull [[gravik|Gravik]], disguised as [[nick-fury|Fury]].`,
     ],
     doomsday: `She died before Doomsday.`,
   },
@@ -176,7 +179,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "phil-coulson": {
     who: `Phil Coulson was the mild-mannered S.H.I.E.L.D. agent who tied the early MCU films together.`,
     story: [
-      `He keeps tabs on Tony in _Iron Man_ (2008) and _Iron Man 2_ and on Thor in _Thor_ (2011). _Captain Marvel_ (2019) shows him as a rookie in 1995. In _The Avengers_ (2012) [[loki-original|Loki]] stabs him, and Fury uses his death to unite the team. The _Agents of S.H.I.E.L.D._ series revived him, though how much that show counts in the films is debated.`,
+      `He keeps tabs on Tony in _Iron Man_ (2008) and _Iron Man 2_ and on Thor in _Thor_ (2011). _Captain Marvel_ (2019) shows him as a rookie in 1995. In _The Avengers_ (2012) [[loki-original|Loki]] stabs him, and Fury uses his death to unite the team. The first two _Marvel One-Shots_ (2011) are about ordinary days in his job.`,
+      `The _Agents of S.H.I.E.L.D._ series brought him back to life and ran for seven seasons, though how much that show counts in the films is debated.`,
     ],
     doomsday: `He died in the films long before Doomsday, but he's come back once already, on TV.`,
   },
@@ -193,6 +197,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Howard Stark was Tony Stark's father, a genius inventor who helped create Captain America and co-founded S.H.I.E.L.D.`,
     story: [
       `Dominic Cooper plays him in the 1940s in _Captain America: The First Avenger_ (2011), and John Slattery plays him older in _Iron Man 2_, _Ant-Man_ and _Endgame_, where Tony meets him at Camp Lehigh in 1970 through time travel. _Civil War_ (2016) reveals that the brainwashed Winter Soldier, [[bucky-barnes-winter-soldier|Bucky]], killed him and his wife in 1991.`,
+      `In the _Agent Carter_ series (2015–2016) his inventions are stolen and sold, he's hunted as a traitor, and Peggy sets out to clear his name.`,
     ],
     doomsday: `He died long before Doomsday. His legacy connects through Tony, whose face [[victor-von-doom-doctor-doom|Doom]] wears.`,
   },
@@ -200,9 +205,10 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "captain-carter-earth-838-peggy": {
     who: `Captain Carter is a Peggy Carter from another universe who took the super-soldier serum instead of Steve Rogers.`,
     story: [
-      `The idea starts in the animated _What If…?_ (2021). In _Doctor Strange in the Multiverse of Madness_ (2022) a live-action Captain Carter from Earth-838 is a member of [[earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x|the Illuminati]], and [[wanda-maximoff-scarlet-witch|Wanda]] kills her with her own shield.`,
+      `The idea starts in the animated _What If…?_ (2021). That Captain Carter fights beside the [[uatu-the-watcher|Watcher]]'s other recruits for three seasons, and gives her life in the last episode (2024) to save them and him.`,
+      `In _Doctor Strange in the Multiverse of Madness_ (2022) a live-action Captain Carter from Earth-838 is a member of [[earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x|the Illuminati]], and [[wanda-maximoff-scarlet-witch|Wanda]] kills her with her own shield.`,
     ],
-    doomsday: `This version died before Doomsday. The animated _What If…?_ Captain Carter is a different version and is still alive, and Doomsday features another Peggy: [[peggy-carter|the one Steve stayed with]].`,
+    doomsday: `Both versions died before Doomsday, which features another Peggy: [[peggy-carter|the one Steve stayed with]].`,
   },
 
   "earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x": {
@@ -216,7 +222,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "thaddeus-thunderbolt-ross-red-hulk": {
     who: `Thaddeus "Thunderbolt" Ross is a hard-line general who hunted the Hulk, became Secretary of State and President, and finally became the Red Hulk.`,
     story: [
-      `William Hurt plays him hunting [[bruce-banner-hulk|Bruce Banner]] in _The Incredible Hulk_ (2008), and later pushing the Sokovia Accords in _Civil War_ (2016). Harrison Ford takes over in _Captain America: Brave New World_ (2025): as President, Ross asks [[sam-wilson-captain-america|Sam Wilson]] to rebuild the Avengers, but [[samuel-sterns-the-leader|Samuel Sterns]] has been secretly dosing him, and he turns into the Red Hulk. Sam talks him down, and he goes to the Raft prison, where he reconciles with his daughter [[betty-ross|Betty]].`,
+      `William Hurt plays him hunting [[bruce-banner-hulk|Bruce Banner]] in _The Incredible Hulk_ (2008), and later pushing the Sokovia Accords in _Civil War_ (2016). He's still chasing the heroes who broke them in _Infinity War_ (2018) and _Black Widow_ (2021). Harrison Ford takes over in _Captain America: Brave New World_ (2025): as President, Ross asks [[sam-wilson-captain-america|Sam Wilson]] to rebuild the Avengers, but [[samuel-sterns-the-leader|Samuel Sterns]] has been secretly dosing him, and he turns into the Red Hulk. Sam talks him down, and he goes to the Raft prison, where he reconciles with his daughter [[betty-ross|Betty]].`,
     ],
     doomsday: `He isn't in the main story. A post-credits scene shows an [[red-hulk-army|army of Red Hulks]] on Battleworld, but it doesn't say whether Ross is one of them.`,
   },

@@ -8,7 +8,8 @@
      first  optional title id where it first shows up; seen: other key title ids
      chars  related character ids; see: related glossary ids
      link   exact phrases (case-sensitive) that get auto-linked to this entry elsewhere on the site.
-            Leave out phrases that mean something else in other places (e.g. "the Void"). */
+            Leave out phrases that mean something else in other places (e.g. "the Void").
+     pages  optional: other pages of the guide that cover it, [[address, label], ...] */
 window.MCU_GLOSSARY_CATS = {
   multiverse: "Multiverse & time",
   doomsday: "Doomsday & Battleworld",
@@ -31,6 +32,7 @@ window.MCU_GLOSSARY = [
     first: "doctor-strange", seen: ["loki", "spider-man-no-way-home", "doctor-strange-in-the-multiverse-of-madness", "avengers-doomsday"],
     see: ["sacred-timeline", "variant", "incursion", "battleworld"],
     link: ["multiverse", "Multiverse"],
+    pages: [["multiverse.html#tree", "The map of every world"]],
   },
   {
     id: "earth-616", term: "Earth-616", aka: ["the main MCU"], cat: "multiverse",
@@ -41,6 +43,7 @@ window.MCU_GLOSSARY = [
     first: "spider-man-far-from-home", seen: ["doctor-strange-in-the-multiverse-of-madness", "deadpool-and-wolverine"],
     see: ["earth-828", "battleworld", "multiverse"],
     link: ["Earth-616"],
+    pages: [["multiverse.html?place=earth-616#mv-panel", "Who's from it, who left and who came"]],
   },
   {
     id: "earth-828", term: "Earth-828", aka: ["the Fantastic Four's world"], cat: "multiverse",
@@ -52,6 +55,7 @@ window.MCU_GLOSSARY = [
     chars: ["reed-richards-mister-fantastic", "sue-storm-invisible-woman", "johnny-storm-human-torch", "ben-grimm-the-thing", "franklin-richards", "victor-von-doom-doctor-doom"],
     see: ["fantastic-four", "earth-616", "battleworld"],
     link: ["Earth-828"],
+    pages: [["multiverse.html?place=earth-828#mv-panel", "Who's from it"]],
   },
   {
     id: "earth-838", term: "Earth-838", cat: "multiverse",
@@ -63,6 +67,7 @@ window.MCU_GLOSSARY = [
     chars: ["captain-carter-earth-838-peggy", "earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x", "america-chavez"],
     see: ["illuminati", "incursion", "darkhold"],
     link: ["Earth-838"],
+    pages: [["multiverse.html?place=earth-838#mv-panel", "Who's from it"]],
   },
   {
     id: "earth-10005", term: "Earth-10005", aka: ["the Fox X-Men's world"], cat: "multiverse",
@@ -74,17 +79,19 @@ window.MCU_GLOSSARY = [
     chars: ["wade-wilson-deadpool", "logan-wolverine", "professor-charles-xavier", "erik-lehnsherr-magneto", "scott-summers-cyclops"],
     see: ["anchor-being", "x-men", "sentinels"],
     link: ["Earth-10005"],
+    pages: [["multiverse.html?place=earth-10005#mv-panel", "Who's from it"]],
   },
   {
     id: "variant", term: "Variant", cat: "multiverse",
     def: [
       `Another version of a person from a different timeline or universe: the many Lokis, the three Spider-Men of {{spider-man-no-way-home|No Way Home}}, the Kangs. The TVA coined the word for people who strayed from the Sacred Timeline.`,
     ],
-    dd: `Thor unmasks Doom and finds Tony Stark's face: Doom is a Tony variant, and says he has killed many others.`,
+    dd: `Thor unmasks Doom and finds Tony Stark's face. Doom says he has buried "thousands of Starks," but the film never says whether he's a Tony variant himself, and Marvel's Kevin Feige has said he isn't. The Tony who crash-lands on Battleworld at the end is one.`,
     first: "loki",
     chars: ["loki-2012-variant-god-of-stories", "sylvie", "kang-he-who-remains-variants", "tony-stark-variant-stark-solutions"],
     see: ["tva", "sacred-timeline", "multiverse"],
     link: ["variants", "variant", "Variants"],
+    pages: [["multiverse.html#versions", "Every variant, and the world they're from"]],
   },
   {
     id: "sacred-timeline", term: "Sacred Timeline", cat: "multiverse",
@@ -199,6 +206,7 @@ window.MCU_GLOSSARY = [
     chars: ["kang-he-who-remains-variants"],
     see: ["he-who-remains", "kang-dynasty", "quantum-realm"],
     link: ["Kang the Conqueror", "Council of Kangs"],
+    pages: [["multiverse.html?q=Kang#versions", "Every Kang so far"], ["history.html#kang", "How Marvel's next Thanos fell through"]],
   },
   {
     id: "incursion", term: "Incursion", cat: "multiverse",
@@ -211,6 +219,7 @@ window.MCU_GLOSSARY = [
     chars: ["clea", "stephen-strange-doctor-strange"],
     see: ["battleworld", "secret-wars-comics", "earth-838"],
     link: ["incursion", "incursions", "Incursion"],
+    pages: [["multiverse.html#ending", "How the last worlds collided"]],
   },
   {
     id: "anchor-being", term: "Anchor being", cat: "multiverse",
@@ -240,6 +249,7 @@ window.MCU_GLOSSARY = [
     chars: ["tony-stark-iron-man-main-mcu", "steve-rogers", "bruce-banner-hulk", "scott-lang-ant-man"],
     see: ["infinity-stones", "quantum-realm", "branch", "pym-particles"],
     link: ["time heist", "Time Heist"],
+    pages: [["stones.html#avengers-endgame", "Where each Stone came from"], ["teams.html#avengers-time-heist", "Who went where"]],
   },
   {
     id: "the-snap", term: "The Snap", cat: "multiverse",
@@ -251,6 +261,7 @@ window.MCU_GLOSSARY = [
     chars: ["thanos", "bruce-banner-hulk", "tony-stark-iron-man-main-mcu"],
     see: ["the-blip", "infinity-gauntlet", "infinity-stones"],
     link: ["the Snap", "the snap"],
+    pages: [["stones.html#uses", "Everyone who has used all six Stones"]],
   },
   {
     id: "the-blip", term: "The Blip", cat: "multiverse",
@@ -295,6 +306,7 @@ window.MCU_GLOSSARY = [
     chars: ["victor-von-doom-doctor-doom", "steve-rogers", "tony-stark-variant-stark-solutions", "james-rogers"],
     see: ["world-heart", "god-emperor-doom", "doom-vault", "secret-wars-comics"],
     link: ["Battleworld"],
+    pages: [["multiverse.html#battleworld", "The map of Battleworld"], ["doomsday.html#battleworld", "Who's where on it"]],
   },
   {
     id: "world-heart", term: "World Heart", cat: "doomsday",
@@ -333,12 +345,13 @@ window.MCU_GLOSSARY = [
   {
     id: "doom-witches", term: "Doom's witches", cat: "doomsday",
     def: [
-      `Doom's followers in Doomsday. One attacks Professor X and uses his mental link with Bob Reynolds to shut Bob down; they stab Yelena Belova and Gambit, and freeze Sue Storm when she nearly kills Doom. One, disguised as Mobius, is waiting for Thor and Steve at the TVA, and Thor kills her. On Earth-616 the witches overpower the heroes holding the worlds apart.`,
+      `Doom's followers in Doomsday: three masked women called Emerald, Amethyst and Heliodor, together the Haazareth. One attacks Professor X and uses his mental link with Bob Reynolds to shut Bob down; they stab Yelena Belova and Gambit, and freeze Sue Storm when she nearly kills Doom. Amethyst, disguised as Mobius, is waiting for Thor and Steve at the TVA, and Thor kills her. Yelena kills Heliodor. On Earth-616 the witches overpower the heroes holding the worlds apart.`,
     ],
     first: "avengers-doomsday",
     chars: ["doom-s-witches", "victor-von-doom-doctor-doom"],
     see: ["doom-vault"],
     link: ["Doom's witches"],
+    pages: [["teams.html#dooms-witches", "Who's in the coven"]],
   },
   {
     id: "cannons", term: "The cannons", cat: "doomsday",
@@ -404,6 +417,7 @@ window.MCU_GLOSSARY = [
     chars: ["thanos", "vision", "natasha-romanoff-black-widow", "gamora-original"],
     see: ["infinity-gauntlet", "the-snap", "time-heist"],
     link: ["Infinity Stones", "Infinity Stone", "Tesseract", "Mind Stone", "Time Stone", "Soul Stone", "Space Stone", "Power Stone", "Reality Stone"],
+    pages: [["stones.html", "Follow each Stone, film by film"]],
   },
   {
     id: "infinity-gauntlet", term: "Infinity Gauntlet", cat: "objects",
@@ -415,6 +429,7 @@ window.MCU_GLOSSARY = [
     chars: ["thanos", "tony-stark-iron-man-main-mcu"],
     see: ["infinity-stones", "the-snap"],
     link: ["Infinity Gauntlet", "nano gauntlet"],
+    pages: [["stones.html#gauntlets", "Every gauntlet, real and fake"]],
   },
   {
     id: "mjolnir", term: "Mjolnir", cat: "objects",
@@ -568,7 +583,7 @@ window.MCU_GLOSSARY = [
     def: [
       `Thaddeus Ross's Hulk form, revealed in {{captain-america-brave-new-world|Brave New World}} (2025).`,
     ],
-    dd: `A post-credits scene shown only in Infinity Vision theaters finds an army of Red Hulks riding dinosaurs across Battleworld, led by one with a mohawk riding a dinosaur widely identified as Devil Dinosaur. Marvel hasn't said who they are.`,
+    dd: `A post-credits scene, at first shown only in Infinity Vision theaters, finds an army of Red Hulks riding dinosaurs across Battleworld, led by one with a mohawk riding a dinosaur widely identified as Devil Dinosaur. Marvel hasn't said who they are.`,
     comics: `In _Planet Hulk_ (2015), a _Secret Wars_ tie-in, Doom sends a gladiator Steve Rogers, with Devil Dinosaur, into Greenland, a Battleworld domain full of Hulks, to rescue Bucky from the Red King.`,
     first: "captain-america-brave-new-world", seen: ["avengers-doomsday"],
     chars: ["thaddeus-thunderbolt-ross-red-hulk", "red-hulk-army", "devil-dinosaur"],
@@ -584,6 +599,7 @@ window.MCU_GLOSSARY = [
     chars: ["kamala-khan-ms-marvel", "professor-charles-xavier", "erik-lehnsherr-magneto", "jean-grey-mcu"],
     see: ["x-men", "sentinels"],
     link: ["mutants", "mutant", "Mutants"],
+    pages: [["next.html#x-men", "Marvel's own X-Men film"]],
   },
   {
     id: "celestials", term: "Celestials", cat: "powers",
@@ -604,6 +620,7 @@ window.MCU_GLOSSARY = [
     chars: ["sersi", "ikaris", "ajak", "thena", "kingo", "phastos", "sprite", "druig", "makkari", "gilgamesh", "eros-starfox"],
     see: ["celestials"],
     link: ["Eternals"],
+    pages: [["teams.html#eternals-ten", "All ten, and who's left"]],
   },
   {
     id: "herald", term: "Herald", cat: "powers",
@@ -656,6 +673,7 @@ window.MCU_GLOSSARY = [
     chars: ["the-ancient-one", "wong", "stephen-strange-doctor-strange"],
     see: ["kamar-taj", "sanctum"],
     link: ["Sorcerer Supreme"],
+    pages: [["teams.html#sorcerers", "The Masters of the Mystic Arts"]],
   },
 
   /* ---------- Places ---------- */
@@ -792,6 +810,7 @@ window.MCU_GLOSSARY = [
     chars: ["sam-wilson-captain-america", "tony-stark-iron-man-main-mcu", "steve-rogers", "thor-odinson", "natasha-romanoff-black-widow", "clint-barton-hawkeye"],
     see: ["new-avengers", "sokovia-accords", "shield"],
     link: ["the Avengers", "Avengers Initiative"],
+    pages: [["teams.html#avengers-first-six", "Every lineup, film by film"]],
   },
   {
     id: "new-avengers", term: "The New Avengers", aka: ["the Thunderbolts"], cat: "groups",
@@ -803,6 +822,7 @@ window.MCU_GLOSSARY = [
     chars: ["yelena-belova", "bob-reynolds-sentry-the-void", "john-walker-u-s-agent", "alexei-shostakov-red-guardian", "ava-starr-ghost", "bucky-barnes-winter-soldier", "valentina-allegra-de-fontaine"],
     see: ["sentry", "avengers", "red-room"],
     link: ["New Avengers", "Thunderbolts"],
+    pages: [["teams.html#new-avengers-thunderbolts", "Every lineup, film by film"]],
   },
   {
     id: "shield", term: "S.H.I.E.L.D.", cat: "groups",
@@ -813,6 +833,7 @@ window.MCU_GLOSSARY = [
     chars: ["nick-fury", "maria-hill", "phil-coulson", "peggy-carter", "natasha-romanoff-black-widow"],
     see: ["hydra", "sword", "avengers"],
     link: ["S.H.I.E.L.D."],
+    pages: [["teams.html#shield-team", "Coulson's team"]],
   },
   {
     id: "hydra", term: "HYDRA", cat: "groups",
@@ -844,6 +865,7 @@ window.MCU_GLOSSARY = [
     chars: ["earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x", "captain-carter-earth-838-peggy", "karl-mordo"],
     see: ["earth-838", "incursion"],
     link: ["Illuminati"],
+    pages: [["teams.html#illuminati-six", "Who was on it, and how each one ended up"]],
   },
   {
     id: "x-men", term: "X-Men", cat: "groups",
@@ -855,6 +877,7 @@ window.MCU_GLOSSARY = [
     chars: ["professor-charles-xavier", "erik-lehnsherr-magneto", "scott-summers-cyclops", "hank-mccoy-beast", "kurt-wagner-nightcrawler", "raven-darkholme-mystique", "remy-lebeau-gambit", "logan-wolverine"],
     see: ["mutant", "sentinels", "earth-10005", "fox-deal"],
     link: ["X-Men"],
+    pages: [["teams.html#x-men-first-class", "Every lineup, film by film"]],
   },
   {
     id: "fantastic-four", term: "Fantastic Four", aka: ["Marvel's First Family"], cat: "groups",
@@ -866,6 +889,7 @@ window.MCU_GLOSSARY = [
     chars: ["reed-richards-mister-fantastic", "sue-storm-invisible-woman", "johnny-storm-human-torch", "ben-grimm-the-thing", "franklin-richards"],
     see: ["earth-828", "herald", "god-emperor-doom"],
     link: ["Fantastic Four"],
+    pages: [["teams.html#fantastic-four-first-steps", "The team so far"], ["history.html#rights-fantastic-four", "Who had their film rights"]],
   },
   {
     id: "red-room", term: "Red Room", cat: "groups",
@@ -886,6 +910,7 @@ window.MCU_GLOSSARY = [
     chars: ["okoye"],
     see: ["wakanda"],
     link: ["Dora Milaje"],
+    pages: [["teams.html#dora-milaje", "Who's in it"]],
   },
   {
     id: "sokovia-accords", term: "Sokovia Accords", cat: "groups",
@@ -916,16 +941,18 @@ window.MCU_GLOSSARY = [
     ],
     see: ["post-credits", "fox-deal"],
     link: ["Infinity Saga", "Multiverse Saga"],
+    pages: [["history.html#timeline", "The studio's story, year by year"], ["next.html#after", "What comes after Secret Wars"]],
   },
   {
     id: "post-credits", term: "Post-credits scene", aka: ["mid-credits scene"], cat: "real",
     def: [
       `A short scene during or after a film's end credits, usually teasing what comes next. Marvel's habit started with Nick Fury visiting Tony Stark at the end of {{iron-man|Iron Man}} (2008).`,
     ],
-    dd: `Doomsday's post-credits scene, shown only in Infinity Vision theaters, reveals the army of Red Hulks on Battleworld.`,
+    dd: `Doomsday's post-credits scene, at first shown only in Infinity Vision theaters, reveals the army of Red Hulks on Battleworld.`,
     first: "iron-man",
     see: ["phase", "red-hulk"],
     link: ["post-credits scene", "mid-credits scene"],
+    pages: [["credits.html", "Every credits scene, and whether it paid off"]],
   },
   {
     id: "fox-deal", term: "The Fox deal", cat: "real",
@@ -935,6 +962,7 @@ window.MCU_GLOSSARY = [
     seen: ["fox-x-men-films", "deadpool-and-wolverine", "the-fantastic-four-first-steps"],
     see: ["x-men", "fantastic-four", "sony-deal"],
     link: [],
+    pages: [["history.html#fox-deal", "What Marvel got back"], ["history.html#rights", "Who had the film rights to whom"]],
   },
   {
     id: "sony-deal", term: "The Sony deal", cat: "real",
@@ -945,6 +973,7 @@ window.MCU_GLOSSARY = [
     chars: ["peter-parker-spider-man-tom-holland", "peter-parker-spider-man-tobey-maguire", "peter-parker-spider-man-andrew-garfield"],
     see: ["fox-deal", "variant"],
     link: [],
+    pages: [["history.html#sony-deal", "How the deal came about"], ["history.html#rights-spider-man", "Who owns what"]],
   },
   {
     id: "defenders-saga", term: "The Defenders Saga", cat: "real",
@@ -954,6 +983,7 @@ window.MCU_GLOSSARY = [
     seen: ["daredevil-born-again", "the-punisher-one-last-kill"],
     chars: ["matt-murdock-daredevil", "wilson-fisk-kingpin", "frank-castle-punisher", "jessica-jones"],
     link: ["Defenders Saga"],
+    pages: [["teams.html#defenders-the-hand", "The team's lineups"], ["history.html#netflix-order", "How the shows came about"]],
   },
   {
     id: "legacy-hero", term: "Legacy hero", cat: "real",
@@ -973,6 +1003,7 @@ window.MCU_GLOSSARY = [
     chars: ["kang-he-who-remains-variants", "victor-von-doom-doctor-doom"],
     see: ["kang", "phase"],
     link: ["Kang Dynasty"],
+    pages: [["history.html#kang", "How Kang became Doom"]],
   },
   {
     id: "secret-wars-comics", term: "Secret Wars (the comics)", cat: "real",
@@ -985,5 +1016,6 @@ window.MCU_GLOSSARY = [
     chars: ["victor-von-doom-doctor-doom", "reed-richards-mister-fantastic", "ben-grimm-the-thing", "franklin-richards"],
     see: ["battleworld", "god-emperor-doom", "incursion", "nomad"],
     link: [],
+    pages: [["comics.html#read", "What to read, and in what order"]],
   },
 ];

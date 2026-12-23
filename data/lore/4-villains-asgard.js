@@ -84,7 +84,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "trevor-slattery": {
     who: `Trevor Slattery is a washed-up British actor who once played "the Mandarin" as a front for a terrorist.`,
     story: [
-      `In _Iron Man 3_ (2013) he's revealed as the fake face of [[aldrich-killian|Killian]]'s invented Mandarin. In _Shang-Chi_ (2021) he's been held prisoner by the real Ten Rings leader, [[xu-wenwu-the-mandarin|Xu Wenwu]], and tags along with the heroes. In _Wonder Man_ (2026) he crosses paths with the aspiring actor [[simon-williams-wonder-man|Simon Williams]].`,
+      `In _Iron Man 3_ (2013) he's revealed as the fake face of [[aldrich-killian|Killian]]'s invented Mandarin. In the One-Shot _All Hail the King_ (2014) he's a star in prison until a man from the real Ten Rings comes to collect him. In _Shang-Chi_ (2021) he has been their leader [[xu-wenwu-the-mandarin|Xu Wenwu]]'s prisoner for years, and tags along with the heroes.`,
+      `In _Wonder Man_ (2026) he comes home to Hollywood and is given a choice: go back to prison, or spy on an actor named [[simon-williams-wonder-man|Simon Williams]] for Damage Control. He becomes Simon's friend and can't go through with it. When Simon's powers wreck a film set, Trevor plays the Mandarin one more time, says that he did it and goes to prison in Simon's place. Simon breaks him out.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -92,7 +93,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "simon-williams-wonder-man": {
     who: `Simon Williams is Wonder Man, a struggling Hollywood actor who secretly has superpowers.`,
     story: [
-      `In the series _Wonder Man_ (2026) Simon chases the lead role in a remake of a superhero movie called _Wonder Man_, while hiding his own powers, and gets mixed up with [[trevor-slattery|Trevor Slattery]].`,
+      `In the series _Wonder Man_ (2026) he has just been fired and dumped when he hears that a famous director is remaking _Wonder Man_, his favorite film as a boy. He has powers that he can't always control, and Hollywood doesn't hire people with powers, so nobody can find out.`,
+      `[[trevor-slattery|Trevor Slattery]] helps him get the part, while secretly reporting on him to Damage Control. When Trevor owns up, Simon's anger blows up the set. Trevor takes the blame and goes to prison, and the film is a hit. In the last scene Simon breaks his friend out and flies away with him.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -133,7 +135,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "heimdall": {
     who: `Heimdall was the all-seeing guardian of the Bifrost bridge to Asgard.`,
     story: [
-      `He watches over the Nine Realms from _Thor_ (2011) onward and protects the Asgardian people in _Ragnarok_. In _Infinity War_ (2018) he uses his last strength to send the Hulk to Earth to warn the others, and Thanos kills him. He's seen welcoming [[jane-foster-mighty-thor|Jane Foster]] to Valhalla in _Thor: Love and Thunder_'s post-credits scene.`,
+      `He watches over the Nine Realms from _Thor_ (2011) onward, helps Thor commit treason in _The Dark World_ (2013), and protects the Asgardian people in _Ragnarok_ (2017). In _Infinity War_ (2018) he uses his last strength to send the Hulk to Earth to warn the others, and Thanos kills him. He's seen welcoming [[jane-foster-mighty-thor|Jane Foster]] to Valhalla in _Thor: Love and Thunder_'s post-credits scene.`,
     ],
     doomsday: `He died before Doomsday, but he's in Valhalla, where Thor's body is sent after Doom kills him.`,
   },
@@ -165,7 +167,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "sif": {
     who: `Sif is an Asgardian warrior and one of Thor's oldest friends.`,
     story: [
-      `She fights beside [[thor-odinson|Thor]] and the [[warriors-three-fandral-volstagg-hogun|Warriors Three]] in _Thor_ (2011) and _The Dark World_ (2013), and is missing from _Ragnarok_. In _Love and Thunder_ (2022) Thor finds her, wounded, after an attack by [[gorr-the-god-butcher|Gorr]].`,
+      `She fights beside [[thor-odinson|Thor]] and the [[warriors-three-fandral-volstagg-hogun|Warriors Three]] in _Thor_ (2011) and _The Dark World_ (2013), and is missing from _Ragnarok_. She also turned up twice in _Agents of S.H.I.E.L.D._ In _Love and Thunder_ (2022) Thor finds her, wounded, after an attack by [[gorr-the-god-butcher|Gorr]].`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown.`,
   },
@@ -175,7 +177,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `At the end of _Thor: Love and Thunder_ (2022) [[gorr-the-god-butcher|Gorr]] reaches Eternity and uses his wish to bring her back instead of killing the gods. Before he dies he asks [[thor-odinson|Thor]] to look after her, and the film ends with the two of them as a crime-fighting team. She's played by Chris Hemsworth's daughter.`,
     ],
-    doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown. The man raising her, Thor, is killed by [[victor-von-doom-doctor-doom|Doom]].`,
+    doomsday: `She's the reason Thor fights: he prays to Odin for the strength to win and come home to her. [[victor-von-doom-doctor-doom|Doom]] kills him, and he thinks of her as he dies. The recaps don't say what happens to her when the worlds collide.`,
   },
 
   "warriors-three-fandral-volstagg-hogun": {
@@ -222,7 +224,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Peter Quill is Star-Lord, a human taken from Earth as a boy who grew up among space pirates and became leader of the Guardians of the Galaxy.`,
     story: [
       `Taken by [[yondu-udonta|Yondu]]'s Ravagers in 1988, Peter steals an orb in _Guardians of the Galaxy_ (2014) that turns out to hold the Power Stone, and forms the Guardians with [[gamora-original|Gamora]], [[drax|Drax]], [[rocket|Rocket]] and [[groot|Groot]] to stop [[ronan-the-accuser|Ronan]]. In _Vol. 2_ (2017) he meets his father, [[ego|Ego]], a living planet, and loses Yondu.`,
-      `In _Infinity War_ (2018) Thanos kills Gamora, and Peter's rage helps Thanos escape before Peter is turned to dust. He's restored in _Endgame_, where the Gamora who returns is [[gamora-2014-variant|a 2014 variant]] who doesn't know him. In _Vol. 3_ (2023) he saves Rocket's life, the Guardians go their own ways, and he goes home to Earth to his grandfather.`,
+      `In _Infinity War_ (2018) Thanos kills Gamora, and Peter's rage helps Thanos escape before Peter is turned to dust. He's restored in _Endgame_, where the Gamora who returns is [[gamora-2014-variant|a 2014 variant]] who doesn't know him. In the _Holiday Special_ (2022) he finds out that [[mantis|Mantis]] is his sister. In _Vol. 3_ (2023) he saves Rocket's life, the Guardians go their own ways, and he goes home to Earth to his grandfather.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },

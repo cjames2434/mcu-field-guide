@@ -3,228 +3,252 @@
   "use strict";
 
   const M = window.MCU;
-  const page = document.getElementById("page");
+  const page = document.getElementById("main");
   const id = new URLSearchParams(location.search).get("id") || location.hash.slice(1);
   const c = M.byId.get(id);
 
-  // Back link returns to the grid with whatever filters were active (home.js saves them).
+  // Back link returns to the wall with whatever filters were on (home.js saves them).
   let savedHash = "";
   try { savedHash = sessionStorage.getItem("mcu-home-hash") || ""; } catch (e) { /* storage blocked */ }
   const backHref = "index.html" + (savedHash ? "#" + savedHash : "");
 
   if (!c) {
-    page.innerHTML = `
-      <div class="crumbs"><a href="index.html">← All characters</a></div>
-      <div class="empty"><b>Character not found</b>No character has the id “${M.esc(id || "")}”.</div>`;
+    page.innerHTML = `<div class="band"><h1 class="lost">Nobody here</h1>
+      <p>There's no character with the id “${M.esc(id || "")}”. <a href="index.html">See all the characters</a>, or <a href="search.html">search the guide</a>.</p></div>`;
     return;
   }
 
+  const url = (x) => `character.html?id=${encodeURIComponent(x)}`;
   const { name, alias } = M.nameParts(c);
   document.title = `${c.character} · MCU Field Guide`;
+  const DOOM = "victor-von-doom-doctor-doom";
+  const look = c.id === DOOM ? "s-captured" : M.statusClass(c); // green is his color
+  document.body.classList.add(look);
 
-  const show = (v) => (M.isBlank(v) ? "—" : M.esc(v));
+  /* ---------- the cover ---------- */
+
+  const actor = M.isBlank(c.actor) ? "" : c.actor;
+  // "Iron Man (main MCU)" is set as a big "Iron Man" and a small "main MCU". Not needed if it only repeats the actor.
+  const inBrackets = (s) => { const m = s.match(/\(([^()]+)\)\s*$/); return m && m[1] !== actor ? m[1] : ""; };
+  const cover = M.coverHTML(M.plainName(name));
+  const alsoKnown = alias || inBrackets(name)
+    ? `<p class="char-alias">${alias ? `<b>${M.esc(M.plainName(alias))}</b> ` : ""}${M.esc(inBrackets(name) || inBrackets(alias))}</p>` : "";
+
+  function coverHTML() {
+    return `<section class="cover char-cover ${look}">
+      <div class="cover-text dark">
+        <p class="caption">${M.esc(c.status)}</p>
+        <div>
+          <h1 style="--len:${cover.len}">${cover.html}</h1>
+          ${alsoKnown}
+          <p class="lede">${actor ? `Played by ${M.esc(actor)}${actor.endsWith(".") ? "" : "."} ` : ""}<a href="${M.esc(backHref)}">Back to all characters</a></p>
+        </div>
+      </div>
+      <div class="cover-pic">${M.portraitHTML(c, { plain: true })}</div>
+    </section>`;
+  }
+
+  /* ---------- facts ---------- */
+
+  const X = window.MCU_WORLDS;
+  const people = X.everyone().filter((v) => v.id === c.id); // one, unless the page is about several people
+  const several = people.length > 1;
+
   const facts = [
     ["Status now", c.status],
     ["In Doomsday?", c.inDoomsday],
     ["Under Doom's control?", c.doomControl],
     ["Death year", c.deathYear],
-    ["Blipped in the snap?", c.blipped],
+    ["Blipped in the Snap?", c.blipped],
     ["Secret Wars casting", M.secretWarsValue(c)],
     ["Comeback chance", c.comebackChance],
     ["Team", c.team],
-    ["Universe", c.universe],
     ["First on screen", c.firstOnScreen],
   ];
 
-  const panel = (cls, title, text) =>
-    M.isBlank(text) ? "" : `<section class="panel ${cls}"><h2>${title}</h2><p>${M.esc(text)}</p></section>`;
-
-  /* ---------- lore (data/lore/*.js) ---------- */
-
-  const lore = M.lore[c.id];
-  const loreText = lore ? [lore.who, ...(lore.story || []), lore.doomsday].join(" ") : "";
-
-  function loreHTML() {
-    if (!lore) {
-      return `<section class="panel lore-pending"><h2>Lore</h2><p>No lore written for this character yet.</p></section>`;
-    }
-    const paras = (list) => list.map((p) => `<p>${M.rich(p)}</p>`).join("");
-    return `<article class="lore">
-      <p class="eyebrow">Lore</p>
-      <h2>Who they are</h2>
-      <p class="lore-who">${M.rich(lore.who)}</p>
-      <h2>Their story so far</h2>
-      ${paras(lore.story || [])}
-      <h2 class="lore-dd-head">How they connect to Avengers: Doomsday</h2>
-      <p>${M.rich(lore.doomsday)}</p>
-    </article>`;
-  }
-
-  /* ---------- in depth (data/deep/*.js) ---------- */
-
-  const deep = (window.MCU_DEEP || {})[c.id];
-
-  function deepHTML() {
-    if (!deep) return "";
-    const moments = (deep.moments || []).map(([tid, text]) => {
-      const t = M.titleById.get(tid);
-      return `<li class="moment">
-        <div class="m-head"><a href="title.html?id=${encodeURIComponent(tid)}">${M.esc(t ? t.title : tid)}</a>${t ? `<span>${M.esc(M.titleYear(t))}</span>` : ""}</div>
-        <p>${M.rich(text)}</p>
-      </li>`;
-    }).join("");
-    const bonds = (deep.bonds || []).map(([oid, text]) => {
-      const o = M.byId.get(oid);
-      if (!o) return "";
-      const parts = M.nameParts(o);
-      return `<li class="bond">
-        <a class="bond-who" href="character.html?id=${encodeURIComponent(oid)}">
-          <span class="mini-pic">${M.portraitHTML(o, { hint: false })}</span>
-          <span><b>${M.esc(M.shortName(o))}</b>${parts.alias ? `<small>${M.esc(parts.alias)}</small>` : ""}</span>
-        </a>
-        <p>${M.rich(text)}</p>
-      </li>`;
-    }).join("");
-    const qs = deep.questions || [];
-    return `<article class="lore deep" id="in-depth">
-      <p class="eyebrow">In depth</p>
-      ${moments ? `<h2>Key moments</h2><ol class="moments">${moments}</ol>` : ""}
-      ${bonds ? `<h2>Relationships</h2><ul class="bonds">${bonds}</ul>` : ""}
-      ${deep.powers ? `<h2>Powers and gear</h2><p>${M.rich(deep.powers)}</p>` : ""}
-      ${deep.comics ? `<h2>In the comics</h2><p>${M.rich(deep.comics)}</p>` : ""}
-      ${qs.length ? `<h2 class="lore-dd-head">Questions for Secret Wars</h2>
-        <ul class="deep-qs">${qs.map((q) => `<li>${M.rich(q)}</li>`).join("")}</ul>
-        <p class="deep-links"><a class="tl-link" href="predictions.html">Make your calls <span aria-hidden="true">→</span></a>
-        <a class="tl-link" href="multiverse.html#battleworld">Battleworld map <span aria-hidden="true">→</span></a></p>` : ""}
-    </article>`;
-  }
-
-  // Characters the lore links to, in the order they're first mentioned.
-  function connectedHTML() {
-    const ids = M.linkedIds(loreText).filter((x) => x !== c.id);
-    if (!ids.length) return "";
-    return `<section class="panel connected">
-      <h2>Connected characters</h2>
-      <ul>${ids.map((x) => {
-        const o = M.byId.get(x);
-        const parts = M.nameParts(o);
-        return `<li><a href="character.html?id=${encodeURIComponent(x)}">
-          <span class="dot ${M.statusClass(o)}"></span>
-          <span><b>${M.esc(parts.name)}</b>${parts.alias ? `<small>${M.esc(parts.alias)}</small>` : ""}</span>
-        </a></li>`;
-      }).join("")}</ul>
-    </section>`;
+  function homeHTML() {
+    const { from, to } = X.summary(c.id);
+    const note = several ? '<a href="#from">Where each one is from</a>' : people[0].note ? M.rich(people[0].note) : "";
+    return `<div><dt>${from.length > 1 ? "Home worlds" : "Home world"}</dt>
+      <dd>${from.map((w) => M.worldHTML(w)).join(", ")}${to ? `, ${M.thenHTML(to)}` : ""}${note ? `<p>${note}</p>` : ""}</dd></div>`;
   }
 
   /* ---------- picture credit (data/pictures.js) ---------- */
 
   const pic = (window.MCU_PICS || {})[c.id];
   const PIC_KIND = {
-    still: "Still from the film or show",
-    film: "From the film or show",
-    costume: "The actor in costume",
-    comic: "Comic art. No film picture was available",
-    actor: "The actor, out of costume. No film picture was available",
+    still: "a still from the film or show",
+    film: "from the film or show",
+    poster: "from a poster for the film or show",
+    costume: "the actor in costume",
+    comic: "comic art, because there's no film picture",
+    actor: "the actor out of costume, because there's no film picture",
   };
-  const picSource = pic && pic.source
-    ? ` · <a href="${M.esc(pic.source)}" target="_blank" rel="noopener">source</a>`
-    : "";
-  const picCredit = pic && PIC_KIND[pic.kind]
-    ? `<p class="pic-credit" id="pic-credit" hidden>${PIC_KIND[pic.kind]}${picSource}</p>`
-    : "";
+  function creditHTML() {
+    if (!pic || !PIC_KIND[pic.kind]) return "";
+    const by = pic.by ? ` Photo: ${M.esc(pic.by)}${pic.licence ? `, ${M.esc(pic.licence)}` : ""}.` : "";
+    const src = pic.source ? ` ${[].concat(pic.source).map((u, i, all) => `<a href="${M.esc(u)}" target="_blank" rel="noopener">Source${all.length > 1 ? ` ${i + 1}` : ""}</a>`).join(", ")}` : "";
+    return `<p class="pic-credit" id="pic-credit" hidden>Picture: ${PIC_KIND[pic.kind]}.${by}${src}</p>`;
+  }
 
-  /* ---------- timeline (assets/events.js) ---------- */
+  /* ---------- the story (data/lore/*.js) ---------- */
 
-  const tlEvents = M.TL.eventsFor(c.id);
-  const tlDusted = M.TL.wasDusted(c);
-  const tlHref = tlEvents.length || tlDusted ? `timeline.html?who=${encodeURIComponent(c.id)}` : "";
+  const lore = M.lore[c.id];
+  const deep = (window.MCU_DEEP || {})[c.id] || {};
 
-  // Their deaths, returns and Snap rows, oldest first; each links to that year on the timeline.
+  function storyHTML() {
+    if (!lore) return "<p>No story written for this character yet.</p>";
+    return `<p class="who">${M.rich(lore.who)}</p>
+      <h2 class="mid" id="story">The story so far</h2>
+      <div class="text">${(lore.story || []).map((p) => `<p>${M.rich(p)}</p>`).join("")}</div>`;
+  }
+
+  // For a page about several people: who's who, and from where.
+  function fromHTML() {
+    return several ? `<h2 class="mid" id="from">Where each one is from</h2>
+      <ul class="vers">${people.map((v) => M.versionHTML(v, { self: c.id, h: "h3" })).join("")}</ul>` : "";
+  }
+
+  /* ---------- beside it: what they're in, and the timeline (assets/events.js) ---------- */
+
+  function seenInHTML() {
+    const list = (c.appearances || []).map((a) => {
+      const p = M.parseAppearance(a);
+      if (!p.t) return `<li>${M.esc(a)}</li>`;
+      const year = p.t.title === "Fox X-Men films" || p.t.kind === "Films" ? "" : M.titleYear(p.t);
+      return `<li><a class="strong" href="title.html?id=${encodeURIComponent(p.t.id)}">${M.esc(p.t.title)}</a> <span class="soft">${[year, M.esc(p.note)].filter(Boolean).join(", ")}</span></li>`;
+    });
+    const titles = new Set((c.appearances || []).map((a) => M.parseAppearance(a).t).filter(Boolean)).size;
+    return `<section><h2 class="small">Seen in</h2><ol class="seen">${list.join("")}</ol>
+      ${titles > 1 ? `<p class="onward"><a href="watch.html?who=${encodeURIComponent(c.id)}">Watch them in order</a></p>` : ""}</section>`;
+  }
+
+  // Their deaths, returns and the Snap, oldest first. Each links to that year on the timeline.
   function timelineHTML() {
-    if (!tlHref) return "";
-    const rows = tlEvents.map((e) => ({ year: e.year, color: M.TL.KIND[e.kind].color, label: M.TL.KIND[e.kind].one, src: e.src }));
-    if (tlDusted) {
-      rows.push({ year: M.TL.SNAP[0].year, snap: true, label: "Turned to dust in the Snap", src: M.TL.SNAP[0].src });
-      rows.push({ year: M.TL.SNAP[1].year, snap: true, label: "Back when the Blip was reversed", src: M.TL.SNAP[1].src });
+    const events = M.TL.eventsFor(c.id).map((e) => ({ year: e.year, label: M.TL.KIND[e.kind].one, src: e.src }));
+    if (M.TL.wasDusted(c)) {
+      events.push({ year: M.TL.SNAP[0].year, label: "Turned to dust in the Snap", src: M.TL.SNAP[0].src });
+      events.push({ year: M.TL.SNAP[1].year, label: "Back when the Blip was reversed", src: M.TL.SNAP[1].src });
     }
-    rows.sort((a, b) => a.year - b.year);
-    return `<section class="panel tl-panel">
-      <h2>On the timeline</h2>
-      <ul class="tl-mini">${rows.map((r) => `<li><a href="${tlHref}#y${r.year}">
-        <b>${r.year}</b>
-        <span><span class="tl-kind"><span class="${r.snap ? "tl-dot snap" : "tl-dot"}"${r.snap ? "" : ` style="--k:${r.color}"`}></span>${M.esc(r.label)}</span>
-        ${r.src ? `<em>${M.esc(r.src)}</em>` : ""}</span>
-      </a></li>`).join("")}</ul>
-      <a class="tl-more" href="${tlHref}">See on timeline <span aria-hidden="true">→</span></a>
+    if (!events.length) return "";
+    const href = `timeline.html?who=${encodeURIComponent(c.id)}`;
+    events.sort((a, b) => a.year - b.year);
+    return `<section><h2 class="small">On the timeline</h2>
+      <ol class="years">${events.map((r) => `<li><a href="${href}#y${r.year}"><b>${r.year}</b><span>${M.esc(r.label)}${r.src ? ` <span class="soft">${M.esc(r.src)}</span>` : ""}</span></a></li>`).join("")}</ol>
+      <p class="onward"><a href="${href}">See it on the timeline</a></p></section>`;
+  }
+
+  /* ---------- Doomsday ---------- */
+
+  const inIt = M.inDoomsdayGroup(c) !== "No";
+  function doomsdayHTML() {
+    const notes = [["In short", c.doomsday, "doomsday"], ["Deaths", c.deaths, "deaths"], ["Comeback loophole", c.comebackLoophole, "loophole"]].filter(([, t]) => !M.isBlank(t));
+    if (!lore && !notes.length) return "";
+    return `<section class="doom-band dark" id="in-doomsday">
+      ${inIt && c.id !== DOOM ? `<div class="doom-band-pic">${M.portraitHTML(M.byId.get(DOOM), { plain: true })}</div>` : ""}
+      <div class="doom-band-text">
+        <h2>${inIt ? "In Doomsday" : "The Doomsday connection"}</h2>
+        ${lore ? `<p>${M.rich(lore.doomsday)}</p>` : ""}
+        <div class="char-notes">${notes.map(([t, text, anchor]) => `<div id="${anchor}"><h3 class="strong">${t}</h3><p>${M.esc(text)}</p></div>`).join("")}</div>
+      </div>
     </section>`;
   }
 
-  const idx = M.chars.indexOf(c);
-  const prev = M.chars[idx - 1];
-  const next = M.chars[idx + 1];
-  const pagerLink = (x, cls, label) => x
-    ? `<a class="${cls}" href="character.html?id=${encodeURIComponent(x.id)}"><small>${label}</small><span>${M.esc(x.character)}</span></a>`
-    : "";
+  /* ---------- in depth (data/deep/*.js) ---------- */
+
+  function momentsHTML() {
+    if (!(deep.moments || []).length) return "";
+    const seen = new Set();
+    return `<section class="band" id="moments"><h2>Key moments</h2><ol class="moments">${deep.moments.map(([tid, text]) => {
+      const t = M.titleById.get(tid);
+      const anchor = seen.has(tid) ? "" : ` id="m-${M.esc(tid)}"`;
+      seen.add(tid);
+      return `<li${anchor}><h3><a href="title.html?id=${encodeURIComponent(tid)}">${M.esc(t ? t.title : tid)}</a>${t ? ` <span class="count">${M.esc(M.titleYear(t))}</span>` : ""}</h3><p>${M.rich(text)}</p></li>`;
+    }).join("")}</ol></section>`;
+  }
+
+  const bonds = (deep.bonds || []).filter(([x]) => M.byId.has(x));
+  function bondsHTML() {
+    // Everyone else their story mentions, in the order they come up.
+    const told = new Set(bonds.map(([x]) => x).concat(c.id));
+    const rest = M.linkedIds(lore ? [lore.who, ...(lore.story || []), lore.doomsday].join(" ") : "").filter((x) => !told.has(x));
+    if (!bonds.length && !rest.length) return "";
+    return `<section class="band" id="bonds">${bonds.length ? `<h2>Relationships</h2>
+      <ul class="people">${bonds.map(([x, text]) => {
+        const o = M.byId.get(x);
+        return `<li>${M.portraitHTML(o)}<div><h3><a href="${url(x)}">${M.esc(M.shortName(o))}</a></h3><p>${M.rich(text)}</p></div></li>`;
+      }).join("")}</ul>` : ""}
+      ${rest.length ? `<h3 class="also">${bonds.length ? "Also in their story" : "In their story"}</h3><div class="faces">${rest.map((x) => M.faceHTML(M.byId.get(x))).join("")}</div>` : ""}
+    </section>`;
+  }
+
+  function powersHTML() {
+    if (!deep.powers && !deep.comics) return "";
+    return `<section class="band two-up">
+      ${deep.powers ? `<div id="powers"><h2 class="mid">Powers and gear</h2><p>${M.rich(deep.powers)}</p></div>` : ""}
+      ${deep.comics ? `<div id="comics"><h2 class="mid">In the comics</h2><p>${M.rich(deep.comics)}</p></div>` : ""}
+    </section>`;
+  }
+
+  function questionsHTML() {
+    const qs = deep.questions || [];
+    return qs.length ? `<section class="talk" id="questions"><h2 class="mid">Questions to talk over</h2>
+      <ul>${qs.map((q) => `<li>${M.rich(q)}</li>`).join("")}</ul>
+      <p>Then <a href="predictions.html">make your calls for Secret Wars</a>, or look at <a href="multiverse.html#battleworld">the map of Battleworld</a>.</p></section>` : "";
+  }
+
+  /* ---------- the same people in other worlds (data/variants.js) ---------- */
+
+  const others = X.othersOf(c.id);
+  const LONG = 12; // longer lists carry on on the multiverse page
+  function versionsHTML() {
+    if (!others.length) return "";
+    const total = others.reduce((n, o) => n + o.versions.length, 0);
+    return `<section class="band" id="versions"><h2>${total === 1 ? "One other version" : `Other versions <span class="count">${total}</span>`}</h2>
+      ${others.map(({ person, versions }) => `${others.length > 1 ? `<h3 class="also">${M.esc(person.name)}</h3>` : ""}
+        <ul class="vers">${versions.slice(0, LONG).map((v) => M.versionHTML(v, { about: person.name, face: true, h: others.length > 1 ? "h4" : "h3" })).join("")}</ul>
+        ${versions.length > LONG ? `<p class="onward"><a href="multiverse.html?q=${encodeURIComponent(person.name)}#versions">All ${person.versions.length} versions of ${M.esc(person.name)}</a></p>` : ""}`).join("")}
+    </section>`;
+  }
+
+  /* ---------- the people before and after them on the wall ---------- */
+
+  const at = M.chars.indexOf(c);
+  const turn = (x, cls, label) => (x ? `<a class="${cls}" href="${url(x.id)}">${M.portraitHTML(x)}<span><small>${label}</small><b>${M.esc(M.plainName(M.nameParts(x).name))}</b></span></a>` : "");
+
+  /* ---------- put it together ---------- */
+
+  const jumps = [
+    lore && ["#story", "The story so far"], ["#in-doomsday", inIt ? "In Doomsday" : "The Doomsday connection"], (deep.moments || []).length && ["#moments", "Key moments"],
+    bonds.length && ["#bonds", "Relationships"], deep.powers && ["#powers", "Powers and gear"], deep.comics && ["#comics", "In the comics"], others.length && ["#versions", "Other versions"],
+  ].filter(Boolean);
 
   page.innerHTML = `
-    <div class="crumbs"><a href="${M.esc(backHref)}">← All characters</a></div>
-
-    <div class="char-hero">
-      <div>
-        ${M.portraitHTML(c, { hint: false })}
-        <p class="slot-note" id="slot-note">No picture yet. To add one, save it as <code>images/${M.esc(c.id)}.jpg</code> (or .png / .webp).</p>
-        ${picCredit}
-      </div>
-      <div class="char-title">
-        <span class="badge ${M.statusClass(c)}" title="${M.esc(c.status)}">${M.esc(c.status)}</span>
-        <h1>${M.esc(name)}</h1>
-        ${alias ? `<div class="alias">${M.esc(alias)}</div>` : ""}
-        ${M.isBlank(c.actor) ? "" : `<div class="actor">Played by ${M.esc(c.actor)}</div>`}
-        <dl class="facts">
-          ${facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${show(v)}</dd></div>`).join("")}
-        </dl>
-        <div class="t-paths">
-          ${deep ? `<a class="tl-link" href="#in-depth">In depth <span aria-hidden="true">↓</span></a>` : ""}
-          ${tlHref ? `<a class="tl-link" href="${tlHref}">See on timeline <span aria-hidden="true">→</span></a>` : ""}
-        </div>
-      </div>
+    ${coverHTML()}
+    <div class="char-facts">
+      <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${M.isBlank(v) ? (k === "Death year" ? "Hasn't died" : "Not stated") : M.esc(v)}</dd></div>`).join("")}${homeHTML()}</dl>
+      <p class="pic-credit" id="slot-note" hidden>No picture yet.${M.isLocal ? ` To add one, save it as <code>images/${M.esc(c.id)}.jpg</code>.` : ""}</p>
+      ${creditHTML()}
+      <nav class="jumps" aria-label="On this page">${jumps.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
     </div>
-
-    <div class="panels">
-      <div>
-        ${loreHTML()}
-        ${deepHTML()}
-        <p class="eyebrow data-eyebrow">Quick notes from the data</p>
-        ${panel("doomsday", "In Avengers: Doomsday", c.doomsday)}
-        ${panel("deaths", "Deaths: when and how", c.deaths)}
-        ${panel("loophole", "Comeback loophole", c.comebackLoophole)}
-      </div>
-      <aside>
-        ${timelineHTML()}
-        ${connectedHTML()}
-        <section class="panel">
-          <h2>Main appearances</h2>
-          <ol class="appearances">${(c.appearances || []).map((a) => `<li>${M.appearanceHTML(a)}</li>`).join("")}</ol>
-        </section>
-      </aside>
+    <div class="band char-main">
+      <article>${storyHTML()}${fromHTML()}</article>
+      <aside>${seenInHTML()}${timelineHTML()}</aside>
     </div>
+    ${doomsdayHTML()}
+    <div id="in-depth">${momentsHTML()}${bondsHTML()}${powersHTML()}${questionsHTML()}</div>
+    ${versionsHTML()}
+    ${M.relatedToCharacter(c)}
+    <nav class="turn" aria-label="More characters">${turn(M.chars[at - 1], "prev", "Before")}${turn(M.chars[at + 1], "next", "Next")}</nav>`;
 
-    <nav class="pager" aria-label="More characters">
-      ${pagerLink(prev, "prev", "← Previous")}
-      ${pagerLink(next, "next", "Next →")}
-    </nav>`;
+  const main = page.querySelector(".cover-pic .pic");
+  const credit = document.getElementById("pic-credit");
+  main.addEventListener("nopicture", () => { document.getElementById("slot-note").hidden = false; });
+  new MutationObserver(() => { if (credit && main.classList.contains("has-img")) credit.hidden = false; }).observe(main, { attributes: true, attributeFilter: ["class"] });
+  M.loadPortrait(main, c.character);
+  M.observePortraits(page);
 
-  M.observePortraits(page.querySelector(".panels"), (el) => (M.byId.get(el.dataset.imgId) || {}).character || "");
-  const glossUsed = new Set();
-  page.querySelectorAll(".lore").forEach((el) => M.glossify(el, glossUsed));
-
-  const portrait = page.querySelector(".portrait");
-  M.loadPortrait(portrait, c.character);
-  // Once a picture loads, swap the "add a picture" note for the picture's credit.
-  new MutationObserver(() => {
-    if (!portrait.classList.contains("has-img")) return;
-    document.getElementById("slot-note").hidden = true;
-    const credit = document.getElementById("pic-credit");
-    if (credit) credit.hidden = false;
-  }).observe(portrait, { attributes: true, attributeFilter: ["class"] });
+  // Link the first mention of each glossary term, reading down the page.
+  const used = new Set();
+  page.querySelectorAll(".char-main article, .doom-band-text > p, .moments p, .people p, .two-up p, .talk li").forEach((el) => M.glossify(el, used));
 })();

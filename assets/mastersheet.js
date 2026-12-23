@@ -29,7 +29,7 @@
   // Wider columns for longer text.
   const widths = S.columns.map((_, i) => {
     const avg = S.rows.reduce((n, r) => n + (r[i] || "").length, 0) / Math.max(1, S.rows.length);
-    return avg > 90 ? "w-xxl" : avg > 50 ? "w-xl" : avg > 20 ? "w-l" : avg > 12 ? "w-m" : "w-s";
+    return avg > 90 ? 420 : avg > 50 ? 300 : avg > 20 ? 220 : avg > 12 ? 150 : 110;
   });
 
   const cell = (text, i) => {
@@ -42,13 +42,13 @@
   const lower = S.rows.map((r) => r.join("\n").toLowerCase());
 
   $("#ms-scroll").innerHTML =
-    `<table class="ms-table"><thead><tr>${S.columns
-      .map((h, i) => `<th scope="col" class="${widths[i]}">${esc(h)}</th>`)
+    `<table><thead><tr>${S.columns
+      .map((h, i) => `<th scope="col" style="min-width: ${widths[i]}px">${esc(h)}</th>`)
       .join("")}</tr></thead><tbody>${S.rows
       .map((r, n) => `<tr data-n="${n}">${S.columns.map((_, i) => cell(r[i] || "", i)).join("")}</tr>`)
       .join("")}</tbody></table>`;
 
-  const trs = [...document.querySelectorAll(".ms-table tbody tr")];
+  const trs = [...document.querySelectorAll("#ms-scroll tbody tr")];
 
   function applyFilter() {
     const q = $("#ms-filter").value.trim().toLowerCase();
@@ -85,9 +85,9 @@
       const isHead = (r) => r.filter((c) => c[0]).length > 1 && r.every((c) => !c[0] || c[1]);
       const head = rows.length > 1 && isHead(rows[0]) ? rows[0] : null;
       const body = head ? rows.slice(1) : rows;
-      return `<section class="ms-block">
+      return `<section>
         ${title ? `<h2>${esc(title)}</h2>` : ""}
-        <table class="ms-mini">
+        <table>
           ${head ? `<thead><tr>${pad(head).map((c) => blockCell(c, "col")).join("")}</tr></thead>` : ""}
           <tbody>${body.map((r) => `<tr>${pad(r).map((c) => blockCell(c)).join("")}</tr>`).join("")}</tbody>
         </table>

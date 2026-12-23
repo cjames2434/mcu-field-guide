@@ -1,4 +1,4 @@
-/* MCU Field Guide — Movies & Shows: watch paths, follow a character, every title. */
+/* MCU Field Guide — Movies & shows: where to start, follow one person, every title. */
 (function () {
   "use strict";
 
@@ -6,47 +6,43 @@
   const $ = (id) => document.getElementById(id);
   const T = M.TITLES;
 
-  $("w-eyebrow").textContent = `${T.length} films and shows · ${T[0].released.slice(0, 4)}–${T[T.length - 1].released.slice(0, 4)}`;
+  $("w-count").textContent = T.length;
 
   const yearOf = (t) => M.titleYear(t);
-  const sagaClass = (t) => {
-    const g = M.groupOf(t);
-    if (!g) return "saga-other";
-    return g.saga === "The Infinity Saga" ? "saga-infinity" : g.saga === "The Multiverse Saga" ? "saga-multiverse" : "saga-other";
-  };
-  const kindLabel = (t) => (t.kind === "Films" ? "Films" : t.kind);
+  const url = (t) => `title.html?id=${encodeURIComponent(t.id)}`;
 
-  // Which titles are on which watch path, for the little tags.
-  const onPath = new Map();
-  M.WATCH_PATHS.forEach((p) => p.steps.forEach(([id], i) => {
-    if (!onPath.has(id)) onPath.set(id, []);
-    onPath.get(id).push({ p, n: i + 1 });
-  }));
+  /* ---------- the cover: a face for each phase ---------- */
 
-  /* ---------- 01 · watch paths ---------- */
+  // [whose picture, label, the group to jump to, where the face sits]
+  const PHASES = [
+    ["tony-stark-iron-man-main-mcu", "Phase One", "p1", .36],
+    ["bucky-barnes-winter-soldier", "Phase Two", "p2", .4],
+    ["t-challa-black-panther", "Phase Three", "p3", .4],
+    ["wanda-maximoff-scarlet-witch", "Phase Four", "p4", .4],
+    ["wade-wilson-deadpool", "Phase Five", "p5", .4],
+    ["reed-richards-mister-fantastic", "Phase Six", "p6", .38],
+    ["peter-parker-spider-man-tobey-maguire", "Before and beside", "fox", .4],
+  ];
+  $("w-phases").innerHTML = PHASES.map(([id, label, group, ty]) => `<a href="#${group}" style="--ty:${ty}">${M.portraitHTML(M.byId.get(id), { plain: true })}<b>${label}</b></a>`).join("");
+  $("w-phases").querySelectorAll(".pic").forEach((el) => M.loadPortrait(el));
+
+  /* ---------- where to start ---------- */
 
   const params = new URLSearchParams(location.search);
   let pathId = params.get("path") && M.WATCH_PATHS.some((p) => p.id === params.get("path")) ? params.get("path") : M.WATCH_PATHS[0].id;
 
-  function stepRow(t, n, why, note) {
-    return `<li class="step ${sagaClass(t)}">
-      <span class="step-n">${n}</span>
-      <div class="step-body">
-        <a class="step-title" href="title.html?id=${encodeURIComponent(t.id)}">${M.esc(t.title)}</a>
-        <span class="step-meta">${M.esc(yearOf(t))} · ${M.esc(kindLabel(t))}${note ? ` · ${M.esc(note)}` : ""}</span>
-        ${why ? `<p>${M.rich(why)}</p>` : ""}
-      </div>
-    </li>`;
+  function stepHTML(t, n, why, note) {
+    return `<li><b class="step-n">${n}</b><div>
+      <h3><a href="${url(t)}">${M.esc(t.title)}</a> <span class="year">${M.esc(yearOf(t))}</span></h3>
+      ${note ? `<p class="soft">${M.esc(note[0].toUpperCase() + note.slice(1))}</p>` : ""}${why ? `<p>${M.rich(why)}</p>` : ""}
+    </div></li>`;
   }
 
   function renderPaths() {
-    $("path-tabs").innerHTML = M.WATCH_PATHS.map((p) => `<button type="button" role="tab" class="kind-pill" data-path="${p.id}"
-      aria-selected="${p.id === pathId}" aria-pressed="${p.id === pathId}">${M.esc(p.name)} <span class="pill-n">${p.steps.length}</span></button>`).join("");
+    $("path-tabs").innerHTML = M.WATCH_PATHS.map((p) => `<button type="button" role="tab" data-path="${p.id}" aria-selected="${p.id === pathId}">${M.esc(p.name)}<small>${p.steps.length}</small></button>`).join("");
     const p = M.WATCH_PATHS.find((x) => x.id === pathId);
-    $("path-body").innerHTML = `<div class="path-card" role="tabpanel">
-      <p class="path-blurb">${M.esc(p.blurb)}</p>
-      <ol class="steps">${p.steps.map(([id, why], i) => stepRow(M.titleById.get(id), i + 1, why)).join("")}</ol>
-    </div>`;
+    $("path-body").innerHTML = `<p class="path-say">${M.esc(p.blurb)}</p>
+      <ol class="steps">${p.steps.map(([id, why], i) => stepHTML(M.titleById.get(id), i + 1, why)).join("")}</ol>`;
   }
 
   $("path-tabs").addEventListener("click", (e) => {
@@ -54,19 +50,27 @@
     if (!b) return;
     pathId = b.dataset.path;
     renderPaths();
+    $("path-tabs").querySelector('[aria-selected="true"]').focus();
     const q = new URLSearchParams(location.search);
     q.set("path", pathId);
     history.replaceState(null, "", "?" + q.toString() + location.hash);
   });
   renderPaths();
 
-  /* ---------- 02 · follow a character ---------- */
+  /* ---------- follow one person ---------- */
 
   const sorted = M.chars.slice().sort((a, b) => M.shortName(a).localeCompare(M.shortName(b)));
-  $("follow-select").innerHTML = `<option value="">Choose a character…</option>` +
-    sorted.map((c) => `<option value="${M.esc(c.id)}">${M.esc(M.shortName(c))}${M.nameParts(c).alias ? " · " + M.esc(M.nameParts(c).alias) : ""}</option>`).join("");
+  $("follow-select").innerHTML = `<option value="">Choose…</option>` +
+    sorted.map((c) => `<option value="${M.esc(c.id)}">${M.esc(M.shortName(c))}${M.nameParts(c).alias ? ", " + M.esc(M.nameParts(c).alias) : ""}</option>`).join("");
 
+  const FEW = ["tony-stark-iron-man-main-mcu", "steve-rogers", "natasha-romanoff-black-widow", "thor-odinson", "loki-original", "wanda-maximoff-scarlet-witch", "peter-parker-spider-man-tom-holland", "bucky-barnes-winter-soldier"].filter((id) => M.byId.has(id));
+  $("follow-few").innerHTML = FEW.map((id) => `<button type="button" data-who="${id}" aria-pressed="false">${M.portraitHTML(M.byId.get(id), { plain: true })}<b>${M.esc(M.plainName(M.nameParts(M.byId.get(id)).name))}</b></button>`).join("");
+  M.observePortraits($("follow-few"));
+
+  let following = "";
   function renderFollow(id) {
+    following = id;
+    $("follow-few").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.who === id)));
     const c = M.byId.get(id);
     if (!c) { $("follow-out").innerHTML = ""; return; }
     const seen = new Map();
@@ -76,31 +80,46 @@
       if (seen.has(p.t.id)) { if (p.note) seen.get(p.t.id).note += `; ${p.note}`; }
       else seen.set(p.t.id, { t: p.t, note: p.note });
     });
+    // What they do in each one, from the "Key moments" on their own page.
+    const moments = ((window.MCU_DEEP || {})[id] || {}).moments || [];
+    const does = new Map();
+    moments.forEach(([tid, text]) => {
+      does.set(tid, does.has(tid) ? `${does.get(tid)} ${text}` : text);
+      if (!seen.has(tid) && M.titleById.has(tid)) seen.set(tid, { t: M.titleById.get(tid) });
+    });
     const rows = Array.from(seen.values()).sort((a, b) => a.t.released.localeCompare(b.t.released));
-    $("follow-out").innerHTML = `<div class="path-card follow-card">
-      <div class="follow-head">
-        ${M.faceHTML(c)}
-        <span>${rows.length} title${rows.length === 1 ? "" : "s"} in the guide's data</span>
-      </div>
-      <ol class="steps">${rows.map((r, i) => stepRow(r.t, i + 1, "", r.note)).join("")}</ol>
-      <p class="follow-note">The guide lists each character's main appearances, not every cameo.</p>
+    const { name, alias } = M.nameParts(c);
+    $("follow-out").innerHTML = `<div class="follow">
+      <a class="follow-who" href="character.html?id=${encodeURIComponent(id)}">${M.portraitHTML(c, { plain: true })}<b>${M.esc(M.plainName(name))}</b>
+        <span>${alias ? `${M.esc(alias)}, in` : "In"} ${rows.length === 1 ? "one title" : `${rows.length} titles`}. These are the main appearances, not every cameo.</span></a>
+      <ol class="steps">${rows.map((r, i) => stepHTML(r.t, i + 1, does.get(r.t.id) || "", r.note)).join("")}</ol>
     </div>`;
-    M.observePortraits($("follow-out"), () => c.character);
+    M.observePortraits($("follow-out"));
   }
+
+  window.addEventListener("load", () => { if (following) renderFollow(following); });
 
   const startWho = params.get("who");
   if (startWho && M.byId.has(startWho)) {
     $("follow-select").value = startWho;
     renderFollow(startWho);
+    // A link that names a character is about them, so start there.
+    if (!location.hash) requestAnimationFrame(() => $("follow").scrollIntoView({ block: "start" }));
   }
-  $("follow-select").addEventListener("change", (e) => {
-    renderFollow(e.target.value);
+  function follow(id) {
+    $("follow-select").value = id;
+    renderFollow(id);
     const q = new URLSearchParams(location.search);
-    if (e.target.value) q.set("who", e.target.value); else q.delete("who");
+    if (id) q.set("who", id); else q.delete("who");
     history.replaceState(null, "", (q.toString() ? "?" + q.toString() : location.pathname) + "#follow");
+  }
+  $("follow-select").addEventListener("change", (e) => follow(e.target.value));
+  $("follow-few").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-who]");
+    if (b) follow(b.dataset.who === following ? "" : b.dataset.who);
   });
 
-  /* ---------- 03 · every title ---------- */
+  /* ---------- every title ---------- */
 
   let kind = "";
   let groupBy = "phase";
@@ -115,22 +134,16 @@
     return [t.id, s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()];
   }));
 
-  function card(t) {
+  const homework = new Set((M.WATCH_PATHS.find((p) => p.id === "homework") || { steps: [] }).steps.map((x) => x[0]));
+
+  function entryHTML(t) {
     const n = M.castOf(t.id).length;
-    const paths = onPath.get(t.id) || [];
-    return `<a class="t-card ${sagaClass(t)}" href="title.html?id=${encodeURIComponent(t.id)}">
-      <div class="t-top"><span>${M.esc(kindLabel(t))}</span><span>${M.esc(yearOf(t))}</span></div>
-      <h3>${M.esc(t.title)}</h3>
-      <p>${M.esc(t.logline)}</p>
-      <div class="t-foot">
-        <span>${n} character${n === 1 ? "" : "s"}</span>
-        ${paths.some((x) => x.p.id === "homework") ? `<span class="tag hw">Doomsday homework</span>` : ""}
-      </div>
-    </a>`;
+    const facts = [`${t.kind}, ${yearOf(t)}.`, n ? `${n} character${n === 1 ? "" : "s"}.` : "", homework.has(t.id) ? "Doomsday homework." : ""].filter(Boolean).join(" ");
+    return `<li><h4><a href="${url(t)}">${M.esc(t.title)}</a></h4><p>${M.esc(t.logline)} <span class="soft">${M.esc(facts)}</span></p></li>`;
   }
 
   function matches(t) {
-    if (kind && !(t.kind === kind || (kind === "Film" && t.kind === "Films"))) return false;
+    if (kind && !(t.kind === kind || (kind === "Film" && t.kind === "Films") || (kind === "Special" && t.kind === "Shorts"))) return false;
     if (!query) return true;
     const s = searchText.get(t.id);
     return query.split(/\s+/).every((w) => s.includes(w));
@@ -144,28 +157,22 @@
       M.TITLE_GROUPS.forEach((g) => {
         const items = list.filter((t) => t.group === g.key);
         if (!items.length) return;
-        if (g.saga !== saga) { saga = g.saga; html += `<h3 class="saga-head">${M.esc(saga)}</h3>`; }
+        if (g.saga !== saga) { saga = g.saga; html += `<h3 class="saga">${M.esc(saga)}</h3>`; }
         const ys = items.map((t) => t.released.slice(0, 4));
-        html += `<section class="t-group">
-          <div class="t-group-head"><h4>${M.esc(g.name)}</h4><span>${M.esc(g.sub)} · ${ys[0]}${ys[ys.length - 1] !== ys[0] ? "–" + ys[ys.length - 1] : ""} · ${items.length} title${items.length === 1 ? "" : "s"}</span></div>
-          <div class="t-grid">${items.map(card).join("")}</div>
+        html += `<section class="t-group" id="${g.key}">
+          <h3>${M.esc(g.name)}</h3>
+          <p>${M.esc(g.sub)}, ${ys[0]}${ys[ys.length - 1] !== ys[0] ? "–" + ys[ys.length - 1] : ""}</p>
+          <ul>${items.map(entryHTML).join("")}</ul>
         </section>`;
       });
     } else {
-      const years = Array.from(new Set(list.map((t) => t.released.slice(0, 4))));
-      years.forEach((y) => {
-        const items = list.filter((t) => t.released.startsWith(y));
-        html += `<section class="t-group">
-          <div class="t-group-head"><h4>${y}</h4><span>${items.length} title${items.length === 1 ? "" : "s"}</span></div>
-          <div class="t-grid">${items.map(card).join("")}</div>
-        </section>`;
+      Array.from(new Set(list.map((t) => t.released.slice(0, 4)))).forEach((y) => {
+        html += `<section class="t-group by-year"><h3>${y}</h3><ul>${list.filter((t) => t.released.startsWith(y)).map(entryHTML).join("")}</ul></section>`;
       });
     }
     $("t-groups").innerHTML = html;
     $("t-empty").hidden = list.length > 0;
-    $("t-count").innerHTML = list.length === T.length
-      ? `<strong>${T.length}</strong> titles`
-      : `<strong>${list.length}</strong> of ${T.length} titles`;
+    $("t-count").textContent = list.length === T.length ? "" : `${list.length} of ${T.length}`;
   }
 
   function press(groupEl, attr, value) {
@@ -196,4 +203,25 @@
   });
 
   renderAll();
+
+  // The panels on the cover jump to a phase, whatever is picked down here.
+  function toGroup(key) {
+    if (!M.TITLE_GROUPS.some((g) => g.key === key)) return false;
+    if (kind || query || groupBy !== "phase") {
+      kind = "";
+      query = "";
+      groupBy = "phase";
+      $("t-search").value = "";
+      press($("t-kind"), "kind", "");
+      press($("t-group"), "group", "phase");
+      renderAll();
+    }
+    M.landOn($(key));
+    return true;
+  }
+  $("w-phases").addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (a && toGroup(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, "", a.hash); }
+  });
+  if (location.hash) toGroup(location.hash.slice(1));
 })();

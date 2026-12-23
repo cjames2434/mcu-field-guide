@@ -1,4 +1,4 @@
-/* MCU Field Guide — home page: searchable, filterable character grid */
+/* MCU Field Guide — home page: everyone in the guide, with a search box and filters */
 (function () {
   "use strict";
 
@@ -6,35 +6,41 @@
   const chars = M.chars;
   const $ = (sel) => document.querySelector(sel);
 
-  /* ---------- facet definitions ---------- */
+  /* ---------- the cover ---------- */
 
-  const statusColor = {
-    "Alive": "var(--alive)",
-    "On Battleworld": "var(--battleworld)",
-    "Captured by Doom": "var(--captured)",
-    "Presumed dead": "var(--presumed)",
-    "Dead": "var(--dead)",
-    "Unknown": "var(--unknown)",
-  };
+  // [whose picture, label, page, how much of the panel's height the face fills, where it sits: across, down]
+  const PANELS = [
+    ["victor-von-doom-doctor-doom", "Doomsday", "doomsday.html", .27, .5, .33],
+    ["stephen-strange-doctor-strange", "Multiverse", "multiverse.html", .25, .5, .34],
+    ["thanos", "Infinity Stones", "stones.html", .27, .5, .32],
+    ["logan-wolverine", "Teams", "teams.html", .23, .5, .3],
+    ["wanda-maximoff-scarlet-witch", "Timeline", "timeline.html", .27, .5, .34],
+    ["nick-fury", "After the credits", "credits.html", .24, .5, .32],
+  ];
+  $("#panels").innerHTML = PANELS.map(([id, label, href, share, tx, ty]) =>
+    `<a href="${href}" style="--share:${share};--tx:${tx};--ty:${ty}">${M.portraitHTML(M.byId.get(id), { plain: true })}<b>${label}</b></a>`).join("");
+  $("#panels").querySelectorAll(".pic").forEach((el) => M.loadPortrait(el));
+  $("#total").textContent = chars.length;
 
-  // Listed in the order they appear in the sidebar.
+  /* ---------- filters ---------- */
+
+  // In the order they're shown.
   const FACETS = [
-    { key: "team", label: "Team", type: "select", all: "All teams", get: M.teams },
-    { key: "universe", label: "Universe", get: M.universeGroups, order: M.UNIVERSE_ORDER },
-    { key: "status", label: "Status now", get: (c) => [M.statusGroup(c)], order: M.STATUS.map((s) => s.key), color: (v) => statusColor[v] },
+    { key: "team", label: "Team", get: M.teams },
+    { key: "universe", label: "Universe", get: (c) => window.MCU_WORLDS.groups(c.id), order: window.MCU_WORLDS.order },
+    { key: "status", label: "Status", get: (c) => [M.statusGroup(c)], order: M.STATUS.map((s) => s.key) },
     { key: "indd", label: "In Doomsday?", get: (c) => [M.inDoomsdayGroup(c)], order: M.IN_DOOMSDAY_ORDER },
-    { key: "doom", label: "Under Doom's control", get: (c) => [c.doomControl], order: M.DOOM_ORDER },
-    { key: "blip", label: "Blipped in the snap", get: (c) => [c.blipped], order: M.BLIP_ORDER },
-    { key: "sw", label: "Secret Wars casting", get: (c) => [M.secretWarsValue(c)], order: M.SW_ORDER },
+    { key: "doom", label: "Doom's control", get: (c) => [c.doomControl], order: M.DOOM_ORDER },
+    { key: "blip", label: "The Snap", get: (c) => [c.blipped], order: M.BLIP_ORDER },
+    { key: "sw", label: "Secret Wars", get: (c) => [M.secretWarsValue(c)], order: M.SW_ORDER },
     { key: "comeback", label: "Comeback chance", get: (c) => [c.comebackChance], order: M.COMEBACK_ORDER },
   ];
-  const FACET = Object.fromEntries(FACETS.map((f) => [f.key, f]));
 
   // Precompute each character's facet values and search text.
   const rows = chars.map((c, index) => {
     const vals = {};
     FACETS.forEach((f) => (vals[f.key] = f.get(c)));
-    const text = [c.character, c.actor, c.team, c.universe, (c.appearances || []).join(" ")]
+    const text = [c.character, c.actor, c.team, c.universe, vals.universe.join(" "), (c.appearances || []).join(" ")]
       .join(" ")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
@@ -54,7 +60,7 @@
     }
   });
 
-  /* ---------- state (kept in the URL hash so Back restores it) ---------- */
+  /* ---------- what's picked (kept in the address, after the #, so Back restores it) ---------- */
 
   const state = { q: "", sort: "featured", sel: {} };
   FACETS.forEach((f) => (state.sel[f.key] = new Set()));
@@ -97,84 +103,55 @@
     return true;
   }
 
-  /* ---------- cards ---------- */
+  /* ---------- the wall ---------- */
 
-  function cardHTML(c) {
-    const { name, alias } = M.nameParts(c);
-    const group = M.statusGroup(c);
-    const tags = [];
-    tags.push(`<span class="tag" title="Team">${M.esc(M.teams(c)[0])}</span>`);
-    if (c.blipped === "Yes – dusted") tags.push(`<span class="tag dust" title="Turned to dust in the snap">Dusted</span>`);
-    if (/^(Confirmed|Reported)/.test(c.secretWars || "")) {
-      tags.push(`<span class="tag sw" title="Secret Wars: ${M.esc(c.secretWars)}">Secret Wars</span>`);
-    }
-    const cb = c.comebackChance || "";
-    if (cb && !cb.startsWith("N/A")) {
-      tags.push(`<span class="tag ${M.comebackClass(c)}" title="Comeback chance">${cb === "Already back" ? "Back" : "Comeback: " + M.esc(cb)}</span>`);
-    }
-
-    const inDd = M.inDoomsdayGroup(c);
-    const ddFlag = inDd === "No" ? "" :
-      `<span class="doomsday-flag${inDd === "Yes" ? "" : " pc"}" title="${inDd === "Yes" ? "Appears in Avengers: Doomsday" : "Only in Doomsday's post-credits scene"}">${inDd === "Yes" ? "In Doomsday" : "Doomsday post-credits"}</span>`;
-
-    return `
-      <span class="badge ${M.statusClass(c)}" title="${M.esc(c.status)}">${M.esc(group)}</span>
-      ${M.portraitHTML(c, { overlay: ddFlag })}
-      <div class="card-body">
-        <h3 class="card-name">${M.esc(name)}</h3>
-        ${alias ? `<div class="card-alias">${M.esc(alias)}</div>` : ""}
-        ${M.isBlank(c.actor) ? "" : `<div class="card-actor">${M.esc(c.actor)}</div>`}
-        <div class="card-tags">${tags.join("")}</div>
-      </div>`;
-  }
+  // Under a name: who they are, or who plays them if they go by one name or share it with somebody else.
+  const named = new Map();
+  chars.forEach((c) => { const n = M.plainName(M.nameParts(c).name); named.set(n, (named.get(n) || 0) + 1); });
 
   const grid = $("#grid");
-  rows.forEach((r) => {
-    const a = document.createElement("a");
-    a.className = "card";
-    a.href = "character.html?id=" + encodeURIComponent(r.c.id);
-    a.innerHTML = cardHTML(r.c);
-    r.el = a;
+  rows.forEach(({ c }, i) => {
+    const { name, alias } = M.nameParts(c);
+    const shown = M.plainName(name);
+    const actor = M.isBlank(c.actor) ? "" : c.actor;
+    const line = alias && named.get(shown) === 1 ? M.plainName(alias) : actor || M.plainName(alias);
+    const li = document.createElement("li");
+    li.innerHTML = `<a class="tile" href="character.html?id=${encodeURIComponent(c.id)}" title="${M.esc(c.character + (actor ? `, played by ${actor}` : ""))}">
+      ${M.portraitHTML(c)}<b>${M.esc(shown)}</b>${line ? `<small>${M.esc(line)}</small>` : ""}<small>${M.esc(M.statusWords(c))}</small></a>`;
+    rows[i].el = li;
   });
 
-  /* ---------- sidebar ---------- */
+  /* ---------- the drop-downs ---------- */
 
   const facetsEl = $("#facets");
+  const wide = window.matchMedia("(min-width: 721px)");
 
   function buildFacets() {
-    facetsEl.innerHTML = FACETS.map((f) => {
-      if (f.type === "select") {
-        return `<div class="facet">
-          <label class="facet-label" for="facet-${f.key}">${M.esc(f.label)}</label>
-          <select class="select" id="facet-${f.key}" data-facet="${f.key}">
-            <option value="">${M.esc(f.all)}</option>
-            ${f.options.map((v) => `<option value="${M.esc(v)}">${M.esc(v)}</option>`).join("")}
-          </select>
-        </div>`;
-      }
-      return `<fieldset class="facet">
-        <legend>${M.esc(f.label)}</legend>
-        ${f.options.map((v) => `
-          <label class="facet-opt">
-            <input type="checkbox" data-facet="${f.key}" value="${M.esc(v)}">
-            ${f.color ? `<span class="dot" style="--c:${f.color(v)}"></span>` : ""}
-            <span class="txt">${M.esc(v)}</span>
-            <span class="count" data-count="${f.key}" data-value="${M.esc(v)}"></span>
-          </label>`).join("")}
-      </fieldset>`;
-    }).join("");
+    facetsEl.innerHTML = FACETS.map((f, i) => `<details class="facet${i > 3 ? " to-left" : ""}">
+      <summary>${M.esc(f.label)}<em data-on="${f.key}"></em></summary>
+      <fieldset class="facet-list${f.options.length > 14 ? " many" : ""}"><legend class="unseen">${M.esc(f.label)}</legend><div>
+        ${f.options.map((v) => `<label><input type="checkbox" data-facet="${f.key}" value="${M.esc(v)}">${M.esc(v)}<span data-count="${f.key}" data-value="${M.esc(v)}"></span></label>`).join("")}
+      </div></fieldset></details>`).join("");
 
     facetsEl.addEventListener("change", (e) => {
       const t = e.target;
-      const key = t.dataset.facet;
-      if (!key) return;
-      const sel = state.sel[key];
-      if (t.tagName === "SELECT") {
-        sel.clear();
-        if (t.value) sel.add(t.value);
-      } else if (t.checked) sel.add(t.value);
+      const sel = state.sel[t.dataset.facet];
+      if (!sel) return;
+      if (t.checked) sel.add(t.value);
       else sel.delete(t.value);
       update();
+    });
+
+    // On a wide screen only one is open at a time, and it closes when you're done with it.
+    const all = Array.from(facetsEl.children);
+    const shut = (but) => all.forEach((d) => { if (d !== but) d.open = false; });
+    all.forEach((d) => d.addEventListener("toggle", () => { if (d.open && wide.matches) shut(d); }));
+    document.addEventListener("click", (e) => { if (wide.matches && !facetsEl.contains(e.target)) shut(); });
+    document.addEventListener("keydown", (e) => {
+      const d = all.find((x) => x.open);
+      if (e.key !== "Escape" || !d || !wide.matches) return;
+      shut();
+      d.querySelector("summary").focus();
     });
   }
 
@@ -183,9 +160,6 @@
     $("#sort").value = state.sort;
     facetsEl.querySelectorAll("input[data-facet]").forEach((inp) => {
       inp.checked = state.sel[inp.dataset.facet].has(inp.value);
-    });
-    facetsEl.querySelectorAll("select[data-facet]").forEach((s) => {
-      s.value = [...state.sel[s.dataset.facet]][0] || "";
     });
   }
 
@@ -196,41 +170,33 @@
         if (!matches(r, toks, f.key)) return;
         r.vals[f.key].forEach((v) => counts.set(v, (counts.get(v) || 0) + 1));
       });
-      if (f.type === "select") {
-        const s = document.getElementById("facet-" + f.key);
-        Array.from(s.options).forEach((o) => {
-          if (!o.value) return;
-          const n = counts.get(o.value) || 0;
-          o.textContent = `${o.value} (${n})`;
-          o.disabled = n === 0 && !state.sel[f.key].has(o.value);
-        });
-      } else {
-        facetsEl.querySelectorAll(`[data-count="${f.key}"]`).forEach((el) => {
-          const n = counts.get(el.dataset.value) || 0;
-          el.textContent = n;
-          el.closest(".facet-opt").classList.toggle("is-empty", n === 0);
-        });
-      }
+      facetsEl.querySelectorAll(`[data-count="${f.key}"]`).forEach((el) => {
+        const n = counts.get(el.dataset.value) || 0;
+        el.textContent = n;
+        el.parentElement.classList.toggle("none", n === 0);
+      });
+      facetsEl.querySelector(`[data-on="${f.key}"]`).textContent = state.sel[f.key].size ? ` ${state.sel[f.key].size}` : "";
     });
   }
 
-  /* ---------- stats tiles (quick filters) ---------- */
+  /* ---------- the key: what the pictures mean, and a few ready-made filters ---------- */
 
   const count = (fn) => chars.filter(fn).length;
+  const status = (s) => count((c) => M.statusGroup(c) === s);
   const PRESETS = [
-    { label: "characters", n: chars.length, sel: {}, color: "var(--text)" },
-    { label: "appear in Doomsday", n: count((c) => M.inDoomsdayGroup(c) === "Yes"), sel: { indd: ["Yes"] }, color: "var(--doom)" },
-    { label: "captured by Doom", n: count((c) => M.statusGroup(c) === "Captured by Doom"), sel: { status: ["Captured by Doom"] }, color: "var(--captured)" },
-    { label: "trapped on Battleworld", n: count((c) => M.statusGroup(c) === "On Battleworld"), sel: { status: ["On Battleworld"] }, color: "var(--battleworld)" },
-    { label: "dead", n: count((c) => M.statusGroup(c) === "Dead"), sel: { status: ["Dead"] }, color: "var(--dead)" },
-    { label: "dusted by the snap", n: count((c) => c.blipped === "Yes – dusted"), sel: { blip: ["Yes – dusted"] }, color: "var(--steel)" },
-    { label: "confirmed for Secret Wars", n: count((c) => /^Confirmed/.test(c.secretWars || "")), sel: { sw: ["Confirmed by Marvel", "Confirmed by the actor"] }, color: "var(--battleworld)" },
+    { sel: { status: ["Dead"] }, label: "dead" },
+    { sel: { status: ["Presumed dead"] }, label: "presumed dead" },
+    { sel: { status: ["Captured by Doom"] }, label: "in Doom's vault" },
+    { sel: { indd: ["Yes"] }, label: `${count((c) => M.inDoomsdayGroup(c) === "Yes")} people in Doomsday` },
+    { sel: { status: ["On Battleworld"] }, label: `${status("On Battleworld")} on Battleworld` },
+    { sel: { blip: ["Yes – dusted"] }, label: `${count((c) => c.blipped === "Yes – dusted")} the Snap took` },
+    { sel: { sw: ["Confirmed by Marvel", "Confirmed by the actor"] }, label: `${count((c) => /^Confirmed/.test(c.secretWars || ""))} confirmed for Secret Wars` },
   ];
 
-  const statsEl = $("#stats");
-  statsEl.innerHTML = PRESETS.map((p, i) =>
-    `<button type="button" class="stat" data-preset="${i}" style="--stat-color:${p.color}" aria-pressed="false"><b>${p.n}</b><span>${M.esc(p.label)}</span></button>`
-  ).join("");
+  const keyEl = $("#key");
+  const preset = (i) => `<a href="#${new URLSearchParams(Object.entries(PRESETS[i].sel).map(([k, v]) => [k, v.join("|")]))}" data-preset="${i}">${M.esc(PRESETS[i].label)}</a>`;
+  keyEl.innerHTML = `Black and white means ${preset(0)}, all ${status("Dead")} of them, or ${preset(1)}. Green means ${preset(2)}. `
+    + `You can also see just the ${preset(3)}, the ${preset(4)}, the ${preset(5)}, or the ${preset(6)}.`;
 
   function presetActive(p) {
     if (state.q) return false;
@@ -241,19 +207,19 @@
     });
   }
 
-  statsEl.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-preset]");
-    if (!btn) return;
-    const p = PRESETS[+btn.dataset.preset];
-    const wasActive = presetActive(p);
+  keyEl.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-preset]");
+    if (!a) return;
+    e.preventDefault();
+    const p = PRESETS[+a.dataset.preset];
+    const was = presetActive(p);
     state.q = "";
-    FACETS.forEach((f) => (state.sel[f.key] = new Set(wasActive ? [] : p.sel[f.key] || [])));
+    FACETS.forEach((f) => (state.sel[f.key] = new Set(was ? [] : p.sel[f.key] || [])));
     syncControls();
     update();
-    document.querySelector(".browser").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  /* ---------- render ---------- */
+  /* ---------- show it ---------- */
 
   const STATUS_RANK = Object.fromEntries(M.STATUS.map((s, i) => [s.key, i]));
   const sorters = {
@@ -264,15 +230,17 @@
     status: (a, b) => STATUS_RANK[a.vals.status[0]] - STATUS_RANK[b.vals.status[0]] || a.index - b.index,
   };
 
-  function renderActiveChips() {
-    const chips = [];
-    if (state.q) chips.push(`<button type="button" class="active-chip" data-clear="q"><span>Search</span>“${M.esc(state.q)}”<i>×</i></button>`);
-    FACETS.forEach((f) => {
-      state.sel[f.key].forEach((v) => {
-        chips.push(`<button type="button" class="active-chip" data-clear="${f.key}" data-value="${M.esc(v)}"><span>${M.esc(f.label)}</span>${M.esc(v)}<i>×</i></button>`);
-      });
-    });
-    return chips.join("");
+  function pickedHTML() {
+    const cross = '<i aria-hidden="true">×</i><span class="unseen">, remove</span>';
+    const out = [];
+    if (state.q) out.push(`<button type="button" class="picked" data-clear="q">“${M.esc(state.q)}”${cross}</button>`);
+    FACETS.forEach((f) => state.sel[f.key].forEach((v) => {
+      // "Yes" and "N/A" say nothing without the question.
+      const label = /^(Yes|No|N\/A|Not |Unclear|Unknown|Post)/.test(v) ? `${f.label} ${v}` : v;
+      out.push(`<button type="button" class="picked" data-clear="${f.key}" data-value="${M.esc(v)}">${M.esc(label)}${cross}</button>`);
+    }));
+    if (out.length > 1) out.push('<button type="button" class="link" data-clear="all">Clear all</button>');
+    return out.join("");
   }
 
   function update() {
@@ -291,15 +259,17 @@
     updateCounts(toks);
 
     const anyFilter = !!state.q || FACETS.some((f) => state.sel[f.key].size);
-    $("#result-line").innerHTML =
-      `<span>Showing <strong>${shown}</strong> of ${rows.length}</span>${renderActiveChips()}`;
-    $("#clear-all").hidden = !anyFilter;
+    $("#result-line").innerHTML = !anyFilter ? "" :
+      `<span>${shown} of ${rows.length}</span>${pickedHTML()}${state.q && shown
+        ? `<a href="search.html?q=${encodeURIComponent(state.q)}">Search the whole guide for it</a>` : ""}`;
+    $("#empty-search").href = state.q ? `search.html?q=${encodeURIComponent(state.q)}` : "search.html";
+    $("#filters-clear").hidden = !anyFilter;
+    $("#filters-done").textContent = shown === rows.length ? `Show all ${shown}` : shown === 1 ? "Show the one who fits" : `Show ${shown}`;
     $("#empty").hidden = shown > 0;
 
-    // Tile 0 ("all characters") is a reset button, so it never shows as pressed.
-    statsEl.querySelectorAll("[data-preset]").forEach((b) => {
-      const i = +b.dataset.preset;
-      b.setAttribute("aria-pressed", String(i !== 0 && presetActive(PRESETS[i])));
+    keyEl.querySelectorAll("[data-preset]").forEach((a) => {
+      if (presetActive(PRESETS[+a.dataset.preset])) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
     });
 
     writeHash();
@@ -318,7 +288,7 @@
   readHash();
   syncControls();
   update();
-  M.observePortraits(grid, (el) => (M.byId.get(el.dataset.imgId) || {}).character || "");
+  M.observePortraits(grid);
 
   let searchTimer;
   $("#search").addEventListener("input", (e) => {
@@ -338,13 +308,14 @@
     const chip = e.target.closest("[data-clear]");
     if (!chip) return;
     const key = chip.dataset.clear;
+    if (key === "all") return clearAll();
     if (key === "q") state.q = "";
     else state.sel[key].delete(chip.dataset.value);
     syncControls();
     update();
   });
 
-  $("#clear-all").addEventListener("click", clearAll);
+  $("#filters-clear").addEventListener("click", clearAll);
   $("#empty-clear").addEventListener("click", clearAll);
 
   window.addEventListener("hashchange", () => {
@@ -353,30 +324,22 @@
     update();
   });
 
-  // "/" jumps to search.
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-    const tag = (document.activeElement && document.activeElement.tagName) || "";
-    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
-    e.preventDefault();
-    $("#search").focus();
-  });
-
-  // Filters drawer on small screens.
+  // On a phone the filters fill the screen.
   const filtersEl = $("#filters");
-  const scrim = $("#scrim");
   const toggle = $("#filters-toggle");
-  function setDrawer(open) {
+  function setOpen(open) {
+    if (filtersEl.classList.contains("open") === open) return;
     filtersEl.classList.toggle("open", open);
-    scrim.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
     toggle.setAttribute("aria-expanded", String(open));
+    if (open) filtersEl.querySelector("summary").focus({ focusVisible: false });
+    else { toggle.focus({ focusVisible: false }); $("#finder").scrollIntoView(); }
   }
-  toggle.addEventListener("click", () => setDrawer(!filtersEl.classList.contains("open")));
-  scrim.addEventListener("click", () => setDrawer(false));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+  toggle.addEventListener("click", () => setOpen(true));
+  $("#filters-done").addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  wide.addEventListener("change", () => setOpen(false));
 
-  // Footer + lede use the data's own title and date.
-  const asOf = M.data.asOf ? M.formatDate(M.data.asOf) : "";
-  $("#footer").textContent =
-    `Data: ${M.data.title || "marvel-characters.json"}${asOf ? " · as of " + asOf : ""} · A fan-made study guide, not affiliated with Marvel or Disney.`;
+  // The footer names the data and its date.
+  $("#footer").textContent = `From ${M.data.title || "marvel-characters.json"}${M.data.asOf ? `, as of ${M.formatDate(M.data.asOf)}` : ""}. A fan-made study guide, not affiliated with Marvel or Disney.`;
 })();

@@ -55,7 +55,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `In _Spider-Man: Homecoming_ (2017) he sells weapons built from Chitauri scraps, and turns out to be the father of Peter's crush, Liz. Peter saves his life after beating him, and in the mid-credits scene Toomes refuses to tell [[mac-gargan-scorpion|Mac Gargan]] who Spider-Man is.`,
     ],
-    doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
+    doomsday: `He isn't in the film. He was last seen stranded in [[michael-morbius|Morbius]]'s world, and by the time the story starts only three universes are left, so that world is gone.`,
   },
 
   "mac-gargan-scorpion": {
@@ -79,13 +79,13 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `She first appears in _Spider-Man: Brand New Day_ (2026). Her sister, [[sara-grey|Sara]], another telepath, was kidnapped by Damage Control, and Jean learns she died in their custody. Jean takes over [[bruce-banner-hulk|Bruce Banner]]'s mind and attacks Damage Control's headquarters with him as the Hulk. At the end she leaves the city.`,
     ],
-    doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown. She's separate from Famke Janssen's [[other-fox-x-men-jean-grey-storm-rogue-etc|Jean Grey]] of the Fox films.`,
+    doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown. Sadie Sink has been reported for _Secret Wars_. She's separate from Famke Janssen's [[other-fox-x-men-jean-grey-storm-rogue-etc|Jean Grey]] of the Fox films.`,
   },
 
   "sara-grey": {
     who: `Sara Grey is Jean Grey's sister, whose death is part of Jean's backstory.`,
     story: [
-      `Damage Control kidnapped her, and in _Spider-Man: Brand New Day_ (2026) [[jean-grey-mcu|Jean]] learns she died in their custody.`,
+      `Damage Control kidnapped her for her powers. The last thing she saw was "V-Max," the worn label on an air vent in her cell, and she sent it to her sister's mind before she died. In _Spider-Man: Brand New Day_ (2026) [[jean-grey-mcu|Jean]] breaks into one prison after another looking for what it means, and learns the truth in the same cell.`,
     ],
     doomsday: `She died before Doomsday.`,
   },
@@ -93,7 +93,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "frank-castle-punisher": {
     who: `Frank Castle is the Punisher, a former Marine who wages a one-man war on criminals after his family was murdered.`,
     story: [
-      `Jon Bernthal first played him in Netflix's _Daredevil_ and _The Punisher_. He returns in _Daredevil: Born Again_ season 1 (2025) and the special _The Punisher: One Last Kill_ (2026). In _Spider-Man: Brand New Day_ (2026) he's shooting at [[jean-grey-mcu|Jean Grey]] when [[peter-parker-spider-man-tom-holland|Peter Parker]] takes the bullet for her, and Peter wakes up in a hospital with a remorseful Frank beside him.`,
+      `Jon Bernthal first played him in season 2 of Netflix's _Daredevil_ (2016), as a Marine whose wife and children were killed in a gang shootout, hunting everyone who was there. In _The Punisher_ (2017–2019) he learns that it was no accident, and that his best friend, [[billy-russo-jigsaw|Billy Russo]], knew.`,
+      `He returns in _Daredevil: Born Again_ season 1 (2025) and the special _The Punisher: One Last Kill_ (2026). In _Spider-Man: Brand New Day_ (2026) he's shooting at [[jean-grey-mcu|Jean Grey]] when [[peter-parker-spider-man-tom-holland|Peter Parker]] takes the bullet for her, and Peter wakes up in a hospital with a remorseful Frank beside him.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown. Marvel hasn't announced him for _Secret Wars_, though he's rumored for it.`,
   },
@@ -101,7 +102,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "matt-murdock-daredevil": {
     who: `Matt Murdock is Daredevil, a blind lawyer from Hell's Kitchen whose other senses work like radar.`,
     story: [
-      `Charlie Cox played him in Netflix's _Daredevil_ and _The Defenders_, and brought him into the MCU with a cameo as Peter's lawyer in _Spider-Man: No Way Home_ (2021), then in _She-Hulk_ and _Echo_. In _Daredevil: Born Again_ (2025) his partner [[foggy-nelson|Foggy]] is killed and his old enemy [[wilson-fisk-kingpin|Wilson Fisk]] becomes mayor of New York. By the end of season 2 (2026) he has revealed in court that he's Daredevil and been sent to prison.`,
+      `Charlie Cox first played him in Netflix's _Daredevil_ (2015–2018). Blinded as a boy and trained by [[stick|Stick]], he's a lawyer by day and fights at night. He beats [[wilson-fisk-kingpin|Fisk]] twice and loses [[elektra-natchios|Elektra]] twice, the second time under a falling building in _The Defenders_ (2017).`,
+      `He came into the films with a cameo as Peter's lawyer in _Spider-Man: No Way Home_ (2021), then turned up in _She-Hulk_ (2022) and _Echo_ (2024). In _Daredevil: Born Again_ (2025) his partner [[foggy-nelson|Foggy]] is killed and his old enemy [[wilson-fisk-kingpin|Wilson Fisk]] becomes mayor of New York. By the end of season 2 (2026) he has revealed in court that he's Daredevil and been sent to prison.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -109,7 +111,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "wilson-fisk-kingpin": {
     who: `Wilson Fisk is the Kingpin, a ruthless crime boss who became mayor of New York.`,
     story: [
-      `Vincent D'Onofrio's Fisk is revealed as the boss behind the Tracksuit Mafia in _Hawkeye_ (2021), where his adopted "niece" [[maya-lopez-echo|Maya Lopez]] turns on him, and he returns in _Echo_ (2024). In _Daredevil: Born Again_ (2025) he wins the mayor's office and uses it to crush vigilantes. In the season 2 finale (2026) [[benjamin-poindexter-bullseye|Bullseye]] tries to shoot him, and Fisk takes a deal to leave New York.`,
+      `In Netflix's _Daredevil_ (2015–2018) he says that he wants to save Hell's Kitchen, and is taking it over by bribery and murder. He falls in love with [[vanessa-fisk|Vanessa]]. [[matt-murdock-daredevil|Daredevil]] puts him in prison, he gets out by turning the FBI into his private army, and Daredevil stops him again.`,
+      `Vincent D'Onofrio's Fisk is then revealed as the boss behind the Tracksuit Mafia in _Hawkeye_ (2021), where his adopted "niece" [[maya-lopez-echo|Maya Lopez]] turns on him, and he returns in _Echo_ (2024). In _Daredevil: Born Again_ (2025) he wins the mayor's office and uses it to crush vigilantes. In the season 2 finale (2026) [[benjamin-poindexter-bullseye|Bullseye]] tries to shoot him, and Fisk takes a deal to leave New York.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -117,7 +120,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "vanessa-fisk": {
     who: `Vanessa Fisk was Wilson Fisk's wife and his partner in power.`,
     story: [
-      `In _Daredevil: Born Again_ (2025) she runs Fisk's criminal business while he plays mayor. In season 2 (2026) she's hit by a glass shard during [[benjamin-poindexter-bullseye|Bullseye]]'s attack and flatlines at the end of episode 5.`,
+      `In Netflix's _Daredevil_ (2015–2018) she runs an art gallery. She sees what [[wilson-fisk-kingpin|Fisk]] is, and loves him anyway. She survives being poisoned, and leaves the country when he's arrested. She comes back in season 3 to marry him, and orders the murder of the FBI agent who turned against him.`,
+      `In _Daredevil: Born Again_ (2025) she runs Fisk's criminal business while he goes into politics, and it comes out that she hired [[benjamin-poindexter-bullseye|Bullseye]] to kill [[foggy-nelson|Foggy Nelson]]. In season 2 (2026) Bullseye throws a glass ornament at Fisk, Fisk smashes it, and a shard hits her in the head. She dies at the end of episode 5.`,
     ],
     doomsday: `She died before Doomsday.`,
   },
@@ -125,7 +129,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "foggy-nelson": {
     who: `Foggy Nelson was Matt Murdock's best friend and law partner.`,
     story: [
-      `He's Matt's heart and conscience in Netflix's _Daredevil_. In the first episode of _Daredevil: Born Again_ (2025) [[benjamin-poindexter-bullseye|Bullseye]] shoots him dead, which sets Matt's story in motion. Elden Henson plays Foggy again in season 2 (2026).`,
+      `In Netflix's _Daredevil_ (2015–2018) he's the other half of Nelson and Murdock, two friends from law school who take clients who can't pay. Finding out [[matt-murdock-daredevil|Matt]]'s secret nearly ends the friendship, and the firm breaks up in season 2. In season 3 he runs for district attorney to stop [[wilson-fisk-kingpin|Fisk]], and helps put him away.`,
+      `In the first episode of _Daredevil: Born Again_ (2025) [[benjamin-poindexter-bullseye|Bullseye]] shoots him dead, which sets Matt's story in motion. Elden Henson plays Foggy again in season 2 (2026), in a flashback to an early case.`,
     ],
     doomsday: `He died before Doomsday.`,
   },
@@ -133,7 +138,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "karen-page": {
     who: `Karen Page is Matt Murdock's friend and former colleague, an investigator who's been at his side since Netflix's _Daredevil_.`,
     story: [
-      `In _Daredevil: Born Again_ (2025 and 2026) she's grieving [[foggy-nelson|Foggy]] and drawn back into [[matt-murdock-daredevil|Matt]]'s fight against [[wilson-fisk-kingpin|Fisk]].`,
+      `In Netflix's _Daredevil_ (2015–2018) she's framed for a murder, becomes the first client of [[matt-murdock-daredevil|Matt]] and [[foggy-nelson|Foggy]]'s law firm, and stays to work for them. She shoots James Wesley, [[wilson-fisk-kingpin|Fisk]]'s right-hand man, when he threatens her, and tells nobody for years. Later she becomes a reporter. In _The Punisher_ (2017–2019) she's one of the few people [[frank-castle-punisher|Frank Castle]] trusts.`,
+      `In _Daredevil: Born Again_ (2025) she's there when [[benjamin-poindexter-bullseye|Bullseye]] kills Foggy, and moves to San Francisco. By season 2 (2026) she and Matt are together, and in hiding from Mayor Fisk's task force. She nearly kills Bullseye, is arrested at a protest and put on trial, and Matt gets her off by telling the court that he's Daredevil.`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown.`,
   },
@@ -141,7 +147,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "benjamin-poindexter-bullseye": {
     who: `Benjamin Poindexter is Bullseye, an assassin who never misses.`,
     story: [
-      `He first appeared in Netflix's _Daredevil_. In the first episode of _Daredevil: Born Again_ (2025) he kills [[foggy-nelson|Foggy Nelson]]. In season 2 (2026) his attack fatally wounds [[vanessa-fisk|Vanessa Fisk]], and in the finale he targets [[wilson-fisk-kingpin|Fisk]] himself.`,
+      `Season 3 of Netflix's _Daredevil_ (2018) introduces him as Dex, an FBI agent with perfect aim who's only just holding himself together. [[wilson-fisk-kingpin|Fisk]] takes away everything that keeps him steady, dresses him as Daredevil and has him kill people. Dex turns on him when he learns that Fisk had Julie, the woman he was obsessed with, murdered. Fisk breaks his back.`,
+      `In the first episode of _Daredevil: Born Again_ (2025) he kills [[foggy-nelson|Foggy Nelson]], hired by [[vanessa-fisk|Vanessa Fisk]]. In season 2 (2026) he wants to make up for it by killing Fisk, and kills Vanessa by accident. He saves the governor's life, then Daredevil's. In the finale he shoots at Fisk and hits somebody else, and he ends the season working for the CIA.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -149,7 +156,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "jessica-jones": {
     who: `Jessica Jones is a super-strong private investigator with a sharp tongue and a drinking habit.`,
     story: [
-      `Krysten Ritter played her in Netflix's _Jessica Jones_ and _The Defenders_, and brought her into the MCU in _Daredevil: Born Again_ season 2 (2026), alongside her old ally [[matt-murdock-daredevil|Matt Murdock]].`,
+      `In Netflix's _Jessica Jones_ (2015–2019) she's a hard-drinking private detective with super-strength. The first season is about [[kilgrave|Kilgrave]], who once controlled her mind and made her kill [[luke-cage|Luke Cage]]'s wife. She gets close enough to break his neck. Later she finds her mother and loses her again, and has to hand her own sister to the police. She's one of the four heroes of _The Defenders_ (2017).`,
+      `Krysten Ritter plays her again in _Daredevil: Born Again_ season 2 (2026), where she helps [[matt-murdock-daredevil|Matt Murdock]] destroy a shipment of weapons. In the finale she's back with Luke Cage, the father of her daughter, Danielle.`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown.`,
   },

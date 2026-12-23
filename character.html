@@ -4,26 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCU Field Guide · Character</title>
+  <meta name="description" content="Who they are, what they did in each film, their powers, their comics, and where Doomsday leaves them. Full spoilers inside.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCU Field Guide: one character's story">
+  <meta property="og:description" content="Who they are, what they did in each film, their powers, their comics, and where Doomsday leaves them. Full spoilers inside.">
+  <meta property="og:image" content="https://cjames2434.github.io/mcu-field-guide/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-phone.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Characters</a>
-      <a href="watch.html">Movies &amp; Shows</a>
+  <header class="masthead">
+    <a class="skip" href="#main">Skip the menu</a>
+    <a class="logo" href="index.html"><b>MCU</b> <span>Field <br>Guide</span></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="true">Characters</a>
+      <a href="watch.html">Movies &amp; shows</a>
       <a href="doomsday.html">Doomsday</a>
       <a href="multiverse.html">Multiverse</a>
       <a href="timeline.html">Timeline</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="predictions.html">Predictions</a>
       <a href="mastersheet.html">Mastersheet</a>
+      <a href="predictions.html">Predictions</a>
+      <details class="more">
+        <summary><span class="wide">More</span><span class="narrow">Menu</span></summary>
+        <div class="more-list">
+          <a class="narrow" href="index.html" aria-current="true">Characters</a>
+          <a class="narrow" href="watch.html">Movies &amp; shows</a>
+          <a class="narrow" href="doomsday.html">Doomsday</a>
+          <a class="narrow" href="multiverse.html">Multiverse</a>
+          <a class="narrow" href="timeline.html">Timeline</a>
+          <a class="narrow" href="mastersheet.html">Mastersheet</a>
+          <a class="narrow" href="predictions.html">Predictions</a>
+          <a href="stones.html">Infinity Stones<small>Who had each one, film by film</small></a>
+          <a href="teams.html">Teams<small>Every lineup, film by film</small></a>
+          <a href="credits.html">After the credits<small>What each scene set up, and whether it paid off</small></a>
+          <a href="comics.html">The comics<small>Where it all came from, and what to read</small></a>
+          <a href="glossary.html">Glossary<small>Variants, incursions and the rest</small></a>
+          <a href="next.html">What's next<small>Release dates, and what to watch first</small></a>
+          <a href="history.html">Studio history<small>Rights, recasts and the road to Doom</small></a>
+        </div>
+      </details>
     </nav>
+    <a class="find-link" href="search.html" aria-label="Search the whole guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6.5 6.5"/></svg></a>
+    <form class="find" action="search.html" role="search"><input type="search" name="q" placeholder="Search the guide" aria-label="Search the whole guide" title="Press / to search" autocomplete="off"></form>
   </header>
 
-  <main class="char-wrap" id="page"></main>
+  <main id="main">
+  </main>
 
-  <footer class="site-footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+  <footer class="site-footer">
+    <nav aria-label="Every page">
+      <div><h2>The people</h2>
+        <a href="index.html">Characters</a>
+        <a href="teams.html">Teams</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="mastersheet.html">Mastersheet</a>
+      </div>
+      <div><h2>The films and shows</h2>
+        <a href="watch.html">Movies &amp; shows</a>
+        <a href="credits.html">After the credits</a>
+        <a href="comics.html">The comics</a>
+        <a href="next.html">What's next</a>
+      </div>
+      <div><h2>The big story</h2>
+        <a href="doomsday.html">Avengers: Doomsday</a>
+        <a href="multiverse.html">The multiverse</a>
+        <a href="stones.html">The Infinity Stones</a>
+        <a href="predictions.html">Secret Wars predictions</a>
+      </div>
+      <div><h2>Looking things up</h2>
+        <a href="search.html">Search the guide</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="history.html">Studio history</a>
+      </div>
+    </nav>
+    <p id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</p>
+  </footer>
 
   <script src="data/characters.js"></script>
   <script src="data/pictures.js"></script>
@@ -34,14 +95,32 @@
   <script src="data/lore/5-cosmic.js"></script>
   <script src="data/lore/6-wakanda-mystic.js"></script>
   <script src="data/lore/7-street-level.js"></script>
+  <script src="data/lore/8-added-characters.js"></script>
+  <script src="data/lore/9-more-characters.js"></script>
   <script src="data/titles.js"></script>
   <script src="data/deep/1-doom-and-the-rogers.js"></script>
   <script src="data/deep/2-avengers.js"></script>
   <script src="data/deep/3-new-avengers-and-ff.js"></script>
   <script src="data/deep/4-mutants-and-battleworld.js"></script>
+  <script src="data/deep/5-heroes-and-cosmic.js"></script>
+  <script src="data/deep/6-villains-magic-and-streets.js"></script>
+  <script src="data/deep/7-shield-stark-and-soldiers.js"></script>
+  <script src="data/deep/8-asgard-and-the-stars.js"></script>
+  <script src="data/deep/9-wakanda-magic-and-the-street.js"></script>
+  <script src="data/deep/10-spider-worlds-and-the-multiverse.js"></script>
+  <script src="data/credits.js"></script>
+  <script src="data/stones.js"></script>
+  <script src="data/teams.js"></script>
+  <script src="data/history.js"></script>
+  <script src="data/next.js"></script>
   <script src="data/glossary.js"></script>
+  <script src="data/multiverse.js"></script>
+  <script src="data/variants.js"></script>
+  <script src="data/faces.js"></script>
   <script src="assets/common.js"></script>
+  <script src="assets/worlds.js"></script>
   <script src="assets/events.js"></script>
+  <script src="assets/related.js"></script>
   <script src="assets/character.js"></script>
 </body>
 </html>

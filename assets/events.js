@@ -9,13 +9,12 @@
   const M = window.MCU;
   /* ---------- event kinds ---------- */
 
-  // Chart colours were checked with a colour-blindness validator against the panel
-  // background (#151922). "Faked" is a neutral grey on purpose: it's context, not a series.
+  // up: above the line in the timeline's chart.
   const KINDS = [
-    { key: "death", label: "Deaths", one: "Died", many: "deaths", single: "death", color: "#c8343f", up: true },
-    { key: "presumed", label: "Presumed dead", one: "Presumed dead", many: "presumed dead", single: "presumed dead", color: "#cd8d26", up: true },
-    { key: "faked", label: "Faked or survived", one: "Faked or survived", many: "faked or survived", single: "faked or survived", color: "#6b7487", up: true },
-    { key: "return", label: "Returns", one: "Came back", many: "returns", single: "return", color: "#2f8edb", up: false },
+    { key: "death", label: "Deaths", one: "Died", many: "deaths", single: "death", up: true },
+    { key: "presumed", label: "Presumed dead", one: "Presumed dead", many: "presumed dead", single: "presumed dead", up: true },
+    { key: "faked", label: "Faked or survived", one: "Faked or survived", many: "faked or survived", single: "faked or survived", up: true },
+    { key: "return", label: "Returns", one: "Came back", many: "returns", single: "return", up: false },
   ];
   const KIND = Object.fromEntries(KINDS.map((k) => [k.key, k]));
 
@@ -54,7 +53,7 @@
       { year: 2026, kind: "death", src: DD, text: "Seen in flashback: killed when Steve and Peggy's arrival on Earth-828 blew up Doom's experiment." },
     ],
     "doom-s-witches": [
-      { year: 2026, kind: "death", src: DD, text: "One witch, disguised as Mobius, is killed by Thor." },
+      { year: 2026, kind: "death", src: DD, text: "Thor kills one, disguised as Mobius, and Yelena kills another." },
     ],
     "kang-he-who-remains-variants": [
       { year: 2021, kind: "death", src: "Loki (season 1)", text: "He Who Remains is killed by Sylvie." },
@@ -123,6 +122,26 @@
     ],
     "malekith": [
       { year: 2013, kind: "death", src: "Thor: The Dark World", text: "Crushed by his own ship in the final battle." },
+    ],
+    "elektra-natchios": [
+      { year: 2016, kind: "death", src: "Marvel's Daredevil (season 2)", text: "Dies taking a blade meant for Matt Murdock." },
+      { year: 2017, kind: "return", src: "Marvel's The Defenders", text: "Brought back by the Hand. A building later comes down on her, and what happened to her isn't shown." },
+    ],
+    "darren-cross-yellowjacket-m-o-d-o-k": [
+      { year: 2015, kind: "faked", src: "Ant-Man", text: "Shrinks out of sight and is presumed dead, but lands in the Quantum Realm." },
+      { year: 2023, kind: "return", src: "Ant-Man and the Wasp: Quantumania", text: "Turns up alive as M.O.D.O.K., rebuilt by Kang." },
+      { year: 2023, kind: "death", src: "Ant-Man and the Wasp: Quantumania", text: "Dies helping to bring down Kang." },
+    ],
+    "j-a-r-v-i-s": [
+      { year: 2015, kind: "faked", src: "Avengers: Age of Ultron", text: "Seems to be destroyed by Ultron, but has scattered himself across the internet. He then becomes part of Vision." },
+      { year: 2026, kind: "death", src: "VisionQuest", text: "Deletes himself to save Vision and the other A.I.s." },
+    ],
+    "captain-carter-earth-838-peggy": [
+      { year: 2022, kind: "death", src: MOM, text: "The Earth-838 Captain Carter is killed by Wanda with her own shield." },
+      { year: 2024, kind: "death", src: "What If…?", text: "The animated Captain Carter gives her life in the last episode to save her team and the Watcher." },
+    ],
+    "f-r-i-d-a-y": [
+      { year: 2026, kind: "faked", src: "VisionQuest", text: "Ultron throws her out of the Mindspace and seems to delete her, but it turns out he was saving her." },
     ],
   };
 

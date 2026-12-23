@@ -4,49 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCU Field Guide · Glossary</title>
+  <meta name="description" content="Variants, incursions and the rest, in plain words. Full spoilers inside.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCU Field Guide: Glossary">
+  <meta property="og:description" content="Variants, incursions and the rest, in plain words. Full spoilers inside.">
+  <meta property="og:image" content="https://cjames2434.github.io/mcu-field-guide/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-phone.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
-    <nav class="site-nav" aria-label="Main">
+<body class="on-white">
+  <header class="masthead">
+    <a class="skip" href="#main">Skip the menu</a>
+    <a class="logo" href="index.html"><b>MCU</b> <span>Field <br>Guide</span></a>
+    <nav aria-label="Main">
       <a href="index.html">Characters</a>
-      <a href="watch.html">Movies &amp; Shows</a>
+      <a href="watch.html">Movies &amp; shows</a>
       <a href="doomsday.html">Doomsday</a>
       <a href="multiverse.html">Multiverse</a>
       <a href="timeline.html">Timeline</a>
-      <a href="glossary.html" aria-current="page">Glossary</a>
-      <a href="predictions.html">Predictions</a>
       <a href="mastersheet.html">Mastersheet</a>
+      <a href="predictions.html">Predictions</a>
+      <details class="more">
+        <summary><span class="wide">More</span><span class="narrow">Menu</span></summary>
+        <div class="more-list">
+          <a class="narrow" href="index.html">Characters</a>
+          <a class="narrow" href="watch.html">Movies &amp; shows</a>
+          <a class="narrow" href="doomsday.html">Doomsday</a>
+          <a class="narrow" href="multiverse.html">Multiverse</a>
+          <a class="narrow" href="timeline.html">Timeline</a>
+          <a class="narrow" href="mastersheet.html">Mastersheet</a>
+          <a class="narrow" href="predictions.html">Predictions</a>
+          <a href="stones.html">Infinity Stones<small>Who had each one, film by film</small></a>
+          <a href="teams.html">Teams<small>Every lineup, film by film</small></a>
+          <a href="credits.html">After the credits<small>What each scene set up, and whether it paid off</small></a>
+          <a href="comics.html">The comics<small>Where it all came from, and what to read</small></a>
+          <a href="glossary.html" aria-current="page">Glossary<small>Variants, incursions and the rest</small></a>
+          <a href="next.html">What's next<small>Release dates, and what to watch first</small></a>
+          <a href="history.html">Studio history<small>Rights, recasts and the road to Doom</small></a>
+        </div>
+      </details>
     </nav>
+    <a class="find-link" href="search.html" aria-label="Search the whole guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6.5 6.5"/></svg></a>
+    <form class="find" action="search.html" role="search"><input type="search" name="q" placeholder="Search the guide" aria-label="Search the whole guide" title="Press / to search" autocomplete="off"></form>
   </header>
 
-  <main class="page-wrap">
-    <section class="hero">
-      <p class="eyebrow">Reference</p>
+  <main id="main">
+    <section class="gloss-cover">
+      <p class="caption">Full spoilers, Avengers: Doomsday included</p>
       <h1>Glossary</h1>
-      <p class="lede">The words the MCU throws around, explained: variants and incursions, the TVA and the Blip, vibranium and the World Heart. Each entry says where the idea first shows up, who it involves and what it means for Doomsday. Underlined terms elsewhere on the site link back here.</p>
-      <div class="spoiler-note">⚠ Full spoilers, up to and including Avengers: Doomsday</div>
+      <div class="gloss-top">
+        <p class="lede">The words the MCU throws around, explained: variants and incursions, the TVA and the Blip, vibranium and the World Heart. Each entry says where the idea first shows up, who it involves and what it means for <i>Doomsday</i>. Words underlined with dots elsewhere in the guide lead here.</p>
+        <label class="search-box"><span class="unseen">Search the glossary</span>
+          <input type="search" id="g-q" placeholder="Search terms and definitions" autocomplete="off">
+        </label>
+      </div>
+      <div class="tabs" id="g-cats" role="group" aria-label="Kinds of term"></div>
+      <p id="g-count" aria-live="polite"></p>
     </section>
 
-    <section class="g-tools" aria-label="Find a term">
-      <label class="g-search"><span class="sr-only">Search the glossary</span>
-        <input type="search" id="g-q" placeholder="Search terms and definitions" autocomplete="off">
-      </label>
-      <div class="g-cats" id="g-cats" role="group" aria-label="Category"></div>
-      <nav class="g-az" id="g-az" aria-label="Jump to letter"></nav>
-      <p class="g-count" id="g-count" aria-live="polite"></p>
-    </section>
-
-    <div class="g-list" id="g-list"></div>
+    <nav class="gloss-az" id="g-az" aria-label="Jump to a letter"></nav>
+    <div class="gloss-list" id="g-list"></div>
   </main>
 
-  <footer class="site-footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+  <footer class="site-footer">
+    <nav aria-label="Every page">
+      <div><h2>The people</h2>
+        <a href="index.html">Characters</a>
+        <a href="teams.html">Teams</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="mastersheet.html">Mastersheet</a>
+      </div>
+      <div><h2>The films and shows</h2>
+        <a href="watch.html">Movies &amp; shows</a>
+        <a href="credits.html">After the credits</a>
+        <a href="comics.html">The comics</a>
+        <a href="next.html">What's next</a>
+      </div>
+      <div><h2>The big story</h2>
+        <a href="doomsday.html">Avengers: Doomsday</a>
+        <a href="multiverse.html">The multiverse</a>
+        <a href="stones.html">The Infinity Stones</a>
+        <a href="predictions.html">Secret Wars predictions</a>
+      </div>
+      <div><h2>Looking things up</h2>
+        <a href="search.html">Search the guide</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="history.html">Studio history</a>
+      </div>
+    </nav>
+    <p id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</p>
+  </footer>
 
   <script src="data/characters.js"></script>
   <script src="data/pictures.js"></script>
   <script src="data/titles.js"></script>
   <script src="data/glossary.js"></script>
+  <script src="data/faces.js"></script>
   <script src="assets/common.js"></script>
   <script src="assets/glossary.js"></script>
 </body>

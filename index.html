@@ -4,86 +4,132 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCU Field Guide · Characters</title>
+  <meta name="description" content="Who's who in the MCU after Avengers: Doomsday. Look people up by team, universe or status. Full spoilers inside.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCU Field Guide">
+  <meta property="og:description" content="Who's who in the MCU after Avengers: Doomsday. Look people up by team, universe or status. Full spoilers inside.">
+  <meta property="og:image" content="https://cjames2434.github.io/mcu-field-guide/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-phone.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
-    <nav class="site-nav" aria-label="Main">
+  <header class="masthead">
+    <a class="skip" href="#main">Skip the menu</a>
+    <a class="logo" href="index.html"><b>MCU</b> <span>Field <br>Guide</span></a>
+    <nav aria-label="Main">
       <a href="index.html" aria-current="page">Characters</a>
-      <a href="watch.html">Movies &amp; Shows</a>
+      <a href="watch.html">Movies &amp; shows</a>
       <a href="doomsday.html">Doomsday</a>
       <a href="multiverse.html">Multiverse</a>
       <a href="timeline.html">Timeline</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="predictions.html">Predictions</a>
       <a href="mastersheet.html">Mastersheet</a>
+      <a href="predictions.html">Predictions</a>
+      <details class="more">
+        <summary><span class="wide">More</span><span class="narrow">Menu</span></summary>
+        <div class="more-list">
+          <a class="narrow" href="index.html" aria-current="page">Characters</a>
+          <a class="narrow" href="watch.html">Movies &amp; shows</a>
+          <a class="narrow" href="doomsday.html">Doomsday</a>
+          <a class="narrow" href="multiverse.html">Multiverse</a>
+          <a class="narrow" href="timeline.html">Timeline</a>
+          <a class="narrow" href="mastersheet.html">Mastersheet</a>
+          <a class="narrow" href="predictions.html">Predictions</a>
+          <a href="stones.html">Infinity Stones<small>Who had each one, film by film</small></a>
+          <a href="teams.html">Teams<small>Every lineup, film by film</small></a>
+          <a href="credits.html">After the credits<small>What each scene set up, and whether it paid off</small></a>
+          <a href="comics.html">The comics<small>Where it all came from, and what to read</small></a>
+          <a href="glossary.html">Glossary<small>Variants, incursions and the rest</small></a>
+          <a href="next.html">What's next<small>Release dates, and what to watch first</small></a>
+          <a href="history.html">Studio history<small>Rights, recasts and the road to Doom</small></a>
+        </div>
+      </details>
     </nav>
+    <a class="find-link" href="search.html" aria-label="Search the whole guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6.5 6.5"/></svg></a>
+    <form class="find" action="search.html" role="search"><input type="search" name="q" placeholder="Search the guide" aria-label="Search the whole guide" title="Press / to search" autocomplete="off"></form>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">Who's who after Avengers: Doomsday</p>
-      <h1>Every character, one place</h1>
-      <p class="lede" id="lede">Search the roster, then narrow it down by team, universe, who's alive, who Doom has, and who might come back for Secret Wars.</p>
-      <div class="spoiler-note">⚠ Full spoilers for Avengers: Doomsday (December 2026)</div>
-      <nav class="page-nav" aria-label="Explore the guide">
-        <a href="watch.html">Watch order</a>
-        <a href="doomsday.html">Doomsday recap</a>
-        <a href="multiverse.html">Multiverse map</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="predictions.html">Secret Wars predictions</a>
-      </nav>
-      <div class="stats" id="stats"></div>
+  <main id="main">
+    <section class="cover home-cover">
+      <div class="cover-text">
+        <p class="caption">Full spoilers for Avengers: Doomsday</p>
+        <div>
+          <h1 style="--len:4.5">Who's who <br>after <br>Doomsday</h1>
+          <p class="lede"><span id="total">266</span> characters, who plays them, and whether they made it out.</p>
+        </div>
+      </div>
+      <nav class="panels in-3" id="panels" aria-label="Start here"></nav>
     </section>
 
-    <section class="browser">
-      <aside class="filters" id="filters" aria-label="Filters">
-        <div class="filters-head">
-          <h2>Filters</h2>
-          <button type="button" class="link-btn" id="clear-all" hidden>Clear all</button>
-        </div>
+    <section class="finder" id="finder">
+      <div class="finder-top">
+        <label class="search-box"><span>Find someone</span><input id="search" data-slash type="search" placeholder="A character, an actor, a team or a film" autocomplete="off"></label>
+        <button type="button" class="btn finder-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="false">Filter</button>
+        <label class="sort"><span>Sort by</span>
+          <select id="sort">
+            <option value="featured">Doomsday first</option>
+            <option value="name">Name</option>
+            <option value="first-asc">Oldest on screen</option>
+            <option value="first-desc">Newest on screen</option>
+            <option value="status">Status</option>
+          </select>
+        </label>
+      </div>
+      <div class="filters" id="filters">
+        <div class="filters-head"><h2>Filter</h2><button type="button" class="link" id="filters-clear">Clear all</button></div>
         <div id="facets"></div>
-      </aside>
-      <div class="scrim" id="scrim" hidden></div>
-
-      <div class="results">
-        <div class="toolbar">
-          <button type="button" class="filters-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="false">☰ Filters</button>
-          <label class="search">
-            <span class="visually-hidden">Search characters</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="search" type="search" placeholder="Search names, actors, teams or films…" autocomplete="off">
-            <kbd aria-hidden="true">/</kbd>
-          </label>
-          <label>
-            <span class="visually-hidden">Sort by</span>
-            <select class="select" id="sort">
-              <option value="featured">Sort: Doomsday focus</option>
-              <option value="name">Sort: Name A–Z</option>
-              <option value="first-asc">Sort: First on screen (oldest)</option>
-              <option value="first-desc">Sort: First on screen (newest)</option>
-              <option value="status">Sort: Status</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="result-line" id="result-line" aria-live="polite"></div>
-
-        <div class="grid" id="grid"></div>
-
-        <div class="empty" id="empty" hidden>
-          <b>No characters match</b>
-          Try a different search, or <button type="button" class="link-btn" id="empty-clear">clear all filters</button>.
-        </div>
+        <button type="button" class="btn filters-done" id="filters-done">Show them</button>
+      </div>
+      <p class="key" id="key"></p>
+      <div class="result-line" id="result-line" aria-live="polite"></div>
+      <ul class="wall" id="grid"></ul>
+      <div class="empty" id="empty" hidden>
+        <b>Nobody fits that</b>
+        Try another search, <button type="button" class="link" id="empty-clear">clear the filters</button>, or <a id="empty-search" href="search.html">search the whole guide</a>.
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+  <footer class="site-footer">
+    <nav aria-label="Every page">
+      <div><h2>The people</h2>
+        <a href="index.html">Characters</a>
+        <a href="teams.html">Teams</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="mastersheet.html">Mastersheet</a>
+      </div>
+      <div><h2>The films and shows</h2>
+        <a href="watch.html">Movies &amp; shows</a>
+        <a href="credits.html">After the credits</a>
+        <a href="comics.html">The comics</a>
+        <a href="next.html">What's next</a>
+      </div>
+      <div><h2>The big story</h2>
+        <a href="doomsday.html">Avengers: Doomsday</a>
+        <a href="multiverse.html">The multiverse</a>
+        <a href="stones.html">The Infinity Stones</a>
+        <a href="predictions.html">Secret Wars predictions</a>
+      </div>
+      <div><h2>Looking things up</h2>
+        <a href="search.html">Search the guide</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="history.html">Studio history</a>
+      </div>
+    </nav>
+    <p id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</p>
+  </footer>
 
   <script src="data/characters.js"></script>
+  <script src="data/multiverse.js"></script>
+  <script src="data/variants.js"></script>
+  <script src="data/faces.js"></script>
   <script src="assets/common.js"></script>
+  <script src="assets/worlds.js"></script>
   <script src="assets/home.js"></script>
 </body>
 </html>

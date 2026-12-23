@@ -52,7 +52,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "eric-brooks-blade-mcu": {
     who: `Eric Brooks is Blade, the half-vampire vampire hunter, in his MCU version, played by Mahershala Ali.`,
     story: [
-      `So far he's only been heard, never seen: his voice speaks to [[dane-whitman-black-knight|Dane Whitman]] in _Eternals_' post-credits scene (2021). His solo film hasn't arrived yet. (Wesley Snipes' older Blade appears with the [[void-survivors-elektra-blade-x-23|Void survivors]].)`,
+      `So far he's only been heard, never seen: his voice speaks to [[dane-whitman-black-knight|Dane Whitman]] in _Eternals_' post-credits scene (2021). A solo film was announced in 2019 and went through several directors and scripts. Marvel took it off the release calendar in 2024, and by July 2026 Ali had moved on from the role. (Wesley Snipes' older Blade appears with the [[void-survivors-elektra-blade-x-23|Void survivors]].)`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -198,6 +198,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Christine Palmer is an emergency surgeon and Stephen Strange's former girlfriend.`,
     story: [
       `In _Doctor Strange_ (2016) she patches him up and keeps him human. In _Multiverse of Madness_ (2022) she's marrying someone else, while an Earth-838 version of her helps [[stephen-strange-doctor-strange|Strange]] across the multiverse.`,
+      `In an episode of _What If…?_ (2021) she's the one who dies in the car crash, and that world's Strange destroys his universe trying to get her back.`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown.`,
   },
@@ -215,7 +216,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     story: [
       `She appears in the mid-credits scene of _Doctor Strange in the Multiverse of Madness_ (2022), telling [[stephen-strange-doctor-strange|Strange]] he has caused an incursion and must come with her to help fix it.`,
     ],
-    doomsday: `She isn't in the film. Her warning about incursions, worlds colliding, is exactly what Doomsday is built on, but her own fate isn't shown.`,
+    doomsday: `She isn't in the film. Her warning about incursions, worlds colliding, is exactly what Doomsday is built on. Her home, the Dark Dimension, is outside the universes that collide, and where she was at the end isn't shown.`,
   },
 
   "jack-russell-werewolf-by-night": {

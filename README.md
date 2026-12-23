@@ -7,45 +7,78 @@ No server or install needed: double-click `index.html` to open it in your browse
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page: searchable, filterable grid of every character |
-| `character.html` | One page per character, opened as `character.html?id=<id>`. 55 key characters also get an "In depth" section |
-| `watch.html` | Movies & Shows: every title in release or story order, watch paths, and "follow one character" (`watch.html?who=<id>`) |
-| `title.html` | One page per movie or show, opened as `title.html?id=<id>`: story, why it matters, cast |
+| `index.html` | Home page: every character, with search and filters |
+| `character.html` | One page per character, opened as `character.html?id=<id>` |
+| `watch.html` | Movies & shows: every title in release or story order, watch paths, and "follow one character" (`watch.html?who=<id>`) |
+| `title.html` | One page per movie or show, opened as `title.html?id=<id>`: story, why it matters, credits scenes, comic sources, cast |
 | `doomsday.html` | The plot of *Avengers: Doomsday*, Battleworld, and who ended up where |
-| `multiverse.html` | The multiverse before Doom, how its last worlds ended, and a diagram of Battleworld |
-| `timeline.html` | Deaths and returns by year, with a chart. `timeline.html?who=<id>` shows one character |
-| `glossary.html` | 92 MCU terms explained, searchable. `glossary.html#<id>` opens one entry |
-| `predictions.html` | Secret Wars predictions to make and compare with friends |
+| `multiverse.html` | The multiverse before Doom, who's from each world, every variant, how the last worlds ended, and a diagram of Battleworld. `multiverse.html?place=<id>` opens one world, `multiverse.html?q=<name>#versions` one person's versions |
+| `timeline.html` | Deaths and returns by year, charted in faces. `timeline.html?who=<id>` shows one character |
 | `mastersheet.html` | The original spreadsheet, every row and column, as plain tables |
-| `assets/` | Styles and scripts |
+| `predictions.html` | Secret Wars predictions to make and compare with friends |
+| `stones.html` | The Infinity Stones: where each one was and who had it, film by film |
+| `teams.html` | Every lineup of the Avengers, Guardians, X-Men and other teams, film by film |
+| `credits.html` | Every mid- and post-credits scene, what it set up, and whether it paid off. `credits.html#<title-id>` jumps to one title |
+| `comics.html` | The comics each film and show came from, and a reading list for *Avengers: Secret Wars* |
+| `glossary.html` | MCU terms explained, searchable. `glossary.html#<id>` opens one entry |
+| `next.html` | What's next: a release calendar, and what to watch before each one |
+| `history.html` | Marvel Studios' own story: film rights, recasts, Kang, box office |
+| `search.html` | One search over everything above. `search.html?q=<words>` opens it with results |
+| `assets/` | Styles (`style.css`) and scripts. `assets/worlds.js` works out who is from where, for every page and tool that asks |
+| `assets/fonts/` | The typeface, Archivo, and its licence (free to use and to share) |
 | `data/marvel-characters.json` | The character data (source of truth) |
 | `data/characters.js` | The same data wrapped so browsers can load it from disk |
-| `data/lore/*.js` | The written lore on each character page, in 7 files |
-| `data/doomsday-plot.js` | The written story on the Doomsday page |
+| `data/lore/*.js` | The written lore on each character page |
 | `data/deep/*.js` | The "In depth" sections on character pages: key moments, relationships, powers, comics, open questions |
-| `data/titles.js` | Every movie and show: release date, phase, story order, and who's in it |
-| `data/title-text/*.js` | The written summary of each movie and show, in 3 files |
-| `data/multiverse.js` | The worlds, places and Battleworld locations on the map page |
-| `data/glossary.js` | The glossary entries. Terms listed under `link` are underlined wherever they appear in the lore |
+| `data/titles.js` | Every movie and show: release date, phase, and what it's called in the character data |
+| `data/title-text/*.js` | The written summary of each movie and show |
+| `data/doomsday-plot.js` | The written story on the Doomsday page |
+| `data/multiverse.js` | The worlds, places and Battleworld locations on the map page, and the names in the home page's Universe filter |
+| `data/variants.js` | Which world everyone is from, and every other version of them |
 | `data/predictions.js` | The prediction questions, and the place to fill in the answers after Secret Wars |
+| `data/stones.js` | What happened to each Infinity Stone |
+| `data/teams.js` | Who was on each team, and when |
+| `data/credits.js` | The credits scenes, and what each one is marked as (paid off, still waiting and so on) |
+| `data/comics.js` | The comic sources for each title, and the Secret Wars reading list |
+| `data/glossary.js` | The glossary entries. Terms listed under `link` are underlined wherever they appear in the lore |
+| `data/next.js` | The release calendar |
+| `data/history.js` | Studio events, film rights, recasts and box office |
 | `data/Marvel characters after Doomsday.xlsx` | A copy of the original spreadsheet (the Mastersheet's source) |
 | `data/mastersheet.js` | The spreadsheet converted for the Mastersheet page |
-| `tools/update-mastersheet.py` | Rebuilds `data/mastersheet.js` from the spreadsheet |
 | `data/pictures.js` | What kind each picture is, and where it came from (shown under it on character pages) |
+| `data/faces.js` | Where the face is in each picture, so that no crop cuts it off |
 | `images/` | One picture per character id (see `images/README.txt` and `images/CREDITS.txt`) |
+| `tools/update-menu.py` | Writes the menu, the list of pages at the bottom, the tab icon and the link preview into every page |
+| `tools/update-mastersheet.py` | Rebuilds `data/mastersheet.js` from the spreadsheet |
+| `tools/set-worlds.js` | Copies everyone's home world from `data/variants.js` into the character data |
+| `tools/check-site.js` | Checks that every id, world and link in the guide points at something real |
 
 ## Pictures
 
-208 of the 210 characters have a picture. 56 of them (Doom, the Fantastic Four, Namor and others)
-were saved by hand; the rest were downloaded from Wikipedia and Wikimedia Commons.
-A film or TV still was used wherever one existed; otherwise comic art, or a photo of the actor
-when the comic version is a different person or doesn't exist. `images/CREDITS.txt` lists
-each source. The stills and comic art belong to Marvel / Disney, so keep the site private.
+56 of the pictures (Doom, the Fantastic Four, Namor and others) were saved by hand; the rest were
+downloaded from Wikipedia and Wikimedia Commons. A film or TV still (or a poster) was used wherever
+one existed; otherwise comic art, or a photo of the actor when the comic version is a different
+person or doesn't exist. `images/CREDITS.txt` lists each source. The stills, posters and comic art
+belong to Marvel and the studios. Actor photos are freely licensed, and must keep their credit:
+the photographer (`by`) and the `licence` are in `data/pictures.js` and show on the character's page.
 
 To use your own picture, save it in `images/` named after the character's id, e.g. `images/steve-rogers.jpg`,
-and delete that character's line from `data/pictures.js`.
+and delete that character's line from `data/pictures.js`. Then change their line in `data/faces.js`: three
+numbers that say where the face is (the comment at the top explains them). If you'd rather not work them out,
+delete the line, and the picture fills its frame without zooming in on the face.
 `.jpg`, `.png`, `.webp` and `.jpeg` all work. `images/README.txt` lists every id.
-Until a picture is there, the site shows a styled placeholder with the character's initials.
+Until a picture is there, the site shows a gray box with the character's initials.
+
+## The look
+
+The idea is a stack of comics. Every page opens on a cover: one flat color, big condensed lettering, a yellow
+caption box, and people in slanted panels. Inside it's plain black on white. Color means alive: people who
+died are in black and white, and the ones in Doom's vault are green.
+
+`assets/style.css` starts with the colors and fonts, then has the parts every page shares, then one part for
+each page. The pictures in `images/` are never changed; the black and white and the green are put on by the
+styles. `assets/preview.jpg`, `assets/icon.png` and `assets/icon-phone.png` are the picture for shared links and
+the icons for browser tabs and phone home screens.
 
 ## Editing the data
 
@@ -56,6 +89,56 @@ from this folder to rebuild it:
 ```powershell
 $j = Get-Content "data\marvel-characters.json" -Raw -Encoding UTF8; Set-Content "data\characters.js" -Encoding UTF8 -Value ("window.MCU_DATA = " + $j + ";")
 ```
+
+After editing any data file, run this to catch a mistyped id or a link that goes nowhere
+(it needs [Node.js](https://nodejs.org)). It changes nothing:
+
+```powershell
+node tools/check-site.js
+```
+
+### Worlds and variants
+
+`data/variants.js` says who is from which world, and the comments at the top explain how. Under `homes`,
+each character page gets its world; anyone who isn't there is from Earth-616. Under `people`, everyone with
+more than one version gets a list of them, with or without a page of their own. Character pages, the
+multiverse page, the Universe filter, the Doomsday page's counts and search all read it.
+
+So a new variant takes one line, under the person's name in `people`:
+
+```js
+{ as: "Party Thor", w: "what-if:party-thor", by: "Chris Hemsworth", note: `Grew up without a brother.` },
+```
+
+`w` is a world from `data/multiverse.js`; for a new world, add it there first. The `universe` line in the
+character data is made from `homes`, so don't edit it by hand. After changing `homes`, run:
+
+```powershell
+node tools/set-worlds.js
+```
+
+### The menu and link previews
+
+Every page carries its own copy of the menu, and of the title and line that chat apps show when
+somebody sends a link (with `assets/preview.jpg` as the picture). To add, rename or reorder a page,
+edit the lists at the top of `tools/update-menu.py`, then run it. If the site ever moves to another
+address, change `SITE_URL` there too:
+
+```powershell
+python tools\update-menu.py
+```
+
+### What's next
+
+Release dates move. After changing anything in `data/next.js`, set `checked` at the top to the day you
+checked. Sixty days after that, the page starts telling visitors the dates may be out of date.
+Something whose date has passed moves to "Should be out by now" on its own; when it's really out, take it
+out of `data/next.js` and add it to `data/titles.js`, with a summary in `data/title-text/`.
+
+### Search
+
+New characters, titles, terms, teams and so on turn up in search on their own. Pages don't: add a new one
+to `PAGES` near the top of `assets/search.js`, along with other names people might type for it.
 
 ### The Mastersheet
 
@@ -81,13 +164,13 @@ have shared links: add new ones only at the end of a list, or old links will rea
 
 ### What updates on its own
 
-The Doomsday page's groups and counts, and most of the timeline, are worked out from the data,
-so they follow your edits. These parts are written by hand and won't change on their own:
-the story text in `data/doomsday-plot.js`; the timeline entries for about 20 characters
-with tangled histories (faked deaths, comebacks, several versions), listed under `EXPLICIT`
+The Doomsday page's groups and counts, who's from each world on the multiverse page, and most of the
+timeline are worked out from the data, so they follow your edits. These parts are written by hand and won't
+change on their own:
+the story text in `data/doomsday-plot.js`; the Stones, teams, credits, comics, history and calendar pages;
+the timeline entries for about 20 characters with tangled histories (faked deaths, comebacks, several versions), listed under `EXPLICIT`
 near the top of `assets/events.js`; the title summaries, in-depth sections and glossary; and
-who stands where on the multiverse map (`data/multiverse.js`), except Earth-616's list and
-Doom's vault, which are worked out from the data.
+who stands where on Battleworld (`data/multiverse.js`), except Doom's vault, which is worked out from the data.
 
 ---
 A fan-made study guide. Not affiliated with Marvel or Disney.

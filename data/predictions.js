@@ -2,6 +2,8 @@
    Share links store picks by position, so once this is published NEVER reorder, remove or insert
    questions, options or characters. Only add new ones at the end of a list (and bump nothing else).
    `context` lines are facts from the guide's data, to help people choose; the options are guesses.
+   `who` gives a picture to the options that are people: character ids, in the order of the options.
+   The first question is the page's cover, so all of its options but the last need one.
    After Avengers: Secret Wars comes out, fill in `results`:
      results.answers: { questionId: optionIndex }      (0-based index into that question's options)
      results.calls:   { characterId: 1 | 2 | 3 }        (1 = survives, 2 = dies, 3 = not in it)
@@ -17,6 +19,7 @@ window.MCU_PREDICTIONS = {
       q: "Who finally beats Doom?",
       context: `[[steve-rogers|Steve]] seems to remember the old reality, and the [[tony-stark-variant-stark-solutions|Stark Solutions Tony]] arrived from outside it. In the comics' _Secret Wars_ (2015), it's Reed Richards who faces Doom at the end.`,
       options: ["Steve Rogers", "The Stark Solutions Tony", "Reed Richards", "Franklin Richards", "Wanda Maximoff", "It takes everyone together"],
+      who: ["steve-rogers", "tony-stark-variant-stark-solutions", "reed-richards-mister-fantastic", "franklin-richards", "wanda-maximoff-scarlet-witch", null],
     },
     {
       id: "multiverse",
@@ -29,11 +32,12 @@ window.MCU_PREDICTIONS = {
       q: "Who puts reality back together?",
       context: `The World Heart, torn from [[loki-2012-variant-god-of-stories|Loki]], powers Battleworld with [[james-rogers|James Rogers]] inside it. [[franklin-richards|Franklin]] is frozen in Doom's vault.`,
       options: ["Franklin Richards", "Reed and the Richards family", "Loki, the God of Stories", "James Rogers, through the World Heart", "Doom himself", "Someone else"],
+      who: ["franklin-richards", "reed-richards-mister-fantastic", "loki-2012-variant-god-of-stories", "james-rogers", "victor-von-doom-doctor-doom", null],
     },
     {
       id: "doom-fate",
       q: "What happens to Doom?",
-      context: `He's a Tony Stark variant who lost his wife and son, and blames Steve for it.`,
+      context: `He lost his wife and son, and blames Steve for it. Under the mask is Tony Stark's face.`,
       options: ["He dies", "He's beaten and locked away or exiled", "He's redeemed, or makes peace", "He gets away to come back later", "He becomes something else entirely"],
     },
     {
@@ -57,7 +61,7 @@ window.MCU_PREDICTIONS = {
     {
       id: "stark-tony",
       q: "Who is the Stark Solutions Tony?",
-      context: `A long-haired Tony who crash-lands on Battleworld in an escape pod, free of Doom's control. Doom says he has killed many Tony variants.`,
+      context: `A long-haired Tony who crash-lands on Battleworld in an escape pod, free of Doom's control. Doom, who has the same face, says he has buried "thousands of Starks."`,
       options: ["A Tony from a world Doom destroyed", "A Tony who never became Iron Man", "A Tony who has fought Doom before", "Something nobody's guessed"],
     },
     {
@@ -71,12 +75,14 @@ window.MCU_PREDICTIONS = {
       q: "Who's the first hero freed from Doom's vault?",
       context: `Everyone in the vault is alive. [[wanda-maximoff-scarlet-witch|Wanda]] is at its center.`,
       options: ["Wanda Maximoff", "Peter Parker (Tom Holland)", "Sam Wilson", "Carol Danvers", "Doctor Strange", "Bruce Banner", "Someone else"],
+      who: ["wanda-maximoff-scarlet-witch", "peter-parker-spider-man-tom-holland", "sam-wilson-captain-america", "carol-danvers-captain-marvel", "stephen-strange-doctor-strange", "bruce-banner-hulk", null],
     },
     {
       id: "red-hulks",
       q: "Who leads the Red Hulk army?",
       context: `In the post-credits scene a mohawked Red Hulk rides a dinosaur widely identified as [[devil-dinosaur|Devil Dinosaur]]. In the comics' Battleworld, a Hulk called the Red King rules a land of Hulks.`,
       options: ["Thaddeus Ross", "A Bruce Banner variant", "A Hulk we've never met", "Someone else"],
+      who: ["thaddeus-thunderbolt-ross-red-hulk", "bruce-banner-hulk", null, null],
     },
     {
       id: "x-men",

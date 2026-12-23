@@ -5,6 +5,7 @@
   const M = window.MCU;
   const CATS = window.MCU_GLOSSARY_CATS || {};
   const esc = M.esc;
+  const $ = (id) => document.getElementById(id);
 
   // Alphabetize by the headword without a leading "The".
   const sortKey = (g) => g.term.replace(/^the\s+/i, "").toLowerCase();
@@ -22,132 +23,99 @@
 
   const titleLink = (id) => {
     const t = M.titleById.get(id);
-    return t ? `<a href="title.html?id=${encodeURIComponent(id)}">${esc(t.title)}</a> <small>${esc(M.titleYear(t))}</small>` : "";
+    return t ? `<a href="title.html?id=${encodeURIComponent(id)}">${esc(t.title)}</a> <span class="year">${esc(M.titleYear(t))}</span>` : "";
   };
+
+  /* ---------- the entries ---------- */
+
+  const line = (label, items) => (items.length ? `<div><dt>${label}</dt> <dd>${items.join(", ")}</dd></div>` : "");
 
   function entryHTML(g) {
     const people = (g.chars || []).map((id) => M.byId.get(id)).filter(Boolean);
-    const seen = (g.seen || []).filter((id) => id !== g.first);
-    return `<article class="g-entry" id="${esc(g.id)}" data-cat="${esc(g.cat)}" tabindex="-1">
-      <header class="g-head">
-        <h3><a href="#${esc(g.id)}" class="g-anchor">${esc(g.term)}</a></h3>
-        <span class="g-cat">${esc(CATS[g.cat] || g.cat)}</span>
-      </header>
-      ${g.aka && g.aka.length ? `<p class="g-aka">Also: ${g.aka.map(esc).join(" · ")}</p>` : ""}
-      <div class="g-def">${g.def.map((p) => `<p>${M.rich(p)}</p>`).join("")}</div>
-      ${g.dd ? `<div class="g-box g-dd"><b>In Doomsday</b><p>${M.rich(g.dd)}</p></div>` : ""}
-      ${g.comics ? `<div class="g-box g-comics"><b>In the comics</b><p>${M.rich(g.comics)}</p></div>` : ""}
-      <dl class="g-meta">
-        ${g.first ? `<div><dt>First in</dt><dd>${titleLink(g.first)}</dd></div>` : ""}
-        ${seen.length ? `<div><dt>${g.first ? "Also in" : "Seen in"}</dt><dd>${seen.map(titleLink).join(", ")}</dd></div>` : ""}
-        ${g.see && g.see.length ? `<div><dt>See also</dt><dd class="g-see">${g.see.map((id) => {
-          const x = M.glossById.get(id);
-          return x ? `<a href="#${esc(id)}">${esc(x.term)}</a>` : "";
-        }).join("")}</dd></div>` : ""}
+    const seen = (g.seen || []).filter((id) => id !== g.first).map(titleLink).filter(Boolean);
+    const see = (g.see || []).map((id) => M.glossById.get(id)).filter(Boolean).map((x) => `<a href="#${esc(x.id)}">${esc(x.term)}</a>`);
+    return `<article class="entry" id="${esc(g.id)}" data-cat="${esc(g.cat)}" tabindex="-1">
+      <h3><a href="#${esc(g.id)}">${esc(g.term)}</a></h3>
+      <p class="soft">${esc(CATS[g.cat] || g.cat)}${g.aka && g.aka.length ? `. Also: ${g.aka.map(esc).join(", ")}` : ""}</p>
+      ${g.def.map((p) => `<p>${M.rich(p)}</p>`).join("")}
+      ${g.dd ? `<p><strong>In Doomsday:</strong> ${M.rich(g.dd)}</p>` : ""}
+      ${g.comics ? `<p><strong>In the comics:</strong> ${M.rich(g.comics)}</p>` : ""}
+      <dl>
+        ${line("First in", g.first ? [titleLink(g.first)] : [])}
+        ${line(g.first ? "Also in" : "Seen in", seen)}
+        ${line("See also", see)}
+        ${line("In the guide", (g.pages || []).map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`))}
       </dl>
-      ${people.length ? `<div class="cast-faces g-people">${people.map((c) => M.faceHTML(c)).join("")}</div>` : ""}
+      ${people.length ? M.tilesHTML(people) : ""}
     </article>`;
   }
 
-  /* ---------- render ---------- */
-
-  const list = document.getElementById("g-list");
-  const letters = [];
-  let html = "";
-  entries.forEach((g) => {
-    const L = letterOf(g);
-    if (!letters.includes(L)) {
-      if (letters.length) html += `</div></section>`;
-      letters.push(L);
-      html += `<section class="g-letter" id="letter-${L}" data-letter="${L}"><h2 class="g-L">${L}</h2><div class="g-entries">`;
-    }
-    html += entryHTML(g);
-  });
-  if (letters.length) html += `</div></section>`;
-  list.innerHTML = html;
+  const list = $("g-list");
+  const letters = [...new Set(entries.map(letterOf))];
+  list.innerHTML = letters.map((L) => `<section class="gloss-letter" id="letter-${L}" data-letter="${L}"><h2>${L}</h2>
+      <div>${entries.filter((g) => letterOf(g) === L).map(entryHTML).join("")}</div></section>`).join("");
 
   // Link other terms inside each definition (never an entry to itself).
-  list.querySelectorAll(".g-entry").forEach((el) => {
+  list.querySelectorAll(".entry").forEach((el) => {
     const used = new Set([el.id]);
-    el.querySelectorAll(".g-def p, .g-box p").forEach((p) => M.glossify(p, used));
+    el.querySelectorAll(":scope > p:not(.soft)").forEach((p) => M.glossify(p, used));
   });
-  M.observePortraits(list, (el) => (M.byId.get(el.dataset.imgId) || {}).character || "");
+  M.observePortraits(list);
 
   /* ---------- filters ---------- */
 
-  const q = document.getElementById("g-q");
-  const catBox = document.getElementById("g-cats");
-  const az = document.getElementById("g-az");
-  const count = document.getElementById("g-count");
+  const q = $("g-q");
   let cat = "";
-
-  const catCounts = {};
-  entries.forEach((g) => { catCounts[g.cat] = (catCounts[g.cat] || 0) + 1; });
-  catBox.innerHTML = [["", "All", entries.length]].concat(Object.keys(CATS).map((k) => [k, CATS[k], catCounts[k] || 0]))
-    .map(([k, name, n]) => `<button type="button" class="chip" data-cat="${esc(k)}" aria-pressed="${k === cat}">${esc(name)} <span class="n">${n}</span></button>`).join("");
+  $("g-cats").innerHTML = [["", "All", entries.length]].concat(Object.keys(CATS).map((k) => [k, CATS[k], entries.filter((g) => g.cat === k).length]))
+    .map(([k, name, n]) => `<button type="button" data-cat="${esc(k)}">${esc(name)}<small>${n}</small></button>`).join("");
 
   function apply() {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
-    list.querySelectorAll(".g-entry").forEach((el) => {
+    $("g-cats").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+    list.querySelectorAll(".entry").forEach((el) => {
       const hay = haystack.get(el.id);
       const ok = (!cat || el.dataset.cat === cat) && words.every((w) => hay.includes(w));
       el.hidden = !ok;
       if (ok) shown += 1;
     });
     const live = new Set();
-    list.querySelectorAll(".g-letter").forEach((sec) => {
-      const any = !!sec.querySelector(".g-entry:not([hidden])");
+    list.querySelectorAll(".gloss-letter").forEach((sec) => {
+      const any = !!sec.querySelector(".entry:not([hidden])");
       sec.hidden = !any;
       if (any) live.add(sec.dataset.letter);
     });
-    az.innerHTML = letters.map((L) => (live.has(L)
-      ? `<a href="#letter-${L}">${L}</a>`
-      : `<span aria-hidden="true">${L}</span>`)).join("");
-    count.textContent = shown === entries.length ? `${entries.length} terms`
+    $("g-az").innerHTML = letters.map((L) => (live.has(L) ? `<a href="#letter-${L}">${L}</a>` : `<span aria-hidden="true">${L}</span>`)).join("");
+    $("g-count").textContent = shown === entries.length ? ""
       : shown ? `${shown} of ${entries.length} terms` : "No terms match. Try fewer words, or pick All.";
   }
 
   q.addEventListener("input", apply);
-  catBox.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-cat]");
+  $("g-cats").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
     if (!b) return;
     cat = b.dataset.cat;
-    catBox.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     apply();
   });
 
   /* ---------- open the entry named in the address ---------- */
 
   function showHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const el = id && document.getElementById(id);
-    if (!el || !el.classList.contains("g-entry")) return;
+    const el = M.fromHash();
+    if (!el || !el.classList.contains("entry")) return M.landOn(el);
     if (el.hidden) {
-      // Clear filters so the linked entry is visible.
+      // Take the filters off so that it shows.
       q.value = "";
       cat = "";
-      catBox.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.cat === "")));
       apply();
     }
-    list.querySelectorAll(".g-entry.is-target").forEach((x) => x.classList.remove("is-target"));
+    list.querySelectorAll(".is-target").forEach((x) => x.classList.remove("is-target"));
     el.classList.add("is-target");
-    el.scrollIntoView({ block: "start" });
+    M.landOn(el);
     el.focus({ preventScroll: true });
   }
 
-  // Entries scroll to just below the sticky search bar, whatever height it wraps to.
-  const tools = document.querySelector(".g-tools");
-  const measure = () => document.documentElement.style.setProperty("--g-tools-h", tools.offsetHeight + "px");
-
   apply();
-  measure();
-  window.addEventListener("resize", measure);
   window.addEventListener("hashchange", showHash);
-  if (location.hash) {
-    // Jump now, and again once fonts and pictures have settled the layout.
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    showHash();
-    window.addEventListener("load", () => { measure(); showHash(); }, { once: true });
-  }
+  showHash();
 })();

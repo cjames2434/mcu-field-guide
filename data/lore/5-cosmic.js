@@ -4,7 +4,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "drax": {
     who: `Drax is a literal-minded warrior of the Guardians of the Galaxy, who first set out to avenge his murdered wife and daughter.`,
     story: [
-      `[[ronan-the-accuser|Ronan]], working for [[thanos|Thanos]], killed his family, and in _Guardians of the Galaxy_ (2014) his hunt for revenge brings him into the team. He's turned to dust in the snap, restored in _Endgame_, and in _Guardians of the Galaxy Vol. 3_ (2023) he stays on Knowhere to help raise the children the Guardians rescue.`,
+      `[[ronan-the-accuser|Ronan]], working for [[thanos|Thanos]], killed his family, and in _Guardians of the Galaxy_ (2014) his hunt for revenge brings him into the team. He makes friends with [[mantis|Mantis]] in _Vol. 2_ (2017), and is turned to dust in _Infinity War_ (2018) and restored in _Endgame_ (2019). In the _Holiday Special_ (2022) the two of them kidnap the actor Kevin Bacon as a present for [[peter-quill-star-lord|Peter]]. In _Vol. 3_ (2023) he stays on Knowhere to help raise the children the Guardians rescue.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, where survivors are given new memories, so his fate isn't shown. The Guardians weren't part of the fight against Doom.`,
   },
@@ -12,7 +12,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "rocket": {
     who: `Rocket is a genetically engineered raccoon, a brilliant pilot and engineer, and now the leader of the Guardians of the Galaxy.`,
     story: [
-      `He's a founding Guardian in _Guardians of the Galaxy_ (2014) and the best friend of [[groot|Groot]]. He survives the snap, takes part in the time heist in _Endgame_, and in _Guardians Vol. 3_ (2023) his past is finally told: he was an experiment of the [[high-evolutionary|High Evolutionary]]. He nearly dies, the team saves him, and he takes over as leader of a new line-up.`,
+      `He's a founding Guardian in _Guardians of the Galaxy_ (2014) and the best friend of [[groot|Groot]]. In _Vol. 2_ (2017) he robs the people the Guardians are working for, and learns from [[yondu-udonta|Yondu]] why he pushes his friends away. In _Infinity War_ (2018) he helps [[thor-odinson|Thor]] get a new axe, and watches Groot turn to dust. He survives the snap, takes part in the time heist in _Endgame_, and in _Guardians Vol. 3_ (2023) his past is finally told: he was an experiment of the [[high-evolutionary|High Evolutionary]]. He nearly dies, the team saves him, and he takes over as leader of a new line-up.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -20,7 +20,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "groot": {
     who: `Groot is a tree-like being who can only say "I am Groot," and Rocket's closest friend.`,
     story: [
-      `The original Groot dies shielding the team in _Guardians of the Galaxy_ (2014), and a new one grows from a cutting: Baby Groot in _Vol. 2_, a moody teenager in _Infinity War_, where he's turned to dust. By _Vol. 3_ (2023) he's fully grown again.`,
+      `The original Groot dies shielding the team in _Guardians of the Galaxy_ (2014), and a new one grows from a cutting: Baby Groot in _Vol. 2_, a moody teenager in _Infinity War_ (2018), who gives his own arm as the handle of [[thor-odinson|Thor]]'s axe before he's turned to dust. He's back for the last battle of _Endgame_ (2019). By _Vol. 3_ (2023) he's fully grown again.`,
     ],
     doomsday: `He isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so his fate isn't shown.`,
   },
@@ -28,7 +28,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "nebula": {
     who: `Nebula is Thanos's other adopted daughter, a cyborg rebuilt piece by piece after losing every fight with her sister Gamora.`,
     story: [
-      `She starts as a villain in _Guardians of the Galaxy_ (2014), makes peace with [[gamora-original|Gamora]] in _Vol. 2_, and survives the snap stranded in space with Tony Stark. In _Endgame_ (2019) her 2014 self's memories give the Avengers' plan away to Thanos, and the present-day Nebula kills her own past self. In _Vol. 3_ (2023) she stays on Knowhere to help rebuild it.`,
+      `She starts as a villain in _Guardians of the Galaxy_ (2014), makes peace with [[gamora-original|Gamora]] in _Vol. 2_ (2017), and is tortured by [[thanos|Thanos]] in _Infinity War_ (2018) to make Gamora talk. She survives the snap stranded in space with Tony Stark. In _Endgame_ (2019) her 2014 self's memories give the Avengers' plan away to Thanos, and the present-day Nebula kills her own past self. In _Vol. 3_ (2023) she stays on Knowhere to help rebuild it.`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown.`,
   },
@@ -36,7 +36,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "mantis": {
     who: `Mantis is an empath who can feel and change other people's emotions, and Peter Quill's half-sister.`,
     story: [
-      `She's raised by [[ego|Ego]] and turns on him in _Guardians of the Galaxy Vol. 2_ (2017). She's turned to dust in the snap and restored, tells Peter in _The Guardians of the Galaxy Holiday Special_ that Ego was her father too, and at the end of _Vol. 3_ (2023) leaves to find out who she is on her own.`,
+      `She's raised by [[ego|Ego]] and turns on him in _Guardians of the Galaxy Vol. 2_ (2017). In _Infinity War_ (2018) she puts [[thanos|Thanos]] to sleep for a moment, and his gauntlet almost comes off. She's turned to dust in the snap and restored, tells Peter in _The Guardians of the Galaxy Holiday Special_ that Ego was her father too, and at the end of _Vol. 3_ (2023) leaves to find out who she is on her own.`,
     ],
     doomsday: `She isn't in the film. Earth-616 is fused with the Fantastic Four's world to make Battleworld, so her fate isn't shown.`,
   },
@@ -148,7 +148,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "maria-rambeau": {
     who: `Maria Rambeau was an Air Force pilot, Carol Danvers' best friend, and Monica Rambeau's mother.`,
     story: [
-      `In _Captain Marvel_ (2019) she helps [[carol-danvers-captain-marvel|Carol]] recover her past and flies with her against the Kree. _WandaVision_ (2021) reveals she died of cancer while [[monica-rambeau-photon|Monica]] was lost to the snap. Variants of her are Earth-838's Captain Marvel in _Multiverse of Madness_ and the hero Binary in _The Marvels_' post-credits scene.`,
+      `In _Captain Marvel_ (2019) she helps [[carol-danvers-captain-marvel|Carol]] recover her past and flies with her against the Kree. _WandaVision_ (2021) reveals she died of cancer while [[monica-rambeau-photon|Monica]] was lost to the snap. Variants of her are Earth-838's Captain Marvel in _Multiverse of Madness_ and the hero Binary in _The Marvels_' mid-credits scene.`,
     ],
     doomsday: `She died before Doomsday, but variants of her are out there, and Monica was last seen with one.`,
   },

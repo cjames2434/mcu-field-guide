@@ -2,8 +2,9 @@
    One entry per title. "match" lists the other ways the character data
    (the "Main appearances" column) names the same title.
    released: YYYY-MM-DD, or YYYY-MM when only the month is certain.
-   group: "p1"–"p6" for the MCU's phases; "fox", "sony" or "other" for
+   group: "p1"–"p6" for the MCU's phases; "fox", "sony", "netflix" or "other" for
    films and shows made outside Marvel Studios.
+   films: only on an entry that covers a whole series: the titles it takes its cast from.
    The written summaries live in data/title-text/*.js. */
 window.MCU_TITLES = [
   /* ---------- Phase One ---------- */
@@ -158,6 +159,7 @@ window.MCU_TITLES = [
   { id: "deadpool-2", title: "Deadpool 2", kind: "Film", released: "2018-05-18", group: "fox", by: "Directed by David Leitch",
     logline: "Deadpool forms X-Force to protect a young mutant from the time-traveling Cable." },
   { id: "fox-x-men-films", title: "Fox X-Men films", kind: "Films", released: "2000-07-14", years: "2000–2014", group: "fox",
+    films: ["x-men", "x2", "x-men-the-last-stand", "x-men-days-of-future-past"],
     logline: "Fox's original run of X-Men films, whose world is the Earth-10005 that Doomsday destroys." },
   { id: "spider-man-2002", title: "Spider-Man", kind: "Film", released: "2002-05-03", group: "sony", by: "Directed by Sam Raimi",
     logline: "Tobey Maguire's Peter Parker gets bitten, loses Uncle Ben and fights the Green Goblin." },
@@ -171,6 +173,109 @@ window.MCU_TITLES = [
     logline: "Peter fights Electro and the Green Goblin, and fails to save Gwen." },
   { id: "agents-of-shield", title: "Agents of S.H.I.E.L.D.", kind: "Series", released: "2013-09-24", years: "2013–2020", group: "other", by: "ABC. Created by Joss Whedon, Jed Whedon and Maurissa Tancharoen",
     logline: "A revived Phil Coulson leads a small S.H.I.E.L.D. team through seven seasons." },
+
+  /* ---------- Added December 2026: shorts ---------- */
+  { id: "marvel-one-shots", title: "Marvel One-Shots", kind: "Shorts", released: "2011-09-13", years: "2011–2014", group: "p1", by: "Five short films made for the Blu-rays",
+    logline: "Short stories between the films: Coulson at work, Peggy after the war, and the truth about the Mandarin." },
+  { id: "i-am-groot", title: "I Am Groot", kind: "Shorts", released: "2022-08-10", years: "2022–2023", group: "p4", by: "Created by Kirsten Lepore",
+    logline: "Ten tiny, nearly wordless adventures of Baby Groot." },
+
+  /* ---------- Added December 2026: the rest of the Marvel films ---------- */
+  { id: "howard-the-duck", title: "Howard the Duck", kind: "Film", released: "1986-08-01", group: "other", by: "Universal and Lucasfilm. Directed by Willard Huyck",
+    logline: "A talking duck is dragged to Cleveland and has to stop a Dark Overlord. A famous flop, and Marvel's first movie in cinemas since the 1940s." },
+  { id: "fantastic-four-1994", title: "The Fantastic Four", kind: "Film", released: "1994-05-31", years: "1994, never released", group: "other", by: "Produced by Roger Corman and Bernd Eichinger. Directed by Oley Sassone",
+    logline: "The first Fantastic Four film, made cheaply to hold on to the rights and never officially released." },
+  { id: "hulk-2003", title: "Hulk", kind: "Film", released: "2003-06-20", group: "other", by: "Universal. Directed by Ang Lee",
+    logline: "Eric Bana's Bruce Banner learns that his father's experiments are why gamma rays turned him into the Hulk." },
+  { id: "the-punisher-2004", title: "The Punisher", kind: "Film", released: "2004-04-16", group: "other", by: "Lionsgate. Directed by Jonathan Hensleigh",
+    logline: "Thomas Jane's Frank Castle takes apart the crime boss who had his whole family killed." },
+  { id: "punisher-war-zone", title: "Punisher: War Zone", kind: "Film", released: "2008-12-05", group: "other", by: "Lionsgate. Directed by Lexi Alexander",
+    logline: "Ray Stevenson's Punisher hunts Jigsaw, a mob boss whose face he ruined." },
+  { id: "fantastic-four-2015", title: "Fantastic Four (2015)", kind: "Film", released: "2015-08-07", group: "fox", by: "Directed by Josh Trank",
+    logline: "A young team gets its powers from another dimension, and Victor von Doom comes back from it changed." },
+  { id: "the-new-mutants", title: "The New Mutants", kind: "Film", released: "2020-08-28", group: "fox", by: "Directed by Josh Boone",
+    logline: "Five young mutants in a locked hospital are attacked by their own worst fears. The last of Fox's X-Men films." },
+  { id: "ghost-rider", title: "Ghost Rider", kind: "Film", released: "2007-02-16", group: "sony", by: "Directed by Mark Steven Johnson",
+    logline: "Nicolas Cage's stunt rider Johnny Blaze sells his soul and becomes the Devil's bounty hunter." },
+  { id: "ghost-rider-spirit-of-vengeance", title: "Ghost Rider: Spirit of Vengeance", kind: "Film", released: "2012-02-17", group: "sony", by: "Directed by Mark Neveldine and Brian Taylor",
+    logline: "Johnny Blaze protects a boy the Devil wants as his next body." },
+  { id: "into-the-spider-verse", title: "Spider-Man: Into the Spider-Verse", kind: "Film", released: "2018-12-14", group: "sony", by: "Directed by Bob Persichetti, Peter Ramsey and Rodney Rothman",
+    logline: "Miles Morales becomes Spider-Man and meets Spider-People from other universes. Animated." },
+  { id: "across-the-spider-verse", title: "Spider-Man: Across the Spider-Verse", kind: "Film", released: "2023-06-02", group: "sony", by: "Directed by Joaquim Dos Santos, Kemp Powers and Justin K. Thompson",
+    logline: "Miles joins, then runs from, a whole society of Spider-People. Animated, and it ends on a cliffhanger." },
+  { id: "madame-web", title: "Madame Web", kind: "Film", released: "2024-02-14", group: "sony", by: "Directed by S. J. Clarkson",
+    logline: "A paramedic who can see the future protects three girls from the man who dreams they'll kill him." },
+  { id: "kraven-the-hunter", title: "Kraven the Hunter", kind: "Film", released: "2024-12-13", group: "sony", by: "Directed by J. C. Chandor",
+    logline: "A crime lord's son with an animal's senses hunts criminals. The last film in Sony's villain series." },
+
+  /* ---------- Added December 2026: more Marvel TV ---------- */
+  { id: "x-men-the-animated-series", title: "X-Men: The Animated Series", kind: "Series", released: "1992-10-31", years: "1992–1997", group: "other", by: "Fox Kids",
+    logline: "The 1990s cartoon that taught a generation who the X-Men are. X-Men '97 picks up where it ended." },
+  { id: "inhumans", title: "Marvel's Inhumans", kind: "Series", released: "2017-09-29", group: "other", by: "ABC. Created by Scott Buck",
+    logline: "A coup drives the silent king Black Bolt and his family from their hidden city on the Moon to Hawaii." },
+  { id: "runaways", title: "Marvel's Runaways", kind: "Series", released: "2017-11-21", years: "2017–2019", group: "other", by: "Hulu. Created by Josh Schwartz and Stephanie Savage",
+    logline: "Six Los Angeles teenagers find out their parents are supervillains, and run." },
+  { id: "cloak-and-dagger", title: "Marvel's Cloak & Dagger", kind: "Series", released: "2018-06-07", years: "2018–2019", group: "other", by: "Freeform. Created by Joe Pokaski",
+    logline: "Two New Orleans teenagers share linked powers, one of darkness and one of light." },
+  { id: "helstrom", title: "Helstrom", kind: "Series", released: "2020-10-16", group: "other", by: "Hulu. Created by Paul Zbyszewski",
+    logline: "The son and daughter of a demon-possessed killer hunt demons. The last show from Marvel Television." },
+  { id: "spider-noir", title: "Spider-Noir", kind: "Series", released: "2026-05-25", group: "sony", by: "MGM+ and Prime Video. Developed by Oren Uziel",
+    logline: "Nicolas Cage as a worn-out private eye who used to be the only superhero in 1930s New York." },
+
+  /* ---------- Added December 2026: animated MCU shows ---------- */
+  { id: "your-friendly-neighborhood-spider-man", title: "Your Friendly Neighborhood Spider-Man", kind: "Series", released: "2025-01-29", years: "2025–", group: "p5", by: "Created by Jeff Trammell",
+    logline: "An animated retelling of Peter Parker's first year as Spider-Man, in a separate universe where Norman Osborn is his mentor." },
+  { id: "eyes-of-wakanda", title: "Eyes of Wakanda", kind: "Series", released: "2025-08-01", group: "p6", by: "Created by Todd Harris",
+    logline: "Four animated stories of the Hatut Zaraze, Wakanda's secret agents, recovering stolen vibranium across three thousand years." },
+  { id: "marvel-zombies", title: "Marvel Zombies", kind: "Series", released: "2025-09-24", group: "p6", by: "Created by Bryan Andrews and Zeb Wells",
+    logline: "In the zombie universe first seen in What If...?, young heroes fight to survive five years after the outbreak." },
+
+  /* ---------- Marvel's Netflix shows (the Defenders Saga) ---------- */
+  { id: "marvels-daredevil", title: "Marvel's Daredevil", kind: "Series", released: "2015-04-10", years: "2015–2018", group: "netflix", by: "Netflix. Created by Drew Goddard",
+    match: ["Netflix's Daredevil"],
+    logline: "Blind lawyer Matt Murdock fights Hell's Kitchen's crime as a masked vigilante, against the rising Wilson Fisk." },
+  { id: "marvels-jessica-jones", title: "Marvel's Jessica Jones", kind: "Series", released: "2015-11-20", years: "2015–2019", group: "netflix", by: "Netflix. Created by Melissa Rosenberg",
+    match: ["Netflix's Jessica Jones"],
+    logline: "A super-strong private investigator faces the mind-controller who once enslaved her." },
+  { id: "marvels-luke-cage", title: "Marvel's Luke Cage", kind: "Series", released: "2016-09-30", years: "2016–2018", group: "netflix", by: "Netflix. Created by Cheo Hodari Coker",
+    logline: "Bulletproof ex-convict Luke Cage becomes Harlem's protector." },
+  { id: "marvels-iron-fist", title: "Marvel's Iron Fist", kind: "Series", released: "2017-03-17", years: "2017–2018", group: "netflix", by: "Netflix. Created by Scott Buck",
+    logline: "Danny Rand comes home to New York after fifteen years in the mystical city of K'un-Lun, carrying the power of the Iron Fist." },
+  { id: "marvels-the-defenders", title: "Marvel's The Defenders", kind: "Series", released: "2017-08-18", group: "netflix", by: "Netflix. Created by Douglas Petrie and Marco Ramirez",
+    match: ["The Defenders"],
+    logline: "Daredevil, Jessica Jones, Luke Cage and Iron Fist team up against the Hand." },
+  { id: "marvels-the-punisher", title: "Marvel's The Punisher", kind: "Series", released: "2017-11-17", years: "2017–2019", group: "netflix", by: "Netflix. Created by Steve Lightfoot",
+    match: ["Netflix's The Punisher"],
+    logline: "Frank Castle uncovers the conspiracy behind his family's murder." },
+
+  /* ---------- Other TV ---------- */
+  { id: "marvels-agent-carter", title: "Marvel's Agent Carter", kind: "Series", released: "2015-01-06", years: "2015–2016", group: "other", by: "ABC. Created by Christopher Markus and Stephen McFeely",
+    match: ["Agent Carter"],
+    logline: "In 1946, agent Peggy Carter runs secret missions for Howard Stark while her colleagues underestimate her." },
+  { id: "x-men-97", title: "X-Men '97", kind: "Series", released: "2024-03-20", years: "2024–", group: "other", by: "Created by Beau DeMayo",
+    logline: "A revival of the 1990s X-Men cartoon, outside the MCU: with Xavier gone, Magneto leads the team." },
+
+  /* ---------- Sony's Spider-Man Universe ---------- */
+  { id: "venom", title: "Venom", kind: "Film", released: "2018-10-05", group: "sony", by: "Directed by Ruben Fleischer",
+    logline: "Disgraced reporter Eddie Brock bonds with an alien symbiote and becomes Venom." },
+  { id: "venom-let-there-be-carnage", title: "Venom: Let There Be Carnage", kind: "Film", released: "2021-10-01", group: "sony", by: "Directed by Andy Serkis",
+    logline: "Serial killer Cletus Kasady bonds with a piece of Venom and becomes Carnage." },
+  { id: "morbius", title: "Morbius", kind: "Film", released: "2022-04-01", group: "sony", by: "Directed by Daniel Espinosa",
+    logline: "A dying scientist cures himself with bat DNA and becomes a living vampire." },
+  { id: "venom-the-last-dance", title: "Venom: The Last Dance", kind: "Film", released: "2024-10-25", group: "sony", by: "Directed by Kelly Marcel",
+    logline: "Eddie and Venom go on the run from the military and from the creatures of the symbiotes' creator, Knull." },
+
+  /* ---------- More of Fox's X-Men films ---------- */
+  { id: "x-men-origins-wolverine", title: "X-Men Origins: Wolverine", kind: "Film", released: "2009-05-01", group: "fox", by: "Directed by Gavin Hood",
+    logline: "Logan's past: his brother Victor, William Stryker's Team X, and the adamantium that made him Weapon X." },
+  { id: "x-men-first-class", title: "X-Men: First Class", kind: "Film", released: "2011-06-03", group: "fox", by: "Directed by Matthew Vaughn",
+    logline: "In 1962 young Charles Xavier and Erik Lehnsherr form the first X-Men, then split during the Cuban Missile Crisis." },
+  { id: "the-wolverine", title: "The Wolverine", kind: "Film", released: "2013-07-26", group: "fox", by: "Directed by James Mangold",
+    logline: "In Japan, a guilt-ridden Logan loses his healing powers and protects the heiress of a man he once saved." },
+  { id: "x-men-apocalypse", title: "X-Men: Apocalypse", kind: "Film", released: "2016-05-27", group: "fox", by: "Directed by Bryan Singer",
+    logline: "In 1983 the ancient mutant Apocalypse wakes and recruits Magneto, while a young Jean Grey discovers her power." },
+  { id: "dark-phoenix", title: "Dark Phoenix", kind: "Film", released: "2019-06-07", group: "fox", by: "Directed by Simon Kinberg",
+    logline: "In 1992 a cosmic force enters Jean Grey during a space rescue and turns her against the X-Men." },
 ];
 
 /* How the title list groups things. */
@@ -182,8 +287,9 @@ window.MCU_TITLE_GROUPS = [
   { key: "p5", name: "Phase Five", sub: "Kang's shadow", saga: "The Multiverse Saga" },
   { key: "p6", name: "Phase Six", sub: "The road to Secret Wars", saga: "The Multiverse Saga" },
   { key: "fox", name: "Fox's Marvel films", sub: "X-Men, Deadpool, Fantastic Four and more", saga: "Before and beside the MCU" },
-  { key: "sony", name: "Sony's Spider-Man films", sub: "Tobey Maguire's and Andrew Garfield's worlds", saga: "Before and beside the MCU" },
-  { key: "other", name: "Other studios and TV", sub: "Blade and Agents of S.H.I.E.L.D.", saga: "Before and beside the MCU" },
+  { key: "sony", name: "Sony's Marvel films", sub: "Tobey Maguire's and Andrew Garfield's worlds, Venom's, Miles Morales's and Ghost Rider's", saga: "Before and beside the MCU" },
+  { key: "netflix", name: "Marvel's Netflix shows", sub: "The Defenders Saga, which Daredevil: Born Again continues", saga: "Before and beside the MCU" },
+  { key: "other", name: "Other studios and TV", sub: "Blade, the early Hulk and Punisher films, Marvel Television and the X-Men cartoons", saga: "Before and beside the MCU" },
 ];
 
 /* Curated watch orders. Each step: [title id, why it's on the list]. */

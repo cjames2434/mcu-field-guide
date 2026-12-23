@@ -1,4 +1,4 @@
-/* In depth, part 3 of 4: the New Avengers (Thunderbolts) and the Fantastic Four.
+/* In depth, part 3 of 10: the New Avengers (Thunderbolts) and the Fantastic Four.
    Each entry: moments [[title-id, text]], bonds [[character-id, text]], powers, comics, questions[].
    On-screen facts after 2025 come only from the guide's own data; "comics" sections are about the comics. */
 window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
@@ -7,7 +7,8 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["black-widow", `Reunites with Natasha, her "sister," and together they bring down the Red Room.`],
       ["hawkeye", `Comes to kill Clint over Natasha's death, and learns from him that Natasha chose to die.`],
       ["thunderbolts", `Pulls Valentina's disposable agents together, walks into the Void to reach Bob, and becomes a New Avenger.`],
-      ["avengers-doomsday", `With Bob and Gambit at Bob's mother's house, then fighting Doom's Sentinels on the X-Men's world. One of Doom's witches stabs her, and her fate is left open.`],
+      ["marvel-zombies", `Holds out in a S.H.I.E.L.D. base in Ohio with [[melina-vostokoff|Melina]] and [[alexei-shostakov-red-guardian|Alexei]], then stays behind on the sinking Raft so that the others can get away.`],
+      ["avengers-doomsday", `With Bob and Gambit at Bob's mother's house, then fighting Doom's Sentinels on the X-Men's world. She kills one of Doom's witches, but is stabbed as well, and her fate is left open.`],
     ],
     bonds: [
       ["natasha-romanoff-black-widow", `Her sister in everything but blood.`],
@@ -43,6 +44,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["the-falcon-and-the-winter-soldier", `Given the shield as the new Captain America, he takes the serum and kills a man in public with it, and is stripped of the title.`],
       ["thunderbolts", `Sent to die with the others, he ends up on Yelena's team as a New Avenger.`],
+      ["marvel-zombies", `He's working for [[helmut-zemo|Zemo]] on the Raft, and is killed by an undead [[namor|Namor]].`],
       ["avengers-doomsday", `Ends up in Doom's vault.`],
     ],
     bonds: [
@@ -52,12 +54,16 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `The super-soldier serum, plus his own shield.`,
     comics: `Created by Mark Gruenwald and Paul Neary in _Captain America_ #323 (1986) as the Super-Patriot. He replaced Steve as Captain America in 1987 and later became U.S. Agent.`,
+    questions: [
+      `Sam, who carries the shield Walker had to give up, is frozen in the same vault. If they get out, can Walker follow him?`,
+    ],
   },
 
   "alexei-shostakov-red-guardian": {
     moments: [
       ["black-widow", `Broken out of a Russian prison by his "daughters," he helps them bring down the Red Room.`],
       ["thunderbolts", `A limo driver desperate to matter again, he backs Yelena and becomes a New Avenger.`],
+      ["marvel-zombies", `Kills this world's undead Steve Rogers. The food in New Asgard turns out to be infected, and he eats it.`],
       ["avengers-doomsday", `Works the Earth-828 cannon with Scott Lang and Johnny Storm, and ends up in Doom's vault.`],
     ],
     bonds: [
@@ -68,6 +74,9 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `The Soviet Union's own super-soldier serum. He's past his prime, but still very strong.`,
     comics: `Created by Roy Thomas and John Buscema in _Avengers_ #43 (1967). In the comics he's Natasha's husband, the Soviet answer to Captain America.`,
+    questions: [
+      `Yelena was stabbed but not shown dead. Is finding her what gets him fighting again?`,
+    ],
   },
 
   "ava-starr-ghost": {
@@ -83,6 +92,9 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `She can pass through solid objects and turn invisible, and was trained by S.H.I.E.L.D. as an assassin.`,
     comics: `In the comics Ghost is a man, a hacker and corporate saboteur who first fought Iron Man in _Iron Man_ #219 (1987) and later joined the Thunderbolts.`,
+    questions: [
+      `She can walk through walls. Could Doom's vault hold her if she woke up?`,
+    ],
   },
 
   "reed-richards-mister-fantastic": {

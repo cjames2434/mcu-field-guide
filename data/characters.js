@@ -29,7 +29,7 @@ window.MCU_DATA = {
       "status": "Alive – God Emperor of Battleworld",
       "deathYear": "—",
       "doomControl": "Doom himself",
-      "doomsday": "Wins. Kills Loki for the World Heart, sabotages the heroes' cannons, and uses the collision of Earth-616 and Earth-828 plus James Rogers' sacrifice to end the multiverse and build Battleworld. When Thor unmasks him he has Tony Stark's face; he says he has killed many Tony variants.",
+      "doomsday": "Wins. Kills Loki for the World Heart, sabotages the heroes' cannons, and uses the collision of Earth-616 and Earth-828 plus James Rogers' sacrifice to end the multiverse and build Battleworld. When Thor unmasks him he has Tony Stark's face; he says he has buried \"thousands of Starks.\"",
       "deaths": "Never died. Lost his wife Valeria and son Malachi when Steve's jump between realities blew up his experiment.",
       "blipped": "N/A",
       "comebackLoophole": "—",
@@ -39,6 +39,8 @@ window.MCU_DATA = {
       "universe": "Earth-828 (Fantastic Four's world)",
       "appearances": [
         "The Fantastic Four: First Steps (mid-credits scene, face hidden)",
+        "Avengers: Endgame (2026 Encore scene)",
+        "VisionQuest (mid-credits)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2025,
@@ -58,16 +60,20 @@ window.MCU_DATA = {
       "secretWars": "Confirmed by the actor",
       "comebackChance": "Already back",
       "team": "Avengers",
-      "universe": "Earth-616, then the reality where he stayed with Peggy",
+      "universe": "Earth-616 (main MCU), then Earth-828",
       "appearances": [
         "Captain America: The First Avenger",
         "The Avengers",
+        "Thor: The Dark World (cameo, as Loki's illusion)",
         "Captain America: The Winter Soldier",
         "Avengers: Age of Ultron",
+        "Ant-Man (post-credits)",
         "Captain America: Civil War",
+        "Spider-Man: Homecoming (cameo)",
         "Avengers: Infinity War",
+        "Captain Marvel (mid-credits)",
         "Avengers: Endgame",
-        "Avengers: Doomsday (plus cameos in Thor: The Dark World, Ant-Man, Spider-Man: Homecoming, Captain Marvel)"
+        "Avengers: Doomsday"
       ],
       "firstOnScreen": 2011,
       "id": "steve-rogers"
@@ -79,7 +85,7 @@ window.MCU_DATA = {
       "status": "Dead",
       "deathYear": 2019,
       "doomControl": "Died before Doomsday",
-      "doomsday": "Not in the film as himself. Doom wears his face (Doom is a Tony variant), and a different Tony arrives in the final scene.",
+      "doomsday": "Not in the film as himself. Doom has his face, for reasons the film never explains, and a different Tony arrives in the final scene.",
       "deaths": "Avengers: Endgame (2019) – snapped with the Infinity Stones to wipe out Thanos's army; the energy killed him.",
       "blipped": "No – survived",
       "comebackLoophole": "The original Tony stays dead. RDJ is back as two variants instead: Doom himself, and the 'Stark Solutions' Tony who lands on Battleworld at the end.",
@@ -116,7 +122,7 @@ window.MCU_DATA = {
       "secretWars": "Expected or rumored",
       "comebackChance": "Already back",
       "team": "Tony variant",
-      "universe": "Unknown universe",
+      "universe": "Earth-1438 (Stark Solutions), then Battleworld",
       "appearances": [
         "Avengers: Doomsday"
       ],
@@ -137,20 +143,22 @@ window.MCU_DATA = {
       "secretWars": "Reported",
       "comebackChance": "Strong",
       "team": "Avengers / S.H.I.E.L.D.",
-      "universe": "The reality where Steve stayed with her",
+      "universe": "Earth-616 (main MCU), then Earth-828",
       "appearances": [
         "Captain America: The First Avenger",
+        "Marvel One-Shots (Agent Carter)",
         "Captain America: The Winter Soldier",
+        "Marvel's Agent Carter",
         "Ant-Man (flashback)",
         "Avengers: Endgame",
-        "Avengers: Doomsday (plus the Agent Carter series)"
+        "Avengers: Doomsday"
       ],
       "firstOnScreen": 2011,
       "id": "peggy-carter"
     },
     {
       "character": "James Rogers",
-      "actor": "—",
+      "actor": "Wesley Holloway",
       "inDoomsday": "Yes",
       "status": "Dead (possibly trapped)",
       "deathYear": 2026,
@@ -162,7 +170,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "Rogers family",
-      "universe": "The reality where Steve stayed with Peggy",
+      "universe": "Earth-828 (Fantastic Four's world)",
       "appearances": [
         "Avengers: Doomsday"
       ],
@@ -213,10 +221,11 @@ window.MCU_DATA = {
       "secretWars": "Expected or rumored",
       "comebackChance": "Possible",
       "team": "TVA / Asgard",
-      "universe": "TVA / end of time",
+      "universe": "A branch of the Sacred Timeline (2012), then the end of time",
       "appearances": [
         "Avengers: Endgame",
         "Loki (seasons 1–2)",
+        "Ant-Man and the Wasp: Quantumania (post-credits)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2019,
@@ -236,9 +245,11 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "TVA",
-      "universe": "TVA",
+      "universe": "A branch of the Sacred Timeline, then the TVA",
       "appearances": [
         "Loki (seasons 1–2)",
+        "Ant-Man and the Wasp: Quantumania (post-credits)",
+        "Avengers: Endgame (2026 Encore scene)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2021,
@@ -258,7 +269,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "TVA",
-      "universe": "TVA",
+      "universe": "A branch of the Sacred Timeline, then the TVA",
       "appearances": [
         "Loki (seasons 1–2)",
         "Deadpool & Wolverine"
@@ -287,6 +298,7 @@ window.MCU_DATA = {
         "Ant-Man and the Wasp",
         "Avengers: Endgame",
         "Ant-Man and the Wasp: Quantumania",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2015,
@@ -387,11 +399,13 @@ window.MCU_DATA = {
       "appearances": [
         "Captain America: The First Avenger",
         "Captain America: The Winter Soldier",
+        "Ant-Man (post-credits)",
         "Captain America: Civil War",
         "Black Panther (post-credits)",
         "Avengers: Infinity War",
         "Avengers: Endgame",
         "The Falcon and the Winter Soldier",
+        "Captain America: Brave New World (cameo)",
         "Thunderbolts*",
         "Avengers: Doomsday"
       ],
@@ -509,6 +523,7 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Shang-Chi and the Legend of the Ten Rings",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2021,
@@ -533,6 +548,7 @@ window.MCU_DATA = {
         "Black Widow",
         "Hawkeye",
         "Thunderbolts*",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2021,
@@ -578,6 +594,7 @@ window.MCU_DATA = {
       "appearances": [
         "The Falcon and the Winter Soldier",
         "Thunderbolts*",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2021,
@@ -601,6 +618,7 @@ window.MCU_DATA = {
       "appearances": [
         "Black Widow",
         "Thunderbolts*",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2021,
@@ -762,6 +780,8 @@ window.MCU_DATA = {
         "Avengers: Endgame",
         "WandaVision",
         "Doctor Strange in the Multiverse of Madness",
+        "VisionQuest (mid-credits)",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2014,
@@ -838,6 +858,7 @@ window.MCU_DATA = {
       "appearances": [
         "Captain Marvel",
         "Avengers: Endgame",
+        "Shang-Chi (mid-credits)",
         "Ms. Marvel (post-credits)",
         "The Marvels",
         "Avengers: Doomsday"
@@ -859,7 +880,7 @@ window.MCU_DATA = {
       "secretWars": "Expected or rumored",
       "comebackChance": "Strong",
       "team": "Avengers",
-      "universe": "Earth-616 (main MCU)",
+      "universe": "Earth-616 (main MCU), then Binary's world",
       "appearances": [
         "Captain Marvel (as a child)",
         "WandaVision",
@@ -891,6 +912,7 @@ window.MCU_DATA = {
         "Avengers: Endgame",
         "Spider-Man: No Way Home",
         "Doctor Strange in the Multiverse of Madness",
+        "Spider-Man: Brand New Day (extended cut)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2016,
@@ -910,7 +932,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Masters of the Mystic Arts",
-      "universe": "Various universes",
+      "universe": "Earth-617 (Defender Strange's world); Earth-838 (the Illuminati's world); Sinister Strange's world; What If…? (Strange Supreme's world)",
       "appearances": [
         "What If…? (voice)",
         "Doctor Strange in the Multiverse of Madness"
@@ -941,6 +963,7 @@ window.MCU_DATA = {
         "Spider-Man: No Way Home",
         "Doctor Strange in the Multiverse of Madness",
         "She-Hulk",
+        "Spider-Man: Brand New Day (extended cut)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2016,
@@ -988,7 +1011,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Spider-Man (Sony films)",
-      "universe": "Raimi Spider-Man world (Sony)",
+      "universe": "Earth-1127 (Tobey Maguire's Spider-Man world)",
       "appearances": [
         "Spider-Man (2002)",
         "Spider-Man 2",
@@ -1015,8 +1038,16 @@ window.MCU_DATA = {
       "team": "X-Men (Fox universe)",
       "universe": "Earth-10005 (Fox X-Men world)",
       "appearances": [
-        "Fox X-Men films (2000–2014)",
+        "X-Men",
+        "X2",
+        "X-Men: The Last Stand",
+        "X-Men Origins: Wolverine (cameo)",
+        "X-Men: First Class (younger, played by James McAvoy)",
+        "The Wolverine (mid-credits)",
+        "X-Men: Days of Future Past (Patrick Stewart and James McAvoy)",
+        "X-Men: Apocalypse (younger, James McAvoy)",
         "Logan",
+        "Dark Phoenix (younger, James McAvoy)",
         "Doctor Strange in the Multiverse of Madness (Earth-838)",
         "Avengers: Doomsday"
       ],
@@ -1042,7 +1073,11 @@ window.MCU_DATA = {
         "X-Men",
         "X2",
         "X-Men: The Last Stand",
+        "X-Men: First Class (younger, played by Michael Fassbender)",
+        "The Wolverine (mid-credits)",
         "X-Men: Days of Future Past",
+        "X-Men: Apocalypse (younger, Michael Fassbender)",
+        "Dark Phoenix (younger, Michael Fassbender)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2000,
@@ -1067,7 +1102,10 @@ window.MCU_DATA = {
         "X-Men",
         "X2",
         "X-Men: The Last Stand",
+        "X-Men Origins: Wolverine (younger, Tim Pocock)",
         "X-Men: Days of Future Past (cameo)",
+        "X-Men: Apocalypse (younger, Tye Sheridan)",
+        "Dark Phoenix (younger, Tye Sheridan)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2000,
@@ -1090,8 +1128,11 @@ window.MCU_DATA = {
       "universe": "Earth-10005 (Fox X-Men world)",
       "appearances": [
         "X-Men: The Last Stand",
-        "X-Men: Days of Future Past (cameo)",
-        "The Marvels (post-credits)",
+        "X-Men: First Class (younger, played by Nicholas Hoult)",
+        "X-Men: Days of Future Past (Nicholas Hoult, with a cameo by Kelsey Grammer)",
+        "X-Men: Apocalypse (younger, Nicholas Hoult)",
+        "Dark Phoenix (younger, Nicholas Hoult)",
+        "The Marvels (mid-credits)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2006,
@@ -1114,6 +1155,8 @@ window.MCU_DATA = {
       "universe": "Earth-10005 (Fox X-Men world)",
       "appearances": [
         "X2",
+        "X-Men: Apocalypse (younger, Kodi Smit-McPhee)",
+        "Dark Phoenix (younger, Kodi Smit-McPhee)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2003,
@@ -1138,6 +1181,10 @@ window.MCU_DATA = {
         "X-Men",
         "X2",
         "X-Men: The Last Stand",
+        "X-Men: First Class (younger, played by Jennifer Lawrence)",
+        "X-Men: Days of Future Past (younger, Jennifer Lawrence)",
+        "X-Men: Apocalypse (younger, Jennifer Lawrence)",
+        "Dark Phoenix (younger, Jennifer Lawrence)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2000,
@@ -1157,7 +1204,7 @@ window.MCU_DATA = {
       "secretWars": "Expected or rumored",
       "comebackChance": "Possible",
       "team": "X-Men",
-      "universe": "The Void (Fox)",
+      "universe": "A world the films never name, then Earth-10005",
       "appearances": [
         "Deadpool & Wolverine",
         "Avengers: Doomsday"
@@ -1179,9 +1226,16 @@ window.MCU_DATA = {
       "secretWars": "Reported",
       "comebackChance": "Strong",
       "team": "X-Men / Deadpool",
-      "universe": "Another Fox universe (now on Earth-10005)",
+      "universe": "The \"worst\" Wolverine's world, then Earth-10005",
       "appearances": [
-        "Fox X-Men films (2000–2014)",
+        "X-Men",
+        "X2",
+        "X-Men: The Last Stand",
+        "X-Men Origins: Wolverine",
+        "X-Men: First Class (cameo)",
+        "The Wolverine",
+        "X-Men: Days of Future Past",
+        "X-Men: Apocalypse (cameo)",
         "Logan",
         "Deadpool & Wolverine",
         "Avengers: Doomsday"
@@ -1205,6 +1259,7 @@ window.MCU_DATA = {
       "team": "Deadpool",
       "universe": "Earth-10005 (Fox X-Men world)",
       "appearances": [
+        "X-Men Origins: Wolverine",
         "Deadpool",
         "Deadpool 2",
         "Deadpool & Wolverine",
@@ -1227,7 +1282,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Villain",
-      "universe": "The Void (Charles Xavier's twin from Earth-10005)",
+      "universe": "Earth-10005 (Fox X-Men world), then the Void",
       "appearances": [
         "Deadpool & Wolverine"
       ],
@@ -1248,7 +1303,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Fantastic Four (Fox)",
-      "universe": "Fox Fantastic Four world (via the Void)",
+      "universe": "The 2005 Fantastic Four's world, then the Void",
       "appearances": [
         "Fantastic Four (2005)",
         "Fantastic Four: Rise of the Silver Surfer",
@@ -1271,7 +1326,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "Fox heroes",
-      "universe": "Various Fox universes",
+      "universe": "The 2003 Daredevil film's world; the Blade trilogy's world; Earth-10005 (Fox X-Men world)",
       "appearances": [
         "Daredevil (2003)",
         "Elektra",
@@ -1300,6 +1355,7 @@ window.MCU_DATA = {
       "appearances": [
         "Hawkeye",
         "The Marvels (cameo)",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2021,
@@ -1323,6 +1379,7 @@ window.MCU_DATA = {
       "appearances": [
         "Ms. Marvel",
         "The Marvels",
+        "Marvel Zombies (variant, voice)",
         "Avengers: Doomsday"
       ],
       "firstOnScreen": 2022,
@@ -1351,19 +1408,19 @@ window.MCU_DATA = {
     },
     {
       "character": "Doom's witches",
-      "actor": "—",
+      "actor": "Josie Pocock, Katya Hazel Boirand, Kendal Olivia Barrett",
       "inDoomsday": "Yes",
-      "status": "Alive (one killed)",
-      "deathYear": "2026 (one witch)",
+      "status": "Alive (two killed)",
+      "deathYear": "2026 (two witches)",
       "doomControl": "Doom's followers",
-      "doomsday": "Doom's followers, who carry out his orders and can disguise themselves as other people. They freeze Sue, shut down Sentry through Xavier, and stab Yelena and Gambit. One, disguised as Mobius, is killed by Thor.",
-      "deaths": "One witch killed in Avengers: Doomsday (2026).",
+      "doomsday": "Doom's followers, who carry out his orders and can disguise themselves as other people. They freeze Sue, shut down Sentry through Xavier, and stab Yelena and Gambit. Thor kills one, disguised as Mobius, and Yelena kills another. The third stands beside Doom on Battleworld.",
+      "deaths": "Two witches killed in Avengers: Doomsday (2026).",
       "blipped": "N/A",
-      "comebackLoophole": "Doom says he retrieved the one who died.",
+      "comebackLoophole": "Doom says the land of the dead is where he found the one Thor kills.",
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "Villain",
-      "universe": "Latveria (Doom's base)",
+      "universe": "Earth-828 (Fantastic Four's world)",
       "appearances": [
         "Avengers: Doomsday"
       ],
@@ -1401,7 +1458,7 @@ window.MCU_DATA = {
       "status": "On Battleworld",
       "deathYear": "—",
       "doomControl": "Unclear",
-      "doomsday": "In the post-credits scene shown only in Infinity Vision theaters: an army of Red Hulks riding dinosaurs on Battleworld, led by one with a mohawk. Who they are isn't confirmed.",
+      "doomsday": "In the post-credits scene (at first shown only in Infinity Vision theaters): an army of Red Hulks riding dinosaurs on Battleworld, led by one with a mohawk. Who they are isn't confirmed.",
       "deaths": "—",
       "blipped": "N/A",
       "comebackLoophole": "—",
@@ -1450,7 +1507,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Villain",
-      "universe": "Many universes",
+      "universe": "The Kangs' own timelines; a branch of the Sacred Timeline (1893)",
       "appearances": [
         "Loki (seasons 1–2)",
         "Ant-Man and the Wasp: Quantumania"
@@ -1472,7 +1529,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "Spider-Man (Sony films)",
-      "universe": "Amazing Spider-Man world (Sony)",
+      "universe": "Andrew Garfield's Spider-Man world",
       "appearances": [
         "The Amazing Spider-Man",
         "The Amazing Spider-Man 2",
@@ -1497,7 +1554,13 @@ window.MCU_DATA = {
       "team": "X-Men (Fox universe)",
       "universe": "Earth-10005 (Fox X-Men world)",
       "appearances": [
-        "Fox X-Men films (2000–2014)"
+        "X-Men",
+        "X2",
+        "X-Men: The Last Stand",
+        "The Wolverine (Jean Grey, in Logan's dreams)",
+        "X-Men: Days of Future Past",
+        "X-Men: Apocalypse (younger Jean Grey and Storm)",
+        "Dark Phoenix (younger Jean Grey and Storm)"
       ],
       "firstOnScreen": 2000,
       "id": "other-fox-x-men-jean-grey-storm-rogue-etc"
@@ -1524,6 +1587,7 @@ window.MCU_DATA = {
         "Avengers: Age of Ultron",
         "Captain America: Civil War",
         "Avengers: Infinity War",
+        "Captain Marvel (mid-credits)",
         "Avengers: Endgame",
         "Black Widow"
       ],
@@ -1598,6 +1662,7 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Avengers: Age of Ultron",
+        "What If…? (variant, voice)",
         "VisionQuest"
       ],
       "firstOnScreen": 2015,
@@ -1605,7 +1670,7 @@ window.MCU_DATA = {
     },
     {
       "character": "Jocasta",
-      "actor": "—",
+      "actor": "T'Nia Miller",
       "inDoomsday": "No",
       "status": "Dead (mind saved)",
       "deathYear": 2026,
@@ -1663,6 +1728,7 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "WandaVision (as a child)",
+        "Doctor Strange in the Multiverse of Madness (Earth-838 version)",
         "Agatha All Along",
         "VisionQuest"
       ],
@@ -1686,6 +1752,7 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "WandaVision (as a child)",
+        "Doctor Strange in the Multiverse of Madness (Earth-838 version)",
         "VisionQuest"
       ],
       "firstOnScreen": 2021,
@@ -1798,6 +1865,7 @@ window.MCU_DATA = {
       "team": "Ant-Man family",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
+        "Ant-Man (flashback)",
         "Ant-Man and the Wasp",
         "Avengers: Endgame",
         "Ant-Man and the Wasp: Quantumania"
@@ -1875,7 +1943,8 @@ window.MCU_DATA = {
         "Spider-Man: Homecoming",
         "Avengers: Endgame",
         "Spider-Man: Far From Home",
-        "Spider-Man: No Way Home"
+        "Spider-Man: No Way Home",
+        "Deadpool & Wolverine (cameo)"
       ],
       "firstOnScreen": 2008,
       "id": "happy-hogan"
@@ -1902,7 +1971,9 @@ window.MCU_DATA = {
         "Avengers: Age of Ultron",
         "Captain America: Civil War",
         "Avengers: Infinity War",
+        "Captain Marvel (mid-credits)",
         "Avengers: Endgame",
+        "The Falcon and the Winter Soldier (cameo)",
         "Secret Invasion"
       ],
       "firstOnScreen": 2008,
@@ -1930,11 +2001,12 @@ window.MCU_DATA = {
         "Captain America: The First Avenger",
         "The Avengers",
         "Captain America: The Winter Soldier",
+        "Agents of S.H.I.E.L.D. (guest)",
         "Avengers: Age of Ultron",
         "Avengers: Infinity War (post-credits)",
         "Captain Marvel",
         "Avengers: Endgame",
-        "Spider-Man: Far From Home",
+        "Spider-Man: Far From Home (post-credits; the rest is a Skrull)",
         "Secret Invasion",
         "The Marvels"
       ],
@@ -1959,10 +2031,11 @@ window.MCU_DATA = {
       "appearances": [
         "The Avengers",
         "Captain America: The Winter Soldier",
+        "Agents of S.H.I.E.L.D. (guest)",
         "Avengers: Age of Ultron",
         "Avengers: Infinity War",
         "Avengers: Endgame",
-        "Spider-Man: Far From Home",
+        "Spider-Man: Far From Home (a Skrull posing as her)",
         "Secret Invasion"
       ],
       "firstOnScreen": 2012,
@@ -1987,6 +2060,7 @@ window.MCU_DATA = {
         "Iron Man",
         "Iron Man 2",
         "Thor",
+        "Marvel One-Shots",
         "The Avengers",
         "Captain Marvel (set in 1995)",
         "Agents of S.H.I.E.L.D. (TV)"
@@ -2035,6 +2109,8 @@ window.MCU_DATA = {
       "appearances": [
         "Iron Man 2",
         "Captain America: The First Avenger",
+        "Marvel One-Shots (Agent Carter)",
+        "Marvel's Agent Carter",
         "Ant-Man",
         "Captain America: Civil War",
         "Avengers: Endgame"
@@ -2052,11 +2128,11 @@ window.MCU_DATA = {
       "doomsday": "—",
       "deaths": "Doctor Strange in the Multiverse of Madness (2022) – killed by Wanda with her own shield.",
       "blipped": "N/A",
-      "comebackLoophole": "The animated What If…? Captain Carter is a different version and is alive.",
+      "comebackLoophole": "None shown. The animated What If…? Captain Carter is a different version, and she dies too, in its last episode.",
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "Illuminati / What If…?",
-      "universe": "Earth-838",
+      "universe": "Earth-838 (the Illuminati's world); What If…? (Captain Carter's world)",
       "appearances": [
         "What If…?",
         "Doctor Strange in the Multiverse of Madness"
@@ -2078,7 +2154,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Illuminati",
-      "universe": "Earth-838",
+      "universe": "Earth-838 (the Illuminati's world)",
       "appearances": [
         "Doctor Strange in the Multiverse of Madness"
       ],
@@ -2259,7 +2335,8 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Captain America: Civil War",
-        "The Falcon and the Winter Soldier"
+        "The Falcon and the Winter Soldier",
+        "Marvel Zombies (variant, voice)"
       ],
       "firstOnScreen": 2016,
       "id": "helmut-zemo"
@@ -2304,7 +2381,8 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Captain America: The First Avenger",
-        "Captain America: The Winter Soldier"
+        "Captain America: The Winter Soldier",
+        "Marvel's Agent Carter (cameo)"
       ],
       "firstOnScreen": 2011,
       "id": "arnim-zola"
@@ -2411,6 +2489,7 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Iron Man 3",
+        "Marvel One-Shots (All Hail the King)",
         "Shang-Chi",
         "Wonder Man"
       ],
@@ -2477,7 +2556,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "TVA / Asgard",
-      "universe": "TVA / the Void",
+      "universe": "Their own branches of the Sacred Timeline, then the Void",
       "appearances": [
         "Loki (season 1)"
       ],
@@ -2597,7 +2676,8 @@ window.MCU_DATA = {
         "Thor: Ragnarok",
         "Avengers: Endgame",
         "Thor: Love and Thunder",
-        "The Marvels (cameo)"
+        "The Marvels (cameo)",
+        "Marvel Zombies (variant, voice)"
       ],
       "firstOnScreen": 2017,
       "id": "valkyrie"
@@ -2643,6 +2723,8 @@ window.MCU_DATA = {
       "appearances": [
         "Thor",
         "Thor: The Dark World",
+        "Agents of S.H.I.E.L.D. (guest)",
+        "Loki (season 1) (cameo)",
         "Thor: Love and Thunder"
       ],
       "firstOnScreen": 2011,
@@ -2651,20 +2733,21 @@ window.MCU_DATA = {
     {
       "character": "Love (Gorr's daughter)",
       "actor": "India Rose Hemsworth",
-      "inDoomsday": "No",
-      "status": "Alive before Doomsday",
-      "deathYear": "—",
-      "doomControl": "Not in the film",
-      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "inDoomsday": "Yes",
+      "status": "Unknown",
+      "deathYear": "Unknown",
+      "doomControl": "Unclear",
+      "doomsday": "Thor fights to get home to her, and thinks of her as he dies. The recaps don't say what happens to her.",
       "deaths": "Brought back to life by Gorr's wish; Thor was raising her.",
       "blipped": "N/A",
-      "comebackLoophole": "—",
+      "comebackLoophole": "No death shown.",
       "secretWars": "Not announced",
-      "comebackChance": "N/A – not dead",
+      "comebackChance": "Strong",
       "team": "Asgard",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Thor: Love and Thunder"
+        "Thor: Love and Thunder",
+        "Avengers: Doomsday"
       ],
       "firstOnScreen": 2022,
       "id": "love-gorr-s-daughter"
@@ -2840,7 +2923,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "N/A – not dead",
       "team": "Ravagers",
-      "universe": "Earth-616 (main MCU)",
+      "universe": "A branch of the Sacred Timeline (2014), then Earth-616",
       "appearances": [
         "Avengers: Endgame",
         "Guardians Vol. 3"
@@ -2895,6 +2978,8 @@ window.MCU_DATA = {
         "Guardians Vol. 2",
         "Avengers: Infinity War",
         "Avengers: Endgame",
+        "Thor: Love and Thunder",
+        "I Am Groot (voice)",
         "Holiday Special",
         "Guardians Vol. 3"
       ],
@@ -2922,6 +3007,8 @@ window.MCU_DATA = {
         "Avengers: Infinity War",
         "Avengers: Endgame",
         "Thor: Love and Thunder",
+        "I Am Groot",
+        "Holiday Special",
         "Guardians Vol. 3"
       ],
       "firstOnScreen": 2014,
@@ -2948,6 +3035,7 @@ window.MCU_DATA = {
         "Avengers: Infinity War",
         "Avengers: Endgame",
         "Thor: Love and Thunder",
+        "Holiday Special",
         "Guardians Vol. 3"
       ],
       "firstOnScreen": 2014,
@@ -2972,6 +3060,7 @@ window.MCU_DATA = {
         "Guardians Vol. 2",
         "Avengers: Infinity War",
         "Avengers: Endgame",
+        "Thor: Love and Thunder",
         "Holiday Special",
         "Guardians Vol. 3"
       ],
@@ -2995,7 +3084,9 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Guardians of the Galaxy",
-        "Guardians Vol. 2"
+        "Guardians Vol. 2",
+        "Holiday Special (animated flashback)",
+        "Guardians Vol. 3 (cameo)"
       ],
       "firstOnScreen": 2014,
       "id": "yondu-udonta"
@@ -3082,6 +3173,7 @@ window.MCU_DATA = {
       "team": "Cosmic",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
+        "Guardians Vol. 2 (end credits)",
         "Thor: Ragnarok"
       ],
       "firstOnScreen": 2017,
@@ -3170,6 +3262,8 @@ window.MCU_DATA = {
       "appearances": [
         "Guardians of the Galaxy",
         "Guardians Vol. 2",
+        "Avengers: Endgame (cameo)",
+        "Thor: Love and Thunder",
         "Holiday Special",
         "Guardians Vol. 3"
       ],
@@ -3275,7 +3369,7 @@ window.MCU_DATA = {
       "doomsday": "—",
       "deaths": "Died of cancer between Captain Marvel and WandaVision (revealed in WandaVision, 2021).",
       "blipped": "No – survived",
-      "comebackLoophole": "A variant of her (Binary) appears in The Marvels' post-credits scene.",
+      "comebackLoophole": "A variant of her (Binary) appears in The Marvels' mid-credits scene.",
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "Captain Marvel",
@@ -3283,7 +3377,7 @@ window.MCU_DATA = {
       "appearances": [
         "Captain Marvel",
         "Doctor Strange in the Multiverse of Madness (Earth-838 variant)",
-        "The Marvels (post-credits variant)"
+        "The Marvels (mid-credits variant)"
       ],
       "firstOnScreen": 2019,
       "id": "maria-rambeau"
@@ -3370,6 +3464,7 @@ window.MCU_DATA = {
       "team": "Skrulls",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
+        "Captain Marvel (as a child)",
         "Secret Invasion"
       ],
       "firstOnScreen": 2023,
@@ -3731,7 +3826,6 @@ window.MCU_DATA = {
       "team": "Wakanda",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Captain America: Civil War",
         "Black Panther",
         "Avengers: Endgame",
         "Black Panther: Wakanda Forever"
@@ -3803,7 +3897,8 @@ window.MCU_DATA = {
       "appearances": [
         "Captain America: Civil War",
         "Black Panther",
-        "Black Panther: Wakanda Forever"
+        "Black Panther: Wakanda Forever",
+        "Secret Invasion (a Skrull posing as him)"
       ],
       "firstOnScreen": 2016,
       "id": "everett-ross"
@@ -3825,7 +3920,8 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Black Panther",
-        "Black Panther: Wakanda Forever (ancestral plane)"
+        "Black Panther: Wakanda Forever (ancestral plane)",
+        "Eyes of Wakanda (cameo)"
       ],
       "firstOnScreen": 2018,
       "id": "erik-killmonger"
@@ -3869,7 +3965,8 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Black Panther: Wakanda Forever",
-        "Ironheart"
+        "Ironheart",
+        "Marvel Zombies (variant, voice)"
       ],
       "firstOnScreen": 2022,
       "id": "riri-williams-ironheart"
@@ -3932,7 +4029,8 @@ window.MCU_DATA = {
       "team": "Ten Rings",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Shang-Chi"
+        "Shang-Chi",
+        "Marvel Zombies (variant, voice)"
       ],
       "firstOnScreen": 2021,
       "id": "xu-wenwu-the-mandarin"
@@ -3974,7 +4072,8 @@ window.MCU_DATA = {
       "team": "Shang-Chi",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Shang-Chi"
+        "Shang-Chi",
+        "Marvel Zombies (variant, voice)"
       ],
       "firstOnScreen": 2021,
       "id": "katy"
@@ -4061,6 +4160,7 @@ window.MCU_DATA = {
       "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Doctor Strange",
+        "What If…? (voice)",
         "Doctor Strange in the Multiverse of Madness"
       ],
       "firstOnScreen": 2016,
@@ -4080,7 +4180,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "N/A – not dead",
       "team": "Young Avengers",
-      "universe": "Earth-616 (main MCU)",
+      "universe": "The Utopian Parallel, then Earth-616",
       "appearances": [
         "Doctor Strange in the Multiverse of Madness"
       ],
@@ -4094,14 +4194,14 @@ window.MCU_DATA = {
       "status": "Alive before Doomsday",
       "deathYear": "—",
       "doomControl": "Not in the film",
-      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "doomsday": "Not in the film. She's from the Dark Dimension, outside Earth-616's reality; where she was when Battleworld was made isn't shown.",
       "deaths": "Never died.",
       "blipped": "N/A",
       "comebackLoophole": "—",
       "secretWars": "Not announced",
       "comebackChance": "N/A – not dead",
       "team": "Mystic",
-      "universe": "Earth-616 (main MCU)",
+      "universe": "The Dark Dimension",
       "appearances": [
         "Doctor Strange in the Multiverse of Madness (mid-credits)"
       ],
@@ -4255,6 +4355,7 @@ window.MCU_DATA = {
       "appearances": [
         "Spider-Man: Homecoming",
         "Avengers: Infinity War",
+        "Avengers: Endgame (cameo)",
         "Spider-Man: Far From Home",
         "Spider-Man: No Way Home",
         "Spider-Man: Brand New Day"
@@ -4282,7 +4383,8 @@ window.MCU_DATA = {
         "Spider-Man: Homecoming",
         "Avengers: Endgame",
         "Spider-Man: Far From Home",
-        "Spider-Man: No Way Home"
+        "Spider-Man: No Way Home",
+        "Spider-Man: Brand New Day (a memory)"
       ],
       "firstOnScreen": 2016,
       "id": "may-parker"
@@ -4312,19 +4414,20 @@ window.MCU_DATA = {
       "character": "Adrian Toomes / Vulture",
       "actor": "Michael Keaton",
       "inDoomsday": "No",
-      "status": "Alive before Doomsday",
+      "status": "Unknown",
       "deathYear": "—",
       "doomControl": "Not in the film",
-      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "doomsday": "Not in the film. He was last seen in Morbius's world, not his own. By the time the story starts, only three universes are left (the Avengers', the X-Men's and the Fantastic Four's), so that world is gone.",
       "deaths": "Never died. Sent to prison in Spider-Man: Homecoming.",
       "blipped": "Not stated",
       "comebackLoophole": "—",
       "secretWars": "Not announced",
-      "comebackChance": "N/A – not dead",
+      "comebackChance": "Possible",
       "team": "Villain",
-      "universe": "Earth-616 (main MCU)",
+      "universe": "Earth-616 (main MCU), then Earth-688",
       "appearances": [
-        "Spider-Man: Homecoming"
+        "Spider-Man: Homecoming",
+        "Morbius (mid-credits)"
       ],
       "firstOnScreen": 2017,
       "id": "adrian-toomes-vulture"
@@ -4365,9 +4468,14 @@ window.MCU_DATA = {
       "secretWars": "Reported",
       "comebackChance": "Possible",
       "team": "Villains (Sony films)",
-      "universe": "Earth-616 (main MCU)",
+      "universe": "Earth-1127 (Tobey Maguire's Spider-Man world); Andrew Garfield's Spider-Man world",
       "appearances": [
-        "Spider-Man: No Way Home (plus their original films)"
+        "Spider-Man (Green Goblin, 2002)",
+        "Spider-Man 2 (Doctor Octopus)",
+        "Spider-Man 3 (Sandman)",
+        "The Amazing Spider-Man (the Lizard)",
+        "The Amazing Spider-Man 2 (Electro)",
+        "Spider-Man: No Way Home"
       ],
       "firstOnScreen": 2002,
       "id": "no-way-home-villains-green-goblin-doc-ock-electro-sandman-lizard"
@@ -4383,7 +4491,7 @@ window.MCU_DATA = {
       "deaths": "Never died. Leaves the city at the end of Spider-Man: Brand New Day.",
       "blipped": "Not stated",
       "comebackLoophole": "—",
-      "secretWars": "Not announced",
+      "secretWars": "Reported",
       "comebackChance": "N/A – not dead",
       "team": "Mutants",
       "universe": "Earth-616 (main MCU)",
@@ -4430,9 +4538,11 @@ window.MCU_DATA = {
       "team": "Street level",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Daredevil: Born Again (seasons 1–2)",
+        "Marvel's Daredevil (season 2)",
+        "Marvel's The Punisher",
+        "Daredevil: Born Again (season 1)",
         "The Punisher: One Last Kill",
-        "Spider-Man: Brand New Day (plus Netflix's Daredevil and The Punisher)"
+        "Spider-Man: Brand New Day"
       ],
       "firstOnScreen": 2025,
       "id": "frank-castle-punisher"
@@ -4453,10 +4563,12 @@ window.MCU_DATA = {
       "team": "Street level",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
+        "Marvel's Daredevil",
+        "Marvel's The Defenders",
         "Spider-Man: No Way Home (cameo)",
         "She-Hulk",
         "Echo",
-        "Daredevil: Born Again (seasons 1–2) (plus Netflix's Daredevil and The Defenders)"
+        "Daredevil: Born Again (seasons 1–2)"
       ],
       "firstOnScreen": 2021,
       "id": "matt-murdock-daredevil"
@@ -4477,6 +4589,7 @@ window.MCU_DATA = {
       "team": "Villain",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
+        "Marvel's Daredevil",
         "Hawkeye",
         "Echo",
         "Daredevil: Born Again (seasons 1–2)"
@@ -4500,6 +4613,7 @@ window.MCU_DATA = {
       "team": "Villain",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
+        "Marvel's Daredevil",
         "Daredevil: Born Again (seasons 1–2)"
       ],
       "firstOnScreen": 2025,
@@ -4521,7 +4635,9 @@ window.MCU_DATA = {
       "team": "Street level",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Daredevil: Born Again (plus Netflix's Daredevil)"
+        "Marvel's Daredevil",
+        "Marvel's The Defenders",
+        "Daredevil: Born Again"
       ],
       "firstOnScreen": 2025,
       "id": "foggy-nelson"
@@ -4542,7 +4658,11 @@ window.MCU_DATA = {
       "team": "Street level",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Daredevil: Born Again (seasons 1–2)"
+        "Marvel's Daredevil",
+        "Marvel's The Defenders",
+        "Marvel's The Punisher",
+        "Daredevil: Born Again (seasons 1–2)",
+        "The Punisher: One Last Kill (a vision)"
       ],
       "firstOnScreen": 2025,
       "id": "karen-page"
@@ -4563,6 +4683,7 @@ window.MCU_DATA = {
       "team": "Villain",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
+        "Marvel's Daredevil (season 3)",
         "Daredevil: Born Again (seasons 1–2)"
       ],
       "firstOnScreen": 2025,
@@ -4584,7 +4705,9 @@ window.MCU_DATA = {
       "team": "Street level",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Daredevil: Born Again season 2 (plus Netflix's Jessica Jones and The Defenders)"
+        "Marvel's Jessica Jones",
+        "Marvel's The Defenders",
+        "Daredevil: Born Again season 2"
       ],
       "firstOnScreen": 2026,
       "id": "jessica-jones"
@@ -4650,6 +4773,7 @@ window.MCU_DATA = {
       "appearances": [
         "The Falcon and the Winter Soldier",
         "Black Widow (post-credits)",
+        "Black Panther: Wakanda Forever",
         "Thunderbolts*"
       ],
       "firstOnScreen": 2021,
@@ -4671,7 +4795,8 @@ window.MCU_DATA = {
       "team": "Black Widow",
       "universe": "Earth-616 (main MCU)",
       "appearances": [
-        "Black Widow"
+        "Black Widow",
+        "Marvel Zombies (variant, voice)"
       ],
       "firstOnScreen": 2021,
       "id": "melina-vostokoff"
@@ -4690,7 +4815,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Black Widow",
-      "universe": "TVA",
+      "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Black Widow",
         "Thunderbolts*"
@@ -4712,7 +4837,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Slim",
       "team": "Villain",
-      "universe": "TVA",
+      "universe": "Earth-616 (main MCU)",
       "appearances": [
         "Black Widow"
       ],
@@ -4733,7 +4858,7 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "N/A – not dead",
       "team": "TVA",
-      "universe": "TVA",
+      "universe": "Her own branch of the Sacred Timeline",
       "appearances": [
         "Loki (seasons 1–2)"
       ],
@@ -4754,9 +4879,10 @@ window.MCU_DATA = {
       "secretWars": "Not announced",
       "comebackChance": "Possible",
       "team": "TVA",
-      "universe": "TVA",
+      "universe": "A branch of the Sacred Timeline, then the TVA",
       "appearances": [
-        "Loki (season 2)"
+        "Loki (season 2)",
+        "Avengers: Endgame (2026 Encore scene)"
       ],
       "firstOnScreen": 2023,
       "id": "ouroboros-o-b"
@@ -4823,6 +4949,1261 @@ window.MCU_DATA = {
       ],
       "firstOnScreen": 2025,
       "id": "harvey-elder-mole-man"
+    },
+    {
+      "character": "Mr. Paradox",
+      "actor": "Matthew Macfadyen",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Most of the TVA is killed off-screen.",
+      "deaths": "Not confirmed.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "TVA",
+      "universe": "The TVA",
+      "appearances": [
+        "Deadpool & Wolverine"
+      ],
+      "firstOnScreen": 2024,
+      "id": "mr-paradox"
+    },
+    {
+      "character": "Ravonna Renslayer",
+      "actor": "Gugu Mbatha-Raw",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. She was last seen in the Void at the end of time, and her fate isn't mentioned.",
+      "deaths": "Pruned in Loki season 2 (2023), which sent her to the Void rather than killing her.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "TVA",
+      "universe": "A branch of the Sacred Timeline, then the Void",
+      "appearances": [
+        "Loki (seasons 1–2)"
+      ],
+      "firstOnScreen": 2021,
+      "id": "ravonna-renslayer"
+    },
+    {
+      "character": "Miss Minutes",
+      "actor": "Tara Strong (voice)",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Most of the TVA is killed off-screen.",
+      "deaths": "Shut down by O.B. in Loki season 2 (2023), then switched back on in the finale.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "TVA",
+      "universe": "The TVA",
+      "appearances": [
+        "Loki (seasons 1–2)",
+        "Avengers: Endgame (2026 Encore scene, voice)"
+      ],
+      "firstOnScreen": 2021,
+      "id": "miss-minutes"
+    },
+    {
+      "character": "The Watcher (Uatu)",
+      "actor": "Jeffrey Wright (voice)",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. He watches the multiverse from outside it.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Cosmic",
+      "universe": "The Watchers' plane, outside the multiverse",
+      "appearances": [
+        "What If…? (seasons 1–3) (voice)",
+        "I Am Groot (season 2) (voice)",
+        "VisionQuest (cameo)"
+      ],
+      "firstOnScreen": 2021,
+      "id": "uatu-the-watcher"
+    },
+    {
+      "character": "Dormammu",
+      "actor": "Benedict Cumberbatch (voice and motion capture)",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. He rules the Dark Dimension, outside Earth-616's reality; what became of it when Battleworld was made isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Villain",
+      "universe": "The Dark Dimension",
+      "appearances": [
+        "Doctor Strange"
+      ],
+      "firstOnScreen": 2016,
+      "id": "dormammu"
+    },
+    {
+      "character": "J. Jonah Jameson",
+      "actor": "J. K. Simmons",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. The MCU's Jameson lives on Earth-616, which was fused with the Fantastic Four's world to make Battleworld. The first Jameson lives on Tobey Maguire's Earth, which is destroyed in the opening battle. Neither man's fate is shown.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Spider-Man",
+      "universe": "Earth-616 (main MCU); Earth-1127 (Tobey Maguire's Spider-Man world)",
+      "appearances": [
+        "Spider-Man (Sam Raimi's world, 2002)",
+        "Spider-Man 2 (Sam Raimi's world)",
+        "Spider-Man 3 (Sam Raimi's world)",
+        "Spider-Man: Far From Home (mid-credits)",
+        "Venom: Let There Be Carnage (mid-credits, on TV)",
+        "Spider-Man: No Way Home"
+      ],
+      "firstOnScreen": 2002,
+      "id": "j-jonah-jameson"
+    },
+    {
+      "character": "Eddie Brock / Venom",
+      "actor": "Tom Hardy",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "2024 (Venom only)",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. By the time the story starts, only three universes are left (the Avengers', the X-Men's and the Fantastic Four's), so his world is gone.",
+      "deaths": "Venom: The Last Dance (2024) – the Venom symbiote sacrifices himself to destroy the Codex; Eddie survives. A piece of the symbiote was left behind in the MCU's world in Spider-Man: No Way Home.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "Spider-Man",
+      "universe": "Earth-688 (Venom's world)",
+      "appearances": [
+        "Venom",
+        "Venom: Let There Be Carnage",
+        "Spider-Man: No Way Home (mid-credits)",
+        "Venom: The Last Dance"
+      ],
+      "firstOnScreen": 2018,
+      "id": "eddie-brock-venom"
+    },
+    {
+      "character": "Luke Cage",
+      "actor": "Mike Colter",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Jessica Jones",
+        "Marvel's Luke Cage",
+        "Marvel's The Defenders",
+        "Daredevil: Born Again season 2"
+      ],
+      "firstOnScreen": 2015,
+      "id": "luke-cage"
+    },
+    {
+      "character": "Danny Rand / Iron Fist",
+      "actor": "Finn Jones",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Iron Fist",
+        "Marvel's The Defenders",
+        "Marvel's Luke Cage (season 2)"
+      ],
+      "firstOnScreen": 2017,
+      "id": "danny-rand-iron-fist"
+    },
+    {
+      "character": "Claire Temple",
+      "actor": "Rosario Dawson",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Daredevil (seasons 1–2)",
+        "Marvel's Jessica Jones (season 1)",
+        "Marvel's Luke Cage",
+        "Marvel's Iron Fist (season 1)",
+        "Marvel's The Defenders",
+        "Spider-Man: Brand New Day (extended cut)"
+      ],
+      "firstOnScreen": 2015,
+      "id": "claire-temple"
+    },
+    {
+      "character": "Elektra Natchios",
+      "actor": "Élodie Yung",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "2016 (revived)",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Marvel's Daredevil season 2 (2016) – stabbed saving Matt Murdock, then brought back by the Hand. Marvel's The Defenders (2017) – caught in a collapsing building; fate not shown.",
+      "blipped": "Not stated",
+      "comebackLoophole": "Élodie Yung is set to return in Daredevil: Born Again season 3 (2027).",
+      "secretWars": "Not announced",
+      "comebackChance": "Strong",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Daredevil (season 2)",
+        "Marvel's The Defenders"
+      ],
+      "firstOnScreen": 2016,
+      "id": "elektra-natchios"
+    },
+    {
+      "character": "Colleen Wing",
+      "actor": "Jessica Henwick",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Iron Fist",
+        "Marvel's The Defenders",
+        "Marvel's Luke Cage (season 2)"
+      ],
+      "firstOnScreen": 2017,
+      "id": "colleen-wing"
+    },
+    {
+      "character": "Misty Knight",
+      "actor": "Simone Missick",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Luke Cage",
+        "Marvel's The Defenders",
+        "Marvel's Iron Fist (season 2)"
+      ],
+      "firstOnScreen": 2016,
+      "id": "misty-knight"
+    },
+    {
+      "character": "Stick",
+      "actor": "Scott Glenn",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2017,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Marvel's The Defenders (2017) – killed by Elektra.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Daredevil (seasons 1–2)",
+        "Marvel's The Defenders"
+      ],
+      "firstOnScreen": 2015,
+      "id": "stick"
+    },
+    {
+      "character": "Kilgrave",
+      "actor": "David Tennant",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2015,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Marvel's Jessica Jones season 1 (2015) – Jessica breaks his neck.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Villain",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Jessica Jones"
+      ],
+      "firstOnScreen": 2015,
+      "id": "kilgrave"
+    },
+    {
+      "character": "Billy Russo",
+      "actor": "Ben Barnes",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2019,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Marvel's The Punisher season 2 (2019) – shot by Frank Castle.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Villain",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's The Punisher"
+      ],
+      "firstOnScreen": 2017,
+      "id": "billy-russo-jigsaw"
+    },
+    {
+      "character": "White Tiger (Hector Ayala and Angela del Toro)",
+      "actor": "Kamar de los Reyes, Camila Rodriguez",
+      "inDoomsday": "No",
+      "status": "Alive (one killed)",
+      "deathYear": "2025 (Hector)",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Daredevil: Born Again (2025) – Hector is shot on patrol by the policeman Cole North.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Daredevil: Born Again (seasons 1–2)"
+      ],
+      "firstOnScreen": 2025,
+      "id": "white-tiger-hector-ayala-angela-del-toro"
+    },
+    {
+      "character": "Jack Duquesne / Swordsman",
+      "actor": "Tony Dalton",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Street level",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Hawkeye",
+        "Daredevil: Born Again (seasons 1–2)"
+      ],
+      "firstOnScreen": 2021,
+      "id": "jack-duquesne-swordsman"
+    },
+    {
+      "character": "Daisy Johnson / Quake",
+      "actor": "Chloe Bennet",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "S.H.I.E.L.D.",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Agents of S.H.I.E.L.D."
+      ],
+      "firstOnScreen": 2013,
+      "id": "daisy-johnson-quake"
+    },
+    {
+      "character": "Melinda May",
+      "actor": "Ming-Na Wen",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "S.H.I.E.L.D.",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Agents of S.H.I.E.L.D."
+      ],
+      "firstOnScreen": 2013,
+      "id": "melinda-may"
+    },
+    {
+      "character": "Edwin Jarvis",
+      "actor": "James D'Arcy",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "Unknown",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film.",
+      "deaths": "Not shown. He's last seen in 1970, long before the main story.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Iron Man",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Marvel's Agent Carter",
+        "Avengers: Endgame (1970 scene)"
+      ],
+      "firstOnScreen": 2015,
+      "id": "edwin-jarvis"
+    },
+    {
+      "character": "Abraham Erskine",
+      "actor": "Stanley Tucci",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2011,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Captain America: The First Avenger (2011) – shot by a Hydra spy in 1943, moments after his serum works.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Captain America",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Captain America: The First Avenger"
+      ],
+      "firstOnScreen": 2011,
+      "id": "abraham-erskine"
+    },
+    {
+      "character": "J.A.R.V.I.S.",
+      "actor": "Paul Bettany (voice), James D'Arcy",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": "2026 (before the film)",
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "VisionQuest (2026) – deletes himself to save Vision and the other A.I.s.",
+      "blipped": "N/A",
+      "comebackLoophole": "He's software and has survived being destroyed before. The show's writer hasn't ruled out a backup.",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "Iron Man",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Iron Man",
+        "Iron Man 2",
+        "The Avengers",
+        "Iron Man 3",
+        "Avengers: Age of Ultron",
+        "VisionQuest"
+      ],
+      "firstOnScreen": 2008,
+      "id": "j-a-r-v-i-s"
+    },
+    {
+      "character": "F.R.I.D.A.Y.",
+      "actor": "Kerry Condon (voice), Orla Brady",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "VisionQuest (2026) – seems to be deleted by Ultron, who was really saving her.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Iron Man",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Avengers: Age of Ultron",
+        "Captain America: Civil War",
+        "Spider-Man: Homecoming",
+        "Avengers: Infinity War",
+        "Avengers: Endgame",
+        "VisionQuest",
+        "Marvel Zombies (variant, voice)"
+      ],
+      "firstOnScreen": 2015,
+      "id": "f-r-i-d-a-y"
+    },
+    {
+      "character": "Ho Yinsen",
+      "actor": "Shaun Toub",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2008,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Iron Man (2008) – shot while buying Tony time to escape.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Iron Man",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Iron Man",
+        "Iron Man 3 (cameo)"
+      ],
+      "firstOnScreen": 2008,
+      "id": "ho-yinsen"
+    },
+    {
+      "character": "Justin Hammer",
+      "actor": "Sam Rockwell",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Villain",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Iron Man 2",
+        "Marvel One-Shots (All Hail the King)",
+        "What If…? (voice)"
+      ],
+      "firstOnScreen": 2010,
+      "id": "justin-hammer"
+    },
+    {
+      "character": "Luis",
+      "actor": "Michael Peña",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Ant-Man family",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Ant-Man",
+        "Ant-Man and the Wasp"
+      ],
+      "firstOnScreen": 2015,
+      "id": "luis"
+    },
+    {
+      "character": "Jimmy Woo",
+      "actor": "Randall Park",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Government",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Ant-Man and the Wasp",
+        "WandaVision",
+        "Ant-Man and the Wasp: Quantumania (cameo)",
+        "Marvel Zombies (variant, voice)"
+      ],
+      "firstOnScreen": 2018,
+      "id": "jimmy-woo"
+    },
+    {
+      "character": "Bill Foster",
+      "actor": "Laurence Fishburne",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Ant-Man family",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Ant-Man and the Wasp",
+        "What If…? (voice)"
+      ],
+      "firstOnScreen": 2018,
+      "id": "bill-foster"
+    },
+    {
+      "character": "Darren Cross / Yellowjacket / M.O.D.O.K.",
+      "actor": "Corey Stoll",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2023,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Ant-Man (2015) – shrinks into the Quantum Realm and is thought dead. Quantumania (2023) – dies helping to bring down Kang.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Villain",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Ant-Man",
+        "Ant-Man and the Wasp: Quantumania"
+      ],
+      "firstOnScreen": 2015,
+      "id": "darren-cross-yellowjacket-m-o-d-o-k"
+    },
+    {
+      "character": "Darcy Lewis",
+      "actor": "Kat Dennings",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Misc.",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Thor",
+        "Thor: The Dark World",
+        "WandaVision",
+        "Thor: Love and Thunder",
+        "What If…? (voice)"
+      ],
+      "firstOnScreen": 2011,
+      "id": "darcy-lewis"
+    },
+    {
+      "character": "Erik Selvig",
+      "actor": "Stellan Skarsgård",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Turned to dust by Thanos, then brought back.",
+      "blipped": "Yes – dusted",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Misc.",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Thor",
+        "The Avengers",
+        "Thor: The Dark World",
+        "Avengers: Age of Ultron",
+        "Thor: Love and Thunder"
+      ],
+      "firstOnScreen": 2011,
+      "id": "erik-selvig"
+    },
+    {
+      "character": "Skurge / The Executioner",
+      "actor": "Karl Urban",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2017,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Thor: Ragnarok (2017) – dies holding off Hela's army so the Asgardians can escape.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Asgard",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Thor: Ragnarok",
+        "What If…? (silent cameo)"
+      ],
+      "firstOnScreen": 2017,
+      "id": "skurge"
+    },
+    {
+      "character": "Surtur",
+      "actor": "Clancy Brown (voice), Taika Waititi (motion capture)",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "Unknown",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film.",
+      "deaths": "Thor: Ragnarok (2017) – last seen destroying Asgard; his own fate isn't shown.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "Villain",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Thor: Ragnarok"
+      ],
+      "firstOnScreen": 2017,
+      "id": "surtur"
+    },
+    {
+      "character": "Brock Rumlow / Crossbones",
+      "actor": "Frank Grillo",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2016,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Captain America: Civil War (2016) – sets off his own bomb in Lagos.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "HYDRA",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Captain America: The Winter Soldier",
+        "Captain America: Civil War",
+        "Avengers: Endgame (2012 scenes)",
+        "What If…? (voice)"
+      ],
+      "firstOnScreen": 2014,
+      "id": "brock-rumlow-crossbones"
+    },
+    {
+      "character": "Baron Wolfgang von Strucker",
+      "actor": "Thomas Kretschmann",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2015,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Avengers: Age of Ultron (2015) – killed in his cell by Ultron.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "HYDRA",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Captain America: The Winter Soldier (mid-credits)",
+        "Avengers: Age of Ultron"
+      ],
+      "firstOnScreen": 2014,
+      "id": "wolfgang-von-strucker"
+    },
+    {
+      "character": "Ruth Bat-Seraph",
+      "actor": "Shira Haas",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "U.S. government",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Captain America: Brave New World"
+      ],
+      "firstOnScreen": 2025,
+      "id": "ruth-bat-seraph"
+    },
+    {
+      "character": "Seth Voelker / Sidewinder",
+      "actor": "Giancarlo Esposito",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Villain",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Captain America: Brave New World"
+      ],
+      "firstOnScreen": 2025,
+      "id": "seth-voelker-sidewinder"
+    },
+    {
+      "character": "Sonya Falsworth",
+      "actor": "Olivia Colman",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Government",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Secret Invasion"
+      ],
+      "firstOnScreen": 2023,
+      "id": "sonya-falsworth"
+    },
+    {
+      "character": "T'Chaka",
+      "actor": "John Kani, Atandwa Kani",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2016,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Captain America: Civil War (2016) – killed by Zemo's bomb in Vienna.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Wakanda",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Captain America: Civil War",
+        "Black Panther",
+        "What If…? (voice)"
+      ],
+      "firstOnScreen": 2016,
+      "id": "t-chaka"
+    },
+    {
+      "character": "W'Kabi",
+      "actor": "Daniel Kaluuya",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Wakanda",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Black Panther"
+      ],
+      "firstOnScreen": 2018,
+      "id": "w-kabi"
+    },
+    {
+      "character": "Attuma",
+      "actor": "Alex Livinalli",
+      "inDoomsday": "Yes",
+      "status": "Unknown",
+      "deathYear": "Unknown",
+      "doomControl": "Unclear",
+      "doomsday": "In the cast, fighting for Talokan, but the recaps don't say what happens to him.",
+      "deaths": "Not confirmed dead.",
+      "blipped": "Not stated",
+      "comebackLoophole": "No death reported.",
+      "secretWars": "Not announced",
+      "comebackChance": "Strong",
+      "team": "Talokan",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Black Panther: Wakanda Forever",
+        "Avengers: Doomsday"
+      ],
+      "firstOnScreen": 2022,
+      "id": "attuma"
+    },
+    {
+      "character": "Khonshu",
+      "actor": "F. Murray Abraham (voice), Karim El Hakim",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Moon Knight",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Moon Knight",
+        "Marvel Zombies (variant, voice)"
+      ],
+      "firstOnScreen": 2022,
+      "id": "khonshu"
+    },
+    {
+      "character": "Agatha's coven (Lilia Calderu, Jennifer Kale, Alice Wu-Gulliver)",
+      "actor": "Patti LuPone, Sasheer Zamata, Ali Ahn",
+      "inDoomsday": "No",
+      "status": "Dead (Jennifer survived)",
+      "deathYear": "2024 (Lilia and Alice)",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Agatha All Along (2024) – Alice's power is drained by a possessed Agatha; Lilia brings a room down on the Salem Seven and herself. Jennifer Kale walks away.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Witches",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Agatha All Along"
+      ],
+      "firstOnScreen": 2024,
+      "id": "agatha-s-coven-lilia-jennifer-alice"
+    },
+    {
+      "character": "Stakar Ogord",
+      "actor": "Sylvester Stallone",
+      "inDoomsday": "No",
+      "status": "Alive before Doomsday",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Their universe (Earth-616) was fused with the Fantastic Four's world to make Battleworld, where survivors were given new memories; their fate isn't shown.",
+      "deaths": "Never died.",
+      "blipped": "Not stated",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Ravagers",
+      "universe": "Earth-616 (main MCU)",
+      "appearances": [
+        "Guardians of the Galaxy Vol. 2",
+        "Guardians of the Galaxy Vol. 3"
+      ],
+      "firstOnScreen": 2017,
+      "id": "stakar-ogord"
+    },
+    {
+      "character": "Kahhori",
+      "actor": "Devery Jacobs (voice)",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. By the time the story starts, only three universes are left (the Avengers', the X-Men's and the Fantastic Four's), so her world is gone.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "What If…?",
+      "universe": "What If…? (Kahhori's world)",
+      "appearances": [
+        "What If…? (seasons 2–3) (voice)"
+      ],
+      "firstOnScreen": 2023,
+      "id": "kahhori"
+    },
+    {
+      "character": "Cletus Kasady / Carnage",
+      "actor": "Woody Harrelson",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2021,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "Venom: Let There Be Carnage (2021) – Venom eats the symbiote, then bites off Kasady's head.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Villains (Sony films)",
+      "universe": "Earth-688 (Venom's world)",
+      "appearances": [
+        "Venom (mid-credits)",
+        "Venom: Let There Be Carnage"
+      ],
+      "firstOnScreen": 2018,
+      "id": "cletus-kasady-carnage"
+    },
+    {
+      "character": "Michael Morbius",
+      "actor": "Jared Leto",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. By the time the story starts, only three universes are left (the Avengers', the X-Men's and the Fantastic Four's), so his world is gone.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "Spider-Man (Sony films)",
+      "universe": "Earth-688 (Venom's world)",
+      "appearances": [
+        "Morbius"
+      ],
+      "firstOnScreen": 2022,
+      "id": "michael-morbius"
+    },
+    {
+      "character": "Sergei Kravinoff / Kraven the Hunter",
+      "actor": "Aaron Taylor-Johnson",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. By the time the story starts, only three universes are left (the Avengers', the X-Men's and the Fantastic Four's), so his world is gone.",
+      "deaths": "Mauled by a lion as a boy and brought back by Calypso's serum (Kraven the Hunter, 2024).",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "Spider-Man (Sony films)",
+      "universe": "Earth-688 (Venom's world)",
+      "appearances": [
+        "Kraven the Hunter"
+      ],
+      "firstOnScreen": 2024,
+      "id": "sergei-kravinoff-kraven"
+    },
+    {
+      "character": "Gwen Stacy (Emma Stone)",
+      "actor": "Emma Stone",
+      "inDoomsday": "No",
+      "status": "Dead",
+      "deathYear": 2014,
+      "doomControl": "Died before Doomsday",
+      "doomsday": "—",
+      "deaths": "The Amazing Spider-Man 2 (2014) – falls in a clock tower; Peter's web catches her too late.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Spider-Man (Sony films)",
+      "universe": "Andrew Garfield's Spider-Man world",
+      "appearances": [
+        "The Amazing Spider-Man",
+        "The Amazing Spider-Man 2"
+      ],
+      "firstOnScreen": 2012,
+      "id": "gwen-stacy"
+    },
+    {
+      "character": "Mary Jane Watson (Kirsten Dunst)",
+      "actor": "Kirsten Dunst",
+      "inDoomsday": "No",
+      "status": "Presumed dead",
+      "deathYear": "2026 (presumed)",
+      "doomControl": "Presumed dead in Doomsday",
+      "doomsday": "Not in the film. Her world, Tobey Maguire's, is destroyed in the opening battle, and the recaps don't mention her.",
+      "deaths": "Avengers: Doomsday (2026) – presumed, with her world.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "Spider-Man (Sony films)",
+      "universe": "Earth-1127 (Tobey Maguire's Spider-Man world)",
+      "appearances": [
+        "Spider-Man (Sam Raimi's world, 2002)",
+        "Spider-Man 2 (Sam Raimi's world)",
+        "Spider-Man 3 (Sam Raimi's world)"
+      ],
+      "firstOnScreen": 2002,
+      "id": "mary-jane-watson"
+    },
+    {
+      "character": "Miles Morales / Spider-Man",
+      "actor": "Shameik Moore (voice)",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Doomsday says only three universes are left when it begins, but the animated Spider-Verse films haven't touched on that, and their story goes on in June 2027.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "Kevin Feige has said Miles will come to live action after Beyond the Spider-Verse (2027).",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Spider-Man (Sony films)",
+      "universe": "Earth-1610 (the animated Spider-Verse)",
+      "appearances": [
+        "Spider-Man: Into the Spider-Verse (voice)",
+        "Spider-Man: Across the Spider-Verse (voice)"
+      ],
+      "firstOnScreen": 2018,
+      "id": "miles-morales"
+    },
+    {
+      "character": "Gwen Stacy / Spider-Woman (Spider-Verse)",
+      "actor": "Hailee Steinfeld (voice)",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Doomsday says only three universes are left when it begins, but the animated Spider-Verse films haven't touched on that, and their story goes on in June 2027.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Spider-Man (Sony films)",
+      "universe": "Earth-65 (the animated Spider-Verse)",
+      "appearances": [
+        "Spider-Man: Into the Spider-Verse (voice)",
+        "Spider-Man: Across the Spider-Verse (voice)"
+      ],
+      "firstOnScreen": 2018,
+      "id": "gwen-stacy-spider-woman"
+    },
+    {
+      "character": "Miguel O'Hara / Spider-Man 2099",
+      "actor": "Oscar Isaac (voice)",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. Doomsday says only three universes are left when it begins, but the animated Spider-Verse films haven't touched on that, and their story goes on in June 2027.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "N/A – not dead",
+      "team": "Spider-Man (Sony films)",
+      "universe": "Earth-928 (the animated Spider-Verse)",
+      "appearances": [
+        "Spider-Man: Into the Spider-Verse (post-credits, voice)",
+        "Spider-Man: Across the Spider-Verse (voice)"
+      ],
+      "firstOnScreen": 2018,
+      "id": "miguel-o-hara-spider-man-2099"
+    },
+    {
+      "character": "Nathan Summers / Cable",
+      "actor": "Josh Brolin",
+      "inDoomsday": "No",
+      "status": "Unknown",
+      "deathYear": "—",
+      "doomControl": "Not in the film",
+      "doomsday": "Not in the film. The X-Men's Earth is destroyed, but he comes from its future, and nothing says where he was.",
+      "deaths": "Never died.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Possible",
+      "team": "X-Men (Fox universe)",
+      "universe": "Earth-10005 (Fox X-Men world)",
+      "appearances": [
+        "Deadpool 2"
+      ],
+      "firstOnScreen": 2018,
+      "id": "cable"
+    },
+    {
+      "character": "Piotr Rasputin / Colossus",
+      "actor": "Daniel Cudmore, Stefan Kapičić (voice)",
+      "inDoomsday": "No",
+      "status": "Presumed dead",
+      "deathYear": "2026 (presumed)",
+      "doomControl": "Presumed dead in Doomsday",
+      "doomsday": "Not in the film. The X-Men's Earth is destroyed, and most of its people are counted as dead.",
+      "deaths": "Avengers: Doomsday (2026) – presumed, with his world.",
+      "blipped": "N/A",
+      "comebackLoophole": "—",
+      "secretWars": "Not announced",
+      "comebackChance": "Slim",
+      "team": "X-Men (Fox universe)",
+      "universe": "Earth-10005 (Fox X-Men world)",
+      "appearances": [
+        "X2",
+        "X-Men: The Last Stand",
+        "X-Men: Days of Future Past",
+        "Deadpool",
+        "Deadpool 2",
+        "Deadpool & Wolverine"
+      ],
+      "firstOnScreen": 2003,
+      "id": "colossus"
     }
   ]
 };

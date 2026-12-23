@@ -168,7 +168,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
     summary: [
       `[[cassie-lang|Cassie Lang]] has built a device to map the Quantum Realm, and it pulls her, [[scott-lang-ant-man|Scott]], [[hope-van-dyne-wasp|Hope]], [[hank-pym|Hank]] and [[janet-van-dyne|Janet]] into it. Janet has never told them what happened to her there.`,
       `She met a stranded man there, helped him fix his ship, then learned he was [[kang-he-who-remains-variants|Kang the Conqueror]], exiled by his own variants, and used Pym particles to put its power core out of his reach, trapping him. Kang has ruled the realm since. He promises to send Scott home with Cassie if Scott helps him take the core back.`,
-      `The family and the realm's rebels fight Kang, who is pulled into his own engine's core. In the mid-credits scene the Council of Kangs, thousands of his variants, gathers; in the post-credits scene Loki and Mobius watch another variant, Victor Timely, on stage in 1901.`,
+      `The family and the realm's rebels fight Kang, who is pulled into his own engine's core. In the mid-credits scene the Council of Kangs, thousands of his variants, gathers; in the post-credits scene Loki and Mobius watch another variant, Victor Timely, on stage at the 1893 Chicago World's Fair, a scene from _Loki_ season 2.`,
     ],
     matters: `The Kang story was meant to lead into _Avengers: The Kang Dynasty_. After Marvel let Jonathan Majors go in 2023, that film became Doomsday, with Doom as the villain. Scott dies in Doomsday inside a cannon Doom has taken over, and Cassie is last seen as the final catastrophe hits Earth-616.`,
   },
@@ -289,12 +289,20 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
       `Peter calms the Hulk and talks Jean out of killing Damage Control's director, Bill Metzger, then is critically wounded shielding her from a shot fired by [[frank-castle-punisher|Frank Castle]]. He wakes up in a hospital with a remorseful Castle beside him, and at the end Jean leaves the city. [[ned-leeds|Ned]] gets his memory of Peter back; [[mj-michelle-jones-watson|MJ]] doesn't. The post-credits scene shows Peter's tracker signal leaving Earth.`,
     ],
     matters: `Brand New Day's post-credits scene shows Peter's signal leaving Earth, and Doomsday shows him frozen in Doom's vault. And Jean Grey, separate from Famke Janssen's Fox version, arrives in the main MCU.`,
+    trivia: [
+      `The extended cut, _[Brand New] Brand New Day_ (December 4, 2026), is ten minutes longer. It adds Claire Temple, the nurse from the Netflix shows, a new scene between Peter and MJ, and two new credits scenes.`,
+      `It made $2.54 billion, the most of any 2026 film so far and the third most of all time.`,
+    ],
   },
 
   "visionquest": {
     summary: [
-      `The rebuilt [[vision|Vision]], who flew off at the end of {{wandavision|WandaVision}}, searches for who he is. [[ultron|Ultron]], whom Vision had uploaded into his own mind, comes back. [[jocasta|Jocasta]] is introduced.`,
-      `Vision is struck down twice, and both times Wanda's sons bring him back: [[tommy-maximoff-speed|Tommy]] early on, and Tommy and [[billy-maximoff-wiccan|Billy]] together in the finale, which reunites the twins. Ultron gets a body back and survives, and Jocasta is killed; an end-credits scene shows Ultron holding her data drive. Another shows [[victor-von-doom-doctor-doom|Doom]] waking [[wanda-maximoff-scarlet-witch|Wanda]] at Mount Wundagore, where she seemed to die in {{doctor-strange-in-the-multiverse-of-madness|Multiverse of Madness}}.`,
+      `The rebuilt [[vision|Vision]], who flew off at the end of {{wandavision|WandaVision}}, is living as a human in an Edinburgh pub. He has his old self's memories but doesn't feel they're his. Inside his mind he keeps house with Tony Stark's old A.I.s, who appear there as people: [[j-a-r-v-i-s|J.A.R.V.I.S.]], [[f-r-i-d-a-y|F.R.I.D.A.Y.]] and E.D.I.T.H. among them. In the attic he keeps a prisoner, [[ultron|Ultron]].`,
+      `A bounty hunter called Paladin comes for Vision, and in London catches a teenage thief who says he's Vision's son. It's [[tommy-maximoff-speed|Tommy]], in the body of a boy who drowned. Vision is mortally wounded rescuing him. J.A.R.V.I.S. deletes himself to keep Vision going, and Tommy uses his speed to restart him.`,
+      `Father and son go after the Butcherbird Killer, who turns out to be [[jocasta|Jocasta]], a synthetic woman made from the mind of a dead scientist. Vision can't beat her, so he hands Ultron control of his body. Ultron locks him inside his own head and walks off with Tommy. To get back out, Vision has to lower the wall that kept Ultron away from the outside world.`,
+      `Deep in his own mind, Vision meets the Vision he used to be, and the first synthetic man: J.I.M., built in 1939 by Phineas Horton, a scientist grieving for his son. He comes out of it accepting that the old memories are his, and so is Tommy.`,
+      `The man who put a price on Vision is Phineas's grandson, Virgil Horton. He made Jocasta out of his late wife, and he wants Vision's body for himself so they can be together. In the finale he destroys Jocasta when she turns on him. Ultron gets a body back, kills him and turns on humanity. Vision traps Ultron in a sitcom, as Wanda once did to a town, and gets him to face his grief. It seems to kill them both. [[tommy-maximoff-speed|Tommy]] and [[billy-maximoff-wiccan|Billy]] bring Vision back together, and Ultron turns out to have survived too.`,
+      `Two scenes follow. Ultron has kept Jocasta's data drive, and [[victor-von-doom-doctor-doom|Doom]], hooded, wakes [[wanda-maximoff-scarlet-witch|Wanda]] at Mount Wundagore, where she seemed to die in {{doctor-strange-in-the-multiverse-of-madness|Multiverse of Madness}}.`,
     ],
     matters: `The last stop before Doomsday, and the one that reveals Wanda is alive: Doomsday shows her frozen at the center of Doom's vault.`,
   },

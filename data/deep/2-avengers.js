@@ -1,12 +1,17 @@
-/* In depth, part 2 of 4: the Avengers and their circle.
+/* In depth, part 2 of 10: the Avengers and their circle.
    Each entry: moments [[title-id, text]], bonds [[character-id, text]], powers, comics, questions[].
    On-screen facts after 2025 come only from the guide's own data; "comics" sections are about the comics. */
 window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "thor-odinson": {
     moments: [
       ["thor", `Banished and powerless, offers his life to save his friends, which makes him worthy again: Mjolnir flies to his hand.`],
+      ["the-avengers", `Comes to take [[loki-original|Loki]] home, fights Tony and Steve over him, and sees him kill [[phil-coulson|Coulson]]. After the battle of New York he takes his brother and the Tesseract back to Asgard.`],
+      ["thor-the-dark-world", `Breaks Loki out of prison so they can save [[jane-foster-mighty-thor|Jane]] from the Aether, after his [[frigga|mother]] is killed. He turns down the throne without noticing that Loki is the one sitting on it.`],
+      ["avengers-age-of-ultron", `Wanda shows him a vision of Asgard's ruin. He looks for answers with [[erik-selvig|Erik Selvig]], learns about the Infinity Stones, and brings [[vision|Vision]] to life with lightning.`],
+      ["doctor-strange", `In the mid-credits scene he asks Strange to help him find [[odin|Odin]], over a glass of beer that keeps refilling itself.`],
       ["thor-ragnarok", `Loses Mjolnir and an eye to Hela, and learns his power was always his own.`],
       ["avengers-infinity-war", `Forges Stormbreaker, then hits Thanos in the chest instead of the head, and Thanos snaps.`],
+      ["avengers-endgame", `Cuts off Thanos's head when it's too late to matter, then drinks through five years in New Asgard. Seeing his mother again in 2013 steadies him, and he finds he can still lift Mjolnir. He leaves the throne to [[valkyrie|Valkyrie]] and goes off with the Guardians.`],
       ["thor-love-and-thunder", `Loses Jane, and takes in Gorr's daughter, Love.`],
       ["avengers-doomsday", `Unleashes the Odinforce, nearly defeats Doom and tears off his mask. Seeing Tony's face, he hesitates, and Doom blasts him through the chest. His body is sent to Valhalla.`],
     ],
@@ -29,6 +34,8 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["the-avengers", `Leads the Chitauri invasion of New York and is beaten by the Avengers.`],
       ["avengers-endgame", `In 2012, during the time heist, he grabs the Tesseract and escapes, splitting off his own branch of time.`],
       ["loki", `Arrested by the TVA, he works with [[mobius-m-mobius|Mobius]], falls for [[sylvie|Sylvie]], and in season 2 takes hold of the dying timelines himself, becoming the God of Stories at the heart of the multiverse.`],
+      ["avengers-endgame", `The 2026 re-release adds a Loki to its ending: he visits Steve and Peggy and says he can help them both.`],
+      ["ant-man-and-the-wasp-quantumania", `In the post-credits scene he and [[mobius-m-mobius|Mobius]] watch Victor Timely, a [[kang-he-who-remains-variants|Kang]] variant, give a talk on time. Mobius sees an inventor. Loki is frightened.`],
       ["avengers-doomsday", `Found dead at the end of time. Doom killed him and tore the World Heart out through his chest.`],
     ],
     bonds: [
@@ -48,7 +55,9 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
 
   "mobius-m-mobius": {
     moments: [
+      ["avengers-endgame", `In a mid-credits scene added in 2026 he, [[ouroboros-o-b|O.B.]] and Casey watch two universes fire on each other as they collide.`],
       ["loki", `Recruits Loki to hunt Sylvie, becomes his friend, and learns the TVA's agents are variants whose real lives were taken from them. In season 2 he looks in on his own life on Earth as a man called Don, and chooses not to step in.`],
+      ["ant-man-and-the-wasp-quantumania", `In the post-credits scene he sits through Victor Timely's show with Loki and can't see what's so terrifying about him.`],
       ["avengers-doomsday", `Killed off-screen with most of the TVA. The "Mobius" Thor and Steve meet is one of Doom's witches in disguise.`],
     ],
     bonds: [
@@ -57,7 +66,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["ouroboros-o-b", `The TVA's repairman, who helped them try to save the Loom.`],
     ],
     powers: `None. He's an analyst with a gift for reading people, and a love of jet skis.`,
-    comics: `Created by Walt Simonson in _Fantastic Four_ #353 (1991), as a TVA bureaucrat drawn to look like Marvel editor Mark Gruenwald.`,
+    comics: `Created by Walt Simonson in _Fantastic Four_ #346 (1990), as a TVA bureaucrat drawn to look like Marvel editor Mark Gruenwald.`,
     questions: [
       `TVA agents are variants taken from their timelines. Could another version of him, like Don, still exist?`,
     ],
@@ -67,8 +76,10 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["ant-man", `A burglar out of prison takes on the Ant-Man suit to be a better father to Cassie, and escapes the Quantum Realm.`],
       ["captain-america-civil-war", `Turns giant at the airport fight on Steve's side, and ends up under house arrest.`],
+      ["ant-man-and-the-wasp", `Days before his house arrest ends he's pulled into the search for [[janet-van-dyne|Janet van Dyne]], who has left a message in his head. In the mid-credits scene he's inside the Quantum Realm when Hank, Hope and Janet turn to dust.`],
       ["avengers-endgame", `Gets out of the Quantum Realm after five years and comes up with the time heist.`],
       ["ant-man-and-the-wasp-quantumania", `Fights Kang to get Cassie home.`],
+      ["marvel-zombies", `In this world he's only a head, cured of the virus and still talking. He dies in the last battle.`],
       ["avengers-doomsday", `Works the cannon on Earth-828 with Johnny Storm and Red Guardian, shrinks inside it to destroy it after Doom takes it over, gives Cassie the family sponge-cake recipe over the phone, and dies when it blows.`],
     ],
     bonds: [
@@ -79,7 +90,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["alexei-shostakov-red-guardian", `Also on his cannon team.`],
     ],
     powers: `Hank Pym's suit lets him shrink to the size of an ant, or smaller, into the Quantum Realm, and grow as tall as a building. He can talk to ants.`,
-    comics: `Created by David Michelinie and John Byrne in _Marvel Premiere_ #47 (1979): a thief who stole the suit to save the doctor who could cure his daughter. He died in _Avengers Disassembled_ (2004) and came back in _Avengers: The Children's Crusade_.`,
+    comics: `Created by David Michelinie, Bob Layton and John Byrne. He first turned up in _The Avengers_ #181 and became Ant-Man in _Marvel Premiere_ #47 (both 1979): a thief who stole the suit to save the doctor who could cure his daughter. He died in _Avengers Disassembled_ (2004) and came back in _Avengers: The Children's Crusade_.`,
     questions: [
       `His death is shown on screen. Will Cassie carry the Ant-Man legacy into _Secret Wars_?`,
     ],
@@ -88,6 +99,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "cassie-lang": {
     moments: [
       ["ant-man", `Scott's young daughter, who thinks he's a hero before anyone else does.`],
+      ["ant-man-and-the-wasp", `Still a child, she tells her dad he needs a partner to watch his back, and offers herself.`],
       ["avengers-endgame", `Grown up by the time Scott gets out of the Quantum Realm.`],
       ["ant-man-and-the-wasp-quantumania", `Builds the device that maps the Quantum Realm, gets her own suit and fights Kang.`],
       ["avengers-doomsday", `Takes Scott's last call, then is last seen as the final catastrophe hits Earth-616.`],
@@ -107,6 +119,10 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "sam-wilson-captain-america": {
     moments: [
       ["captain-america-the-winter-soldier", `Meets Steve running in Washington ("On your left") and flies beside him against HYDRA.`],
+      ["avengers-age-of-ultron", `He's still looking for Bucky on Steve's behalf. By the end he's one of the new Avengers.`],
+      ["ant-man", `Guards the Avengers' base, loses a fight to a man too small to see, and goes looking for him.`],
+      ["captain-america-civil-war", `Stands by Steve against the Accords and fights for him at the airport. Locked up on the Raft, he tells Tony where Steve has gone.`],
+      ["avengers-infinity-war", `On the run with Steve and [[natasha-romanoff-black-widow|Natasha]], he fights in Edinburgh and Wakanda, and turns to dust while Rhodey is calling his name.`],
       ["avengers-endgame", `Comes through the portal first, "On your left," and later receives the shield.`],
       ["the-falcon-and-the-winter-soldier", `Gives up the shield, then takes it back, and becomes Captain America.`],
       ["captain-america-brave-new-world", `Talks down the Red Hulk, President Ross, in his first film as Cap.`],
@@ -136,13 +152,22 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `A flight suit with the Falcon wings.`,
     comics: `Introduced in _Captain America: Sam Wilson_ (2015), where an experiment fuses him with a falcon, giving him wings of his own, and he becomes the new Falcon.`,
+    questions: [
+      `He's in the vault with Sam, the man who gave him the wings. Does he get a bigger part in the breakout than he had in the attack?`,
+    ],
   },
 
   "bucky-barnes-winter-soldier": {
     moments: [
       ["captain-america-the-first-avenger", `Falls from a HYDRA train in the Alps and is presumed dead.`],
       ["captain-america-the-winter-soldier", `Revealed as HYDRA's brainwashed assassin, and pulls Steve out of the river.`],
+      ["ant-man", `His metal arm is caught in a vise while Steve and Sam work out who they can trust.`],
       ["captain-america-civil-war", `Framed for the Accords bombing. Footage shows him killing Tony's parents in 1991.`],
+      ["black-panther", `In the post-credits scene he wakes up in a hut in Wakanda, free of HYDRA's conditioning thanks to [[shuri-black-panther|Shuri]].`],
+      ["avengers-infinity-war", `[[t-challa-black-panther|T'Challa]] brings him a new arm. He fights in Wakanda beside [[rocket|Rocket]], and is the first hero we see turn to dust.`],
+      ["avengers-endgame", `Comes back for the last battle. When Steve leaves to return the Stones, Bucky says goodbye as if he knows he's staying in the past.`],
+      ["the-falcon-and-the-winter-soldier", `Works through a list of people the Winter Soldier hurt, and can't bring himself to tell his friend Yori that he killed his son. He and Sam start out as rivals and end up as partners. He tells Yori the truth.`],
+      ["captain-america-brave-new-world", `Visits Sam while [[joaquin-torres-falcon|Joaquin]] is in surgery and talks him out of doubting himself. He's running for Congress.`],
       ["thunderbolts", `Now a congressman, joins Yelena's team and becomes one of the New Avengers.`],
       ["avengers-doomsday", `Part of Sam's attack on Latveria, and frozen in Doom's vault.`],
     ],
@@ -163,6 +188,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["black-panther", `Wakanda's young head of technology, who builds her brother's suits.`],
       ["avengers-infinity-war", `Tries to remove the Mind Stone from Vision without killing him, and runs out of time.`],
+      ["avengers-endgame", `Steps out of the first portal beside [[t-challa-black-panther|T'Challa]] and [[okoye|Okoye]], and fights in the last battle.`],
       ["black-panther-wakanda-forever", `Remakes the heart-shaped herb, becomes Black Panther, beats Namor and spares him.`],
       ["avengers-doomsday", `Joins Sam's attack on Latveria, and ends up in Doom's vault.`],
     ],
@@ -174,12 +200,16 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `The heart-shaped herb gives her the Black Panther's strength and senses, and she's Wakanda's best scientist.`,
     comics: `Created by Reginald Hudlin and John Romita Jr. in _Black Panther_ #2 (2005). She became Black Panther in 2009.`,
+    questions: [
+      `Letitia Wright says she's back for _Secret Wars_. Is Wakanda's best scientist the one who works out how to undo Doom's world?`,
+    ],
   },
 
   "m-baku": {
     moments: [
       ["black-panther", `Challenges T'Challa for the throne and loses, then saves him and brings the Jabari into battle.`],
       ["avengers-infinity-war", `Fights beside the Avengers in Wakanda.`],
+      ["avengers-endgame", `Survives the Snap, and fights in the last battle with the rest of Wakanda.`],
       ["black-panther-wakanda-forever", `Stands with Shuri against Namor.`],
       ["avengers-doomsday", `Fights Doom, and ends up in his vault.`],
     ],
@@ -189,6 +219,9 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `No powers: a great warrior and the leader of the Jabari tribe.`,
     comics: `Created by Roy Thomas and John Buscema in _Avengers_ #62 (1969) as the villain Man-Ape.`,
+    questions: [
+      `He went to claim Wakanda's throne at the end of _Wakanda Forever_. With him and Shuri both frozen, who speaks for Wakanda on Battleworld?`,
+    ],
   },
 
   "namor": {
@@ -218,11 +251,15 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `Like the Talokanil: great strength and the ability to live underwater.`,
     comics: `She first appeared in _Marvel Mystery Comics_ #82 (1947) as Namor's cousin, and later joined the Agents of Atlas.`,
+    questions: [
+      `Nobody has said what happened to her. If Namor is gone, does Talokan look to her?`,
+    ],
   },
 
   "shang-chi": {
     moments: [
       ["shang-chi", `Faces his father, learns Ta Lo's way of fighting and takes the Ten Rings.`],
+      ["marvel-zombies", `Bitten early on, he's kept alive by the ten rings his [[xu-wenwu-the-mandarin|father]] gives him. He dies in the last battle.`],
       ["avengers-doomsday", `Fights Doom's Sentinels on the X-Men's world with Thor, Yelena, Reed and the mutants, and is last seen as the final worlds collide.`],
     ],
     bonds: [
@@ -240,10 +277,15 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
 
   "wanda-maximoff-scarlet-witch": {
     moments: [
+      ["captain-america-the-winter-soldier", `Seen for the first time in a HYDRA cell, moving blocks with her mind.`],
       ["avengers-age-of-ultron", `Turns on Ultron, loses her brother and joins the Avengers.`],
+      ["captain-america-civil-war", `Lifts a bomb away from Steve in Lagos and kills people in the building above, which sets off the Accords. [[clint-barton-hawkeye|Clint]] breaks her out of the Avengers' base, and she ends up on the Raft in a restraint collar.`],
       ["avengers-infinity-war", `Destroys the Mind Stone in Vision's head herself, then watches Thanos turn back time and kill him.`],
+      ["avengers-endgame", `Comes back and goes straight for Thanos, who hasn't met her yet. She's winning until he orders his ship to fire on everyone.`],
       ["wandavision", `Traps a town in a sitcom of her grief, and learns she's the Scarlet Witch.`],
       ["doctor-strange-in-the-multiverse-of-madness", `Corrupted by the Darkhold, hunts America Chavez, then brings a mountain down on herself.`],
+      ["marvel-zombies", `The villain here: the Queen of the Dead, who commands the zombies and wants [[kamala-khan-ms-marvel|Kamala]]'s power so she can remake the world.`],
+      ["visionquest", `In a mid-credits scene [[victor-von-doom-doctor-doom|Doom]] finds her at Mount Wundagore and wakes her.`],
       ["avengers-doomsday", `Frozen at the very center of Doom's vault. Doom says no one gave him more trouble.`],
     ],
     bonds: [
@@ -263,9 +305,16 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
 
   "bruce-banner-hulk": {
     moments: [
+      ["the-incredible-hulk", `Played by Edward Norton. Hiding in Brazil and hunted by [[thaddeus-thunderbolt-ross-red-hulk|General Ross]], he goes home to [[betty-ross|Betty]] and beats the [[emil-blonsky-abomination|Abomination]] in Harlem.`],
       ["the-avengers", `"That's my secret, Captain: I'm always angry."`],
+      ["iron-man-3", `After the credits, it turns out Tony has been telling him the whole story. He fell asleep near the start.`],
+      ["avengers-age-of-ultron", `Helps Tony build [[ultron|Ultron]]. Wanda drives him into a rampage in Johannesburg, and after the last battle he flies away alone, afraid of hurting Natasha.`],
       ["thor-ragnarok", `Found as a gladiator on Sakaar, the Hulk for two years straight.`],
+      ["avengers-infinity-war", `Thanos beats the Hulk so badly that he refuses to come out again. Bruce brings the warning to Earth and fights in Wakanda in Tony's Hulkbuster suit.`],
+      ["captain-marvel", `One of the four Avengers watching Fury's pager when [[carol-danvers-captain-marvel|Carol]] appears.`],
       ["avengers-endgame", `Merges brain and brawn into Smart Hulk, then wears the gauntlet to bring everyone back.`],
+      ["shang-chi", `Looks over the ten rings with Carol and [[wong|Wong]]. He's in human form, with his arm still in a sling.`],
+      ["she-hulk", `Teaches his cousin [[jennifer-walters-she-hulk|Jen]] to live with the change his blood caused, leaves for Sakaar, and comes back with a son, [[skaar|Skaar]].`],
       ["spider-man-brand-new-day", `Jean Grey takes over his mind and uses him as the Hulk against Damage Control, until Peter calms him down.`],
       ["avengers-doomsday", `Frozen in Doom's vault.`],
     ],
@@ -286,6 +335,8 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["captain-marvel", `Remembers who she is, breaks the Kree's hold and helps the Skrulls.`],
       ["avengers-endgame", `Rescues Tony from space and carries the gauntlet through Thanos's army.`],
+      ["shang-chi", `Looks over the ten rings with Bruce and Wong. She has never seen anything like them, and they're sending out a signal.`],
+      ["ms-marvel", `After the credits she appears in [[kamala-khan-ms-marvel|Kamala]]'s bedroom, where Kamala was a second ago, and finds the walls covered in pictures of herself.`],
       ["the-marvels", `Swaps places with Monica and Kamala whenever they use their powers, and stops Dar-Benn.`],
       ["avengers-doomsday", `Frozen in Doom's vault.`],
     ],
@@ -324,9 +375,12 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "stephen-strange-doctor-strange": {
     moments: [
       ["doctor-strange", `Traps Dormammu in a time loop, dying again and again until Dormammu gives up.`],
+      ["thor-ragnarok", `Keeps Loki falling for thirty minutes, then sends both brothers to their father in Norway.`],
       ["avengers-infinity-war", `Looks at 14,000,605 futures, finds one where they win, and gives Thanos the Time Stone.`],
+      ["avengers-endgame", `Brings everyone to the last battle through portals. When Tony looks to him, he holds up one finger: this is the one future where they win.`],
       ["spider-man-no-way-home", `Casts the spell to make the world forget Peter, which goes wrong and cracks the multiverse.`],
       ["doctor-strange-in-the-multiverse-of-madness", `Learns about incursions, and ends the film with a third eye.`],
+      ["spider-man-brand-new-day", `In a scene added in December 2026 he warns Wong that Doom is collecting heroes, just as a green portal opens.`],
       ["avengers-doomsday", `Frozen in Doom's vault.`],
     ],
     bonds: [
@@ -345,8 +399,13 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "wong": {
     moments: [
       ["doctor-strange", `Guards Kamar-Taj's library, and can't be made to laugh.`],
+      ["avengers-infinity-war", `Helps Tony and Strange fight off Thanos's lieutenants in New York, shuts a portal on Cull Obsidian's hand, and stays behind to guard the Sanctum.`],
+      ["avengers-endgame", `Opens the portals for the last battle with his sorcerers, and brings in everyone he can find.`],
       ["shang-chi", `In the mid-credits scene, studies the Ten Rings with Bruce and Carol.`],
+      ["spider-man-no-way-home", `He's Sorcerer Supreme now, because Strange was gone for five years. He warns against the spell that makes people forget, then leaves Strange to it.`],
       ["doctor-strange-in-the-multiverse-of-madness", `Sorcerer Supreme now, since Strange was lost in the Blip, and fights Wanda at Kamar-Taj.`],
+      ["she-hulk", `Admits he took [[emil-blonsky-abomination|Emil Blonsky]] out of prison to spar with him, and hires Jen to stop a stage magician who's misusing magic. In the finale he takes Blonsky to Kamar-Taj.`],
+      ["spider-man-brand-new-day", `In a scene added in December 2026, Strange tells him that Doom is collecting heroes.`],
       ["avengers-doomsday", `Frozen in Doom's vault.`],
     ],
     bonds: [
@@ -356,12 +415,17 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     ],
     powers: `The mystic arts. He became Sorcerer Supreme when Strange vanished in the Blip.`,
     comics: `He first appeared beside Strange in _Strange Tales_ #110 (1963) as his assistant.`,
+    questions: [
+      `The Sorcerer Supreme and Doctor Strange are both frozen. Who's left that can match Doom's magic?`,
+    ],
   },
 
   "peter-parker-spider-man-tom-holland": {
     moments: [
       ["captain-america-civil-war", `Recruited by Tony, steals Cap's shield at the airport.`],
+      ["spider-man-homecoming", `Back from Germany and desperate to be an Avenger, he goes after the [[adrian-toomes-vulture|Vulture]] alone. He loses Tony's suit, wins in his homemade one, saves the Vulture's life, and turns the Avengers down.`],
       ["avengers-infinity-war", `"Mr. Stark, I don't feel so good." Turns to dust on Titan.`],
+      ["avengers-endgame", `Comes back thinking he only passed out, gets a hug from Tony, and is with him when he dies.`],
       ["spider-man-far-from-home", `Mysterio frames him and reveals his name to the world.`],
       ["spider-man-no-way-home", `Loses Aunt May, then has the whole world, MJ and Ned included, forget Peter Parker.`],
       ["spider-man-brand-new-day", `Critically wounded shielding Jean Grey from Frank Castle's shot, he wakes up in a hospital. The post-credits scene shows his signal leaving Earth.`],
@@ -386,6 +450,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["hawkeye", `Buys the Ronin suit and gets Clint dragged into Christmas chaos, and earns the name Hawkeye.`],
       ["the-marvels", `Kamala Khan comes to recruit her.`],
+      ["marvel-zombies", `Survives five years in New York with Kamala and [[riri-williams-ironheart|Riri]], and is killed by an undead Carol Danvers. In the last scene she's alive again, in a world that isn't real.`],
       ["avengers-doomsday", `A brief appearance. Her fate isn't shown.`],
     ],
     bonds: [
@@ -404,6 +469,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
     moments: [
       ["ms-marvel", `Gets powers from her great-grandmother's bangle, and learns her genes carry a "mutation."`],
       ["the-marvels", `Fights alongside her hero, Carol, then starts recruiting young heroes.`],
+      ["marvel-zombies", `The lead. She carries a transmitter across a ruined Earth to call for help, and is talked into helping Wanda remake the world.`],
       ["avengers-doomsday", `A brief appearance. Her fate isn't shown.`],
     ],
     bonds: [
@@ -421,15 +487,17 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
   "vision": {
     moments: [
       ["avengers-age-of-ultron", `Born from Ultron's body, JARVIS and the Mind Stone. Lifts Mjolnir.`],
+      ["captain-america-civil-war", `Backs the Accords and is told to keep [[wanda-maximoff-scarlet-witch|Wanda]] at home. At the airport he's distracted by her, and the shot he aims at Sam brings down [[james-rhodey-rhodes-war-machine|Rhodey]].`],
       ["avengers-infinity-war", `Thanos rips the Mind Stone out of his head.`],
       ["wandavision", `The Vision Wanda made fades. The rebuilt White Vision gets the original's memories and flies away.`],
-      ["visionquest", `Searches for who he is, dies in the final battle, and is brought back. It's revealed he had secretly kept Ultron alive.`],
+      ["visionquest", `Turns out to have kept [[ultron|Ultron]] locked up in his own mind. Unable to beat [[jocasta|Jocasta]], he gives Ultron the controls, and loses his body to him for a while. In the end he accepts that he and the old Vision are the same man.`],
     ],
     bonds: [
       ["wanda-maximoff-scarlet-witch", `The love of his life.`],
       ["ultron", `His "father," whom he destroyed, and secretly kept alive.`],
-      ["billy-maximoff-wiccan", `One of the twins he raised in Westview.`],
-      ["jocasta", `Killed in _VisionQuest_; Ultron keeps her data drive.`],
+      ["tommy-maximoff-speed", `The son he doesn't believe in at first, and nearly dies for anyway.`],
+      ["billy-maximoff-wiccan", `Tommy's twin, from the family Wanda made in Westview. The two of them rebuild him.`],
+      ["jocasta", `Another mind in a synthetic body, and the man who made her wanted his.`],
     ],
     powers: `A synthetic body that can change its density, pass through walls and fly. He used to carry the Mind Stone.`,
     comics: `Created by Roy Thomas and John Buscema in _Avengers_ #57 (1968), built by Ultron. He married Wanda, and their sons, Billy and Tommy, were born in the 1980s comics.`,

@@ -4,16 +4,16 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "wanda-maximoff-scarlet-witch": {
     who: `Wanda Maximoff is the Scarlet Witch, a Sokovian orphan whose chaos magic makes her one of the most powerful beings in the MCU.`,
     story: [
-      `Wanda and her twin [[pietro-maximoff-quicksilver|Pietro]] volunteer for HYDRA's experiments with the Mind Stone and first fight the Avengers in _Age of Ultron_ (2015), then join them after Pietro dies. She loses [[vision|Vision]] twice in _Infinity War_ (2018): first she destroys the Mind Stone in his head herself, then Thanos turns back time and kills him. She's turned to dust in the snap and restored in _Endgame_.`,
+      `Wanda and her twin [[pietro-maximoff-quicksilver|Pietro]] volunteer for HYDRA's experiments with the Mind Stone and first fight the Avengers in _Age of Ultron_ (2015), then join them after Pietro dies. In _Civil War_ (2016) people are killed when she throws an explosion clear of a crowd, and the world starts asking who controls the Avengers. She loses [[vision|Vision]] twice in _Infinity War_ (2018): first she destroys the Mind Stone in his head herself, then Thanos turns back time and kills him. She's turned to dust in the snap and restored in _Endgame_.`,
       `In _WandaVision_ (2021) her grief traps a whole town inside a sitcom reality where she lives with Vision and their twin sons, [[billy-maximoff-wiccan|Billy]] and [[tommy-maximoff-speed|Tommy]]. [[agatha-harkness|Agatha Harkness]] reveals she's the Scarlet Witch, and Wanda takes the Darkhold. In _Doctor Strange in the Multiverse of Madness_ (2022) it corrupts her: she hunts [[america-chavez|America Chavez]] to reach a world where her boys exist, then comes to her senses and brings Mount Wundagore down on herself. No body is shown.`,
     ],
-    doomsday: `Her "death" turned out not to be one. Doomsday shows her frozen at the very center of Doom's vault, and [[victor-von-doom-doctor-doom|Doom]] says no one gave him more trouble. An end-credits scene of _VisionQuest_ had already shown Doom waking her at Mount Wundagore. She's alive inside Doom's collection and rumored for _Secret Wars_.`,
+    doomsday: `Her "death" turned out not to be one. Doomsday shows her frozen at the very center of Doom's vault, and [[victor-von-doom-doctor-doom|Doom]] says no one gave him more trouble. A mid-credits scene of _VisionQuest_ had already shown Doom waking her at Mount Wundagore. She's alive inside Doom's collection and rumored for _Secret Wars_.`,
   },
 
   "bruce-banner-hulk": {
     who: `Bruce Banner is a scientist who turns into the Hulk, a near-unstoppable green giant, after an experiment with gamma radiation.`,
     story: [
-      `Edward Norton plays him on the run from the military in _The Incredible Hulk_ (2008); Mark Ruffalo takes over in _The Avengers_ (2012). After [[ultron|Ultron]] he leaves Earth, ends up a gladiator on Sakaar in _Thor: Ragnarok_ (2017), and in _Endgame_ (2019) merges brains and brawn into "Smart Hulk," then wears the Stark gauntlet to bring back everyone lost in the snap.`,
+      `Edward Norton plays him on the run from the military in _The Incredible Hulk_ (2008); Mark Ruffalo takes over in _The Avengers_ (2012). He helps Tony create [[ultron|Ultron]] in _Age of Ultron_ (2015), leaves Earth, and ends up a gladiator on Sakaar in _Thor: Ragnarok_ (2017). He comes home to warn everyone about Thanos in _Infinity War_ (2018), where the Hulk refuses to come out. In _Endgame_ (2019) he merges brains and brawn into "Smart Hulk," then wears the Stark gauntlet to bring back everyone lost in the snap.`,
       `In _She-Hulk: Attorney at Law_ (2022) his blood gives his cousin [[jennifer-walters-she-hulk|Jennifer Walters]] her powers, and the finale introduces his son, [[skaar|Skaar]]. In _Spider-Man: Brand New Day_ (2026) [[jean-grey-mcu|Jean Grey]] takes over his mind and uses him as the Hulk against Damage Control, until Peter calms him down.`,
     ],
     doomsday: `He's frozen in Doom's vault, and [[victor-von-doom-doctor-doom|Doom]] has been taking the frozen heroes' powers. He's alive inside Doom's collection, with a strong chance of returning, though nothing has been announced.`,
@@ -48,8 +48,9 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "stephen-strange-doctor-strange": {
     who: `Stephen Strange is a former neurosurgeon who became a master of the mystic arts and Earth's main protector against magical threats.`,
     story: [
-      `After a car crash ruins his hands, Strange seeks a cure in Kathmandu in _Doctor Strange_ (2016) and is trained by [[the-ancient-one|the Ancient One]]. In _Infinity War_ (2018) he sees 14,000,605 possible futures, gives Thanos the Time Stone to set up the one where the Avengers win, and is turned to dust. In _Spider-Man: No Way Home_ (2021) his spell to make the world forget Peter Parker goes wrong and opens the multiverse.`,
+      `After a car crash ruins his hands, Strange seeks a cure in Kathmandu in _Doctor Strange_ (2016) and is trained by [[the-ancient-one|the Ancient One]]. In _Infinity War_ (2018) he sees 14,000,605 possible futures, gives Thanos the Time Stone to set up the one where the Avengers win, and is turned to dust. He's back for the last battle of _Endgame_ (2019). In _Spider-Man: No Way Home_ (2021) his spell to make the world forget Peter Parker goes wrong and opens the multiverse.`,
       `_Doctor Strange in the Multiverse of Madness_ (2022) introduces incursions, where two universes collide and destroy each other, the threat at the heart of Doomsday. He protects [[america-chavez|America Chavez]] from [[wanda-maximoff-scarlet-witch|Wanda]], meets [[earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x|Earth-838's Illuminati]] and several of [[doctor-strange-variants-defender-sinister-earth-838-s-supreme|his own variants]], and grows a third eye using the Darkhold. In the mid-credits scene [[clea|Clea]] tells him he has caused an incursion and must help fix it.`,
+      `A new scene in the extended cut of _Spider-Man: Brand New Day_ (December 2026) shows him warning [[wong|Wong]] that Doom is collecting heroes, just as a green portal opens.`,
     ],
     doomsday: `He's frozen in [[victor-von-doom-doctor-doom|Doom]]'s vault. Alive inside Doom's collection, his _Secret Wars_ return has been reported.`,
   },
@@ -65,7 +66,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "wong": {
     who: `Wong is a master of the mystic arts, Stephen Strange's friend, and the Sorcerer Supreme.`,
     story: [
-      `He guards the library at Kamar-Taj in _Doctor Strange_ (2016) and fights alongside Strange in _Infinity War_. While Strange is lost to the snap, Wong becomes Sorcerer Supreme. He's in the mid-credits scene of _Shang-Chi_ (2021) studying the ten rings, warns against the spell in _No Way Home_, stands with Strange against [[wanda-maximoff-scarlet-witch|Wanda]] in _Multiverse of Madness_, and turns up in _She-Hulk_ (2022).`,
+      `He guards the library at Kamar-Taj in _Doctor Strange_ (2016) and fights alongside Strange in _Infinity War_. While Strange is lost to the snap, Wong becomes Sorcerer Supreme, and in _Endgame_ (2019) he and his sorcerers open the portals that bring everyone to the last battle. He's in the mid-credits scene of _Shang-Chi_ (2021) studying the ten rings, warns against the spell in _No Way Home_, stands with Strange against [[wanda-maximoff-scarlet-witch|Wanda]] in _Multiverse of Madness_, and turns up in _She-Hulk_ (2022). In the extended cut of _Spider-Man: Brand New Day_ (2026) he's with Strange when Doom's portal opens.`,
     ],
     doomsday: `He's frozen in [[victor-von-doom-doctor-doom|Doom]]'s vault. Alive inside Doom's collection, he's rumored for _Secret Wars_.`,
   },
@@ -90,7 +91,9 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "professor-charles-xavier": {
     who: `Professor Charles Xavier is the world's most powerful telepath and the founder of the X-Men, played by Patrick Stewart.`,
     story: [
-      `Stewart's Xavier leads the X-Men through Fox's films from _X-Men_ (2000) to _Days of Future Past_ (2014), always trying to make peace between mutants and humans with his old friend and rival [[erik-lehnsherr-magneto|Magneto]]. A future version dies in _Logan_ (2017). The MCU first used him in _Doctor Strange in the Multiverse of Madness_ (2022) as Earth-838's Xavier, a member of [[earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x|the Illuminati]] whom [[wanda-maximoff-scarlet-witch|Wanda]] kills. [[cassandra-nova|Cassandra Nova]], who ruled the Void in _Deadpool & Wolverine_, is his twin sister.`,
+      `Stewart's Xavier leads the X-Men through Fox's films from _X-Men_ (2000) to _Days of Future Past_ (2014), always trying to make peace between mutants and humans with his old friend and rival [[erik-lehnsherr-magneto|Magneto]]. A future version dies in _Logan_ (2017).`,
+      `James McAvoy plays him as a young man. In _First Class_ (2011) he gathers the first students with Magneto, and is paralyzed by a bullet that Magneto knocks out of its path. He has given up when Logan finds him in 1973 in _Days of Future Past_. He loses his hair when the villain of _Apocalypse_ (2016) tries to move into his body, and leaves the school after his old friend [[raven-darkholme-mystique|Raven]] dies in _Dark Phoenix_ (2019).`,
+      `The MCU first used him in _Doctor Strange in the Multiverse of Madness_ (2022) as Earth-838's Xavier, a member of [[earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x|the Illuminati]] whom [[wanda-maximoff-scarlet-witch|Wanda]] kills. [[cassandra-nova|Cassandra Nova]], who ruled the Void in _Deadpool & Wolverine_, is his twin sister.`,
     ],
     doomsday: `The Doomsday Xavier is from the Fox X-Men world. He helps [[bob-reynolds-sentry-the-void|Bob Reynolds]] join the fight, but one of [[doom-s-witches|Doom's witches]] attacks him and uses his link to shut Bob down. Most recaps count him dead, though some leave it open. This was Patrick Stewart's final appearance in the role, so a return is unlikely.`,
   },
@@ -99,6 +102,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Erik Lehnsherr is Magneto, a Holocaust survivor and master of magnetism who believes mutants must defend themselves from humanity by any means.`,
     story: [
       `Ian McKellen's Magneto is the X-Men's great enemy, and sometimes ally, across Fox's _X-Men_ (2000), _X2_ (2003) and _The Last Stand_ (2006), where he leads the Brotherhood against the "mutant cure." In _Days of Future Past_ (2014) his older self fights side by side with [[professor-charles-xavier|Xavier]] against the Sentinels in a bleak future.`,
+      `Michael Fassbender plays him younger. In _First Class_ (2011) he hunts the Nazi scientist who killed his mother, helps found the X-Men, and ends up turning against humanity. In _Apocalypse_ (2016) his wife and daughter are killed when the police come for him, and he joins the villain before changing sides. By _Dark Phoenix_ (2019) he runs a refuge for mutants.`,
     ],
     doomsday: `He's the one who sends the bomb that destroys [[peter-parker-spider-man-tobey-maguire|Tobey Maguire's]] Earth, and he causes Spider-Man's fatal fall. Later he takes on [[victor-von-doom-doctor-doom|Doom]] one-on-one and tries to unmask him, but fails. No death is shown, so he's presumed dead, and he's rumored for _Secret Wars_.`,
   },
@@ -107,6 +111,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Scott Summers is Cyclops, the X-Men's field leader, who fires powerful optic blasts that he can only control with a ruby visor.`,
     story: [
       `James Marsden plays him in _X-Men_ (2000) and _X2_ (2003). In _The Last Stand_ (2006) he's killed by Jean Grey after she returns as the Phoenix. A changed timeline at the end of _Days of Future Past_ (2014) shows him alive again in a better future.`,
+      `Younger versions appear in _X-Men Origins: Wolverine_ (2009), played by Tim Pocock, and in _Apocalypse_ (2016) and _Dark Phoenix_ (2019), played by Tye Sheridan. There he comes to the school as a boy who can't safely open his eyes, and falls for Jean.`,
     ],
     doomsday: `He dies a second time. In the opening battle he sends Wolverine and Deadpool to destroy Peter Parker's world with an anti-matter bomb. When Doom later turns the X-Men's own cannon on their world, he stays behind with one last optic blast so the others can escape. His whole world is destroyed, so a comeback is unlikely.`,
   },
@@ -114,7 +119,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "hank-mccoy-beast": {
     who: `Hank McCoy is Beast, a blue-furred mutant genius with the strength and agility of a great ape.`,
     story: [
-      `Kelsey Grammer plays him in _X-Men: The Last Stand_ (2006), as a cabinet secretary for mutant affairs, and in a cameo at the end of _Days of Future Past_ (2014). He also appears in the post-credits scene of _The Marvels_ (2023), in the universe where [[monica-rambeau-photon|Monica Rambeau]] is stranded.`,
+      `Kelsey Grammer plays him in _X-Men: The Last Stand_ (2006), as a cabinet secretary for mutant affairs, and in a cameo at the end of _Days of Future Past_ (2014). He also appears in the mid-credits scene of _The Marvels_ (2023), in the universe where [[monica-rambeau-photon|Monica Rambeau]] is stranded.`,
+      `Nicholas Hoult plays him younger, from _First Class_ (2011) to _Dark Phoenix_ (2019). He tries to cure his ape-like feet, and the cure turns all of him blue and furry instead. He ends up running the school.`,
     ],
     doomsday: `[[victor-von-doom-doctor-doom|Doom]] snaps his neck with magic, one of the clearest signs of how far ahead of the heroes Doom is.`,
   },
@@ -122,7 +128,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "kurt-wagner-nightcrawler": {
     who: `Kurt Wagner is Nightcrawler, a devout, blue-skinned mutant who teleports in a puff of smoke.`,
     story: [
-      `Alan Cumming plays him in _X2_ (2003), where he's brainwashed into attacking the President, then joins the X-Men. Doomsday is his first appearance since.`,
+      `Alan Cumming plays him in _X2_ (2003), where he's brainwashed into attacking the President, then helps the X-Men rescue [[professor-charles-xavier|Xavier]].`,
+      `Kodi Smit-McPhee plays him as a teenager in _X-Men: Apocalypse_ (2016), where [[raven-darkholme-mystique|Mystique]] rescues him from a cage fight in East Berlin, and in _Dark Phoenix_ (2019). Doomsday brings back Cumming's Nightcrawler for the first time in 23 years.`,
     ],
     doomsday: `He's stabbed fighting Doom's Sentinels, saves his teammates anyway, and dies of his wounds on the X-Jet. He also searches the rubble for [[raven-darkholme-mystique|Mystique]] and can't find her. His death is shown on screen.`,
   },
@@ -131,6 +138,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
     who: `Raven Darkholme is Mystique, a shapeshifting mutant and Magneto's most loyal follower.`,
     story: [
       `Rebecca Romijn plays her in _X-Men_ (2000), _X2_ (2003) and _The Last Stand_ (2006), where she's struck by a "cure" dart meant for [[erik-lehnsherr-magneto|Magneto]], loses her powers and is abandoned by him.`,
+      `Jennifer Lawrence plays her younger. In _First Class_ (2011) she grows up as [[professor-charles-xavier|Charles Xavier]]'s adopted sister, then leaves with Magneto. _Days of Future Past_ (2014) turns on stopping her from killing the man who designed the Sentinels. She trains a new team of X-Men at the end of _Apocalypse_ (2016), and in _Dark Phoenix_ (2019) Jean Grey kills her without meaning to.`,
     ],
     doomsday: `She's lost when her Earth is destroyed. [[kurt-wagner-nightcrawler|Nightcrawler]] can't find her in the rubble and her body is never found, so she's presumed dead. Being a shapeshifter, she has a possible way back.`,
   },
@@ -146,7 +154,8 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "logan-wolverine": {
     who: `Logan is Wolverine, a mutant with a healing factor, adamantium claws and a famously bad temper. This version is the "worst Wolverine" from Deadpool & Wolverine.`,
     story: [
-      `Hugh Jackman played Wolverine through Fox's X-Men films from 2000, and that Logan dies in _Logan_ (2017). In _Deadpool & Wolverine_ (2024) [[wade-wilson-deadpool|Deadpool]] recruits a different Logan from another universe, one who failed his own X-Men. They survive the Void, beat [[cassandra-nova|Cassandra Nova]], and he stays in Wade's world (Earth-10005) to start over.`,
+      `Hugh Jackman played Wolverine through Fox's X-Men films from 2000. _X-Men Origins: Wolverine_ (2009) tells how his claws were coated in metal, and _The Wolverine_ (2013) takes him to Japan. In _Days of Future Past_ (2014) his mind is sent back to 1973 to save everyone. That Logan dies in _Logan_ (2017), protecting a girl who was made from his DNA.`,
+      `In _Deadpool & Wolverine_ (2024) [[wade-wilson-deadpool|Deadpool]] recruits a different Logan from another universe, one who failed his own X-Men. They survive the Void, beat [[cassandra-nova|Cassandra Nova]], and he stays in Wade's world (Earth-10005) to start over.`,
     ],
     doomsday: `He's sent with Deadpool to trigger the anti-matter bomb against [[peter-parker-spider-man-tobey-maguire|Tobey Maguire's]] Earth. He seems to die in the opening battle but turns up in [[victor-von-doom-doctor-doom|Doom]]'s collection, and his return in _Secret Wars_ has been reported.`,
   },
@@ -154,13 +163,14 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "wade-wilson-deadpool": {
     who: `Wade Wilson is Deadpool, a wisecracking mercenary with a healing factor who knows he's in a movie.`,
     story: [
+      `Ryan Reynolds first played him in _X-Men Origins: Wolverine_ (2009), which sewed his mouth shut. He has been making jokes about it ever since.`,
       `After cancer and a brutal experiment, Wade becomes Deadpool in _Deadpool_ (2016) and forms X-Force in _Deadpool 2_ (2018). In _Deadpool & Wolverine_ (2024) the TVA tells him his universe is dying because its Wolverine is dead. He recruits [[logan-wolverine|a Logan from another universe]], gets thrown into the Void, defeats [[cassandra-nova|Cassandra Nova]] and saves his world, joining the MCU in the process.`,
     ],
     doomsday: `He's sent with Wolverine to trigger the anti-matter bomb. He seems to die in the opening battle but turns up in [[victor-von-doom-doctor-doom|Doom]]'s collection; with his healing factor he has never really died, and his _Secret Wars_ return has been reported.`,
   },
 
   "cassandra-nova": {
-    who: `Cassandra Nova is Charles Xavier's twin sister from another universe, a telepath who ruled the Void, the TVA's dumping ground for pruned things.`,
+    who: `Cassandra Nova is Charles Xavier's twin sister, a telepath who ruled the Void, the TVA's dumping ground for pruned things.`,
     story: [
       `In _Deadpool & Wolverine_ (2024) she rules the Void from Ant-Man's giant skull, kills the Fox version of [[johnny-storm-human-torch-fox-version|Johnny Storm]], and seizes the Time Ripper, the machine set to destroy [[wade-wilson-deadpool|Deadpool]]'s universe. Wade and [[logan-wolverine|Logan]] stop her, and she's destroyed by the Time Ripper's blast.`,
     ],
@@ -208,11 +218,11 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   },
 
   "doom-s-witches": {
-    who: `Doom's witches are his followers, who carry out his orders in Latveria and on the battlefield, sometimes disguised as other people.`,
+    who: `Doom's witches are his followers, who carry out his orders in Latveria and on the battlefield, sometimes disguised as other people. There are three of them, called Emerald, Amethyst and Heliodor, and together they're the Haazareth.`,
     story: [
-      `They're new to the MCU in Doomsday.`,
+      `They're new to the MCU in Doomsday. Doom says that he found Amethyst in the land of the dead. They never take their masks off, so the film doesn't show who they are.`,
     ],
-    doomsday: `They do much of Doom's dirty work: they freeze [[sue-storm-invisible-woman|Sue Storm]] when she nearly kills [[victor-von-doom-doctor-doom|Doom]], shut down [[bob-reynolds-sentry-the-void|the Sentry]] through his mental link with [[professor-charles-xavier|Xavier]], and stab [[yelena-belova|Yelena]] and [[remy-lebeau-gambit|Gambit]]. One, disguised as Mobius, is waiting for Thor and Steve at the TVA, and Thor kills her.`,
+    doomsday: `They do much of Doom's dirty work: they freeze [[sue-storm-invisible-woman|Sue Storm]] when she nearly kills [[victor-von-doom-doctor-doom|Doom]], shut down [[bob-reynolds-sentry-the-void|the Sentry]] through his mental link with [[professor-charles-xavier|Xavier]], and stab [[yelena-belova|Yelena]] and [[remy-lebeau-gambit|Gambit]]. Amethyst, disguised as Mobius, is waiting for Thor and Steve at the TVA, and Thor kills her. Yelena kills Heliodor. Emerald is still at Doom's side when he has made Battleworld.`,
   },
 
   "odin": {
@@ -226,7 +236,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "red-hulk-army": {
     who: `An army of Red Hulks riding dinosaurs across Battleworld, led by one with a mohawk.`,
     story: [
-      `They appear only in a Doomsday post-credits scene that reportedly played only in Infinity Vision theaters. Who they are hasn't been confirmed. The MCU's first Red Hulk was President [[thaddeus-thunderbolt-ross-red-hulk|Thaddeus Ross]] in _Captain America: Brave New World_ (2025).`,
+      `They appear only in Doomsday's post-credits scene, which at first played only in Infinity Vision theaters. Who they are hasn't been confirmed. The MCU's first Red Hulk was President [[thaddeus-thunderbolt-ross-red-hulk|Thaddeus Ross]] in _Captain America: Brave New World_ (2025).`,
     ],
     doomsday: `They're a glimpse of what Battleworld looks like after Doom remakes reality, with one of them riding a dinosaur widely identified as [[devil-dinosaur|Devil Dinosaur]]. They're likely to matter in _Secret Wars_, but nothing is announced.`,
   },

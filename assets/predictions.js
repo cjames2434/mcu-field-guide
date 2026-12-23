@@ -9,10 +9,10 @@
   const M = window.MCU;
   const P = window.MCU_PREDICTIONS;
   const esc = M.esc;
+  const $ = (id) => document.getElementById(id);
   const KEY_ME = "mcu-predictions-v1";
   const KEY_FRIENDS = "mcu-predictions-friends-v1";
   const CALL_IDS = P.callGroups.flatMap((g) => g.ids);
-  const CALL_CLS = ["", "lives", "dies", "absent"];
 
   /* ---------- storage ---------- */
 
@@ -58,10 +58,7 @@
     return m ? m[1] : null;
   }
 
-  const shareLink = (pick) => {
-    const base = location.href.split("#")[0].split("?")[0];
-    return `${base}#p=${encode(pick)}`;
-  };
+  const shareLink = (pick) => `${location.href.split("#")[0].split("?")[0]}#p=${encode(pick)}`;
 
   /* ---------- state ---------- */
 
@@ -70,106 +67,108 @@
 
   function saveMe() {
     save(KEY_ME, me);
-    renderProgress();
+    renderCounts();
     renderShare();
     renderCompare();
   }
   function saveFriends() { save(KEY_FRIENDS, friends.map((f) => f.code)); }
 
-  /* ---------- 01 · questions ---------- */
+  /* ---------- the questions ---------- */
 
-  const qBox = document.getElementById("pr-questions");
-  qBox.innerHTML = P.questions.map((q, i) => `
-    <fieldset class="pq" data-q="${esc(q.id)}">
-      <legend><span class="pq-n">${String(i + 1).padStart(2, "0")}</span>${esc(q.q)}</legend>
-      ${q.context ? `<p class="pq-context">${M.rich(q.context)}</p>` : ""}
-      <div class="pq-opts">${q.options.map((o, j) => `
-        <label class="pq-opt"><input type="radio" name="pq-${esc(q.id)}" value="${j}"${me.a[q.id] === j ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}
+  const [first, ...rest] = P.questions;
+  const radio = (q, j, cls) => `<input type="radio"${cls ? ` class="${cls}"` : ""} name="pq-${esc(q.id)}" value="${j}"${me.a[q.id] === j ? " checked" : ""}>`;
+  const face = (id) => M.portraitHTML(M.byId.get(id), { plain: true });
+
+  // The first one is the cover: every answer is a panel, and the last, "everyone", is a pile of faces.
+  const EVERYONE = ["sam-wilson-captain-america", "carol-danvers-captain-marvel", "peter-parker-spider-man-tom-holland", "shuri-black-panther"];
+  $("pr-first").innerHTML = `${M.rich(first.context)} Pick one.`;
+  $("pr-first-options").innerHTML = first.options.map((o, j) => `<label>${radio(first, j, "unseen")}${first.who[j]
+    ? face(first.who[j]) : `<span class="vote-all">${EVERYONE.map(face).join("")}</span>`}<b>${esc(o)}</b></label>`).join("");
+
+  $("pr-questions").innerHTML = rest.map((q) => `<section class="ask" data-q="${esc(q.id)}">
+      <div>
+        <h3 id="ask-${esc(q.id)}">${M.nameHTML(q.q)}</h3>
+        <p class="ask-context">${M.rich(q.context)}</p>
+        <button type="button" class="link" data-clear>Clear my answer</button>
       </div>
-      <button type="button" class="pq-clear" data-clear="${esc(q.id)}"${q.id in me.a ? "" : " hidden"}>Clear</button>
-    </fieldset>`).join("");
+      <div role="radiogroup" aria-labelledby="ask-${esc(q.id)}">${q.options.map((o, j) =>
+        `<label>${radio(q, j)}${q.who ? (q.who[j] ? face(q.who[j]) : `<i class="ask-noface"></i>`) : ""}<span>${esc(o)}</span></label>`).join("")}</div>
+    </section>`).join("");
+  const seen = new Set();
+  document.querySelectorAll("#pr-first, .ask-context").forEach((p) => M.glossify(p, seen));
 
-  qBox.addEventListener("change", (e) => {
-    const fs = e.target.closest(".pq");
-    if (!fs || e.target.type !== "radio") return;
-    me.a[fs.dataset.q] = Number(e.target.value);
-    fs.querySelector(".pq-clear").hidden = false;
-    saveMe();
+  const questionOf = (el) => el.closest("[data-q]");
+  const showClear = (box) => { box.querySelector("[data-clear]").hidden = !(box.dataset.q in me.a); };
+  document.querySelectorAll("[data-q]").forEach((box) => {
+    showClear(box);
+    box.addEventListener("change", (e) => {
+      if (e.target.type !== "radio") return;
+      me.a[box.dataset.q] = Number(e.target.value);
+      showClear(box);
+      saveMe();
+    });
+    box.querySelector("[data-clear]").addEventListener("click", (e) => {
+      delete me.a[questionOf(e.target).dataset.q];
+      box.querySelectorAll("input").forEach((i) => { i.checked = false; });
+      box.querySelector("input").focus({ preventScroll: true });
+      showClear(box);
+      saveMe();
+    });
   });
-  qBox.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-clear]");
+
+  /* ---------- who lives, who dies ---------- */
+
+  $("pr-calls").innerHTML = P.callGroups.map((g) => `<h3 class="also">${esc(g.name)} <span class="count">${g.ids.length}</span></h3>
+    ${g.note ? `<p>${esc(g.note)}</p>` : ""}
+    <ul class="calls">${g.ids.map((id) => M.byId.get(id)).filter(Boolean).map((c) => {
+      const name = M.shortName(c);
+      const alias = M.nameParts(c).alias;
+      return `<li data-call="${me.c[c.id] || 0}" data-id="${esc(c.id)}">
+        <a href="character.html?id=${encodeURIComponent(c.id)}">${M.portraitHTML(c)}<b>${esc(name)}</b>${alias ? `<small>${esc(alias)}</small>` : ""}</a>
+        <div role="group" aria-label="${esc(name)}">${P.callOptions.map((o, k) => `<button type="button" data-v="${k + 1}" aria-pressed="${me.c[c.id] === k + 1}">${esc(o)}</button>`).join("")}</div>
+      </li>`;
+    }).join("")}</ul>`).join("");
+
+  $("pr-calls").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]");
     if (!b) return;
-    delete me.a[b.dataset.clear];
-    b.closest(".pq").querySelectorAll("input").forEach((i) => { i.checked = false; });
-    b.hidden = true;
+    const li = b.closest("li");
+    const id = li.dataset.id;
+    const v = Number(b.dataset.v);
+    if (me.c[id] === v) delete me.c[id]; else me.c[id] = v;
+    li.dataset.call = me.c[id] || 0;
+    li.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(me.c[id] === Number(x.dataset.v))));
     saveMe();
   });
-  qBox.querySelectorAll(".pq-context").forEach((p) => M.glossify(p));
 
-  const nameInput = document.getElementById("pr-name");
+  function renderCounts() {
+    $("pr-q-count").innerHTML = `<b>${Object.keys(me.a).length} of ${P.questions.length}</b> answered`;
+    $("pr-c-count").innerHTML = `<b>${Object.keys(me.c).length} of ${CALL_IDS.length}</b> called`;
+  }
+
+  /* ---------- sending ---------- */
+
+  const nameInput = $("pr-name");
   nameInput.value = me.name || "";
   nameInput.addEventListener("input", () => { me.name = cleanName(nameInput.value); saveMe(); });
 
-  /* ---------- 02 · character calls ---------- */
-
-  const callBox = document.getElementById("pr-calls");
-  callBox.innerHTML = P.callGroups.map((g) => `
-    <div class="pc-group">
-      <h3>${esc(g.name)} <span class="n">${g.ids.length}</span></h3>
-      ${g.note ? `<p class="pc-note">${esc(g.note)}</p>` : ""}
-      <ul class="pc-list">${g.ids.map((id) => {
-        const c = M.byId.get(id);
-        if (!c) return "";
-        const parts = M.nameParts(c);
-        return `<li class="pc-row">
-          <a class="pc-who" href="character.html?id=${encodeURIComponent(id)}">
-            <span class="mini-pic">${M.portraitHTML(c, { hint: false })}</span>
-            <span><b>${esc(M.shortName(c))}</b>${parts.alias ? `<small>${esc(parts.alias)}</small>` : ""}</span>
-          </a>
-          <div class="pc-seg" role="group" aria-label="${esc(M.shortName(c))}">${P.callOptions.map((o, k) => `
-            <button type="button" class="pc-${CALL_CLS[k + 1]}" data-id="${esc(id)}" data-v="${k + 1}" aria-pressed="${me.c[id] === k + 1}">${esc(o)}</button>`).join("")}
-          </div>
-        </li>`;
-      }).join("")}</ul>
-    </div>`).join("");
-
-  callBox.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-v]");
-    if (!b) return;
-    const id = b.dataset.id;
-    const v = Number(b.dataset.v);
-    if (me.c[id] === v) delete me.c[id]; else me.c[id] = v;
-    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(me.c[id] === Number(x.dataset.v))));
-    saveMe();
-  });
-  M.observePortraits(callBox, (el) => (M.byId.get(el.dataset.imgId) || {}).character || "");
-
-  function renderProgress() {
-    const qa = Object.keys(me.a).length;
-    const cc = Object.keys(me.c).length;
-    document.getElementById("pr-progress").textContent =
-      `${qa} of ${P.questions.length} questions answered · ${cc} of ${CALL_IDS.length} character calls made`;
-  }
-
-  /* ---------- 03 · share ---------- */
-
-  const linkInput = document.getElementById("pr-link");
+  const linkInput = $("pr-link");
   function renderShare() { linkInput.value = shareLink(me); }
-  document.getElementById("pr-copy").addEventListener("click", () => {
-    const done = (msg) => { document.getElementById("pr-copied").textContent = msg; };
-    if (!me.name) done("Tip: add your name at the top so friends know whose picks these are.");
-    const fallback = () => { linkInput.select(); done("Selected: press Ctrl+C (or ⌘C) to copy."); };
+  linkInput.addEventListener("focus", () => linkInput.select());
+  $("pr-copy").addEventListener("click", () => {
+    const done = (msg) => { $("pr-copied").textContent = msg; };
+    const fallback = () => { linkInput.select(); done("The link is selected. Press Ctrl+C (or ⌘C) to copy it."); };
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(linkInput.value).then(() => done(me.name ? "Copied. Send it to your friends." : "Copied. (Add your name at the top so friends know it's you.)"), fallback);
+      navigator.clipboard.writeText(linkInput.value)
+        .then(() => done(me.name ? "Copied. Send it to your friends." : "Copied, but without a name. Add yours so friends know whose picks these are, then copy it again."), fallback);
     } else fallback();
   });
-  linkInput.addEventListener("focus", () => linkInput.select());
 
-  /* ---------- 04 · compare ---------- */
+  /* ---------- comparing ---------- */
 
   function addFriend(code, fromLink) {
     const pick = decode(code);
-    const msg = document.getElementById("pr-add-msg");
+    const msg = $("pr-add-msg");
     if (!pick) { msg.textContent = "That doesn't look like a predictions link from this guide."; return false; }
     if (code === encode(me)) { msg.textContent = "That's your own link."; return false; }
     // One entry per name: a newer link from the same person replaces the old one.
@@ -181,11 +180,11 @@
     return pick;
   }
 
-  document.getElementById("pr-add").addEventListener("submit", (e) => {
+  $("pr-add").addEventListener("submit", (e) => {
     e.preventDefault();
-    const box = document.getElementById("pr-friend");
+    const box = $("pr-friend");
     const code = codeFrom(box.value.trim());
-    if (!code) { document.getElementById("pr-add-msg").textContent = "Paste the whole link a friend sent you."; return; }
+    if (!code) { $("pr-add-msg").textContent = "Paste the whole link a friend sent you."; return; }
     if (addFriend(code)) box.value = "";
   });
 
@@ -215,48 +214,35 @@
 
   function renderCompare() {
     const people = [{ pick: Object.assign({}, me, { name: me.name || "You" }), mine: true }].concat(friends);
-    document.getElementById("pr-people").innerHTML = friends.length
-      ? friends.map((f, i) => `<span class="pr-chip">${esc(f.pick.name)}<button type="button" data-remove="${i}" aria-label="Remove ${esc(f.pick.name)}">×</button></span>`).join("")
-      : "";
-    const out = document.getElementById("pr-compare");
+    $("pr-people").innerHTML = friends.map((f, i) => `<button type="button" class="picked" data-remove="${i}" aria-label="Remove ${esc(f.pick.name)}">${esc(f.pick.name)} <i aria-hidden="true">×</i></button>`).join("");
     if (!friends.length) {
-      out.innerHTML = `<p class="pr-hint">No friends added yet. Once you add one, you'll see everyone's picks side by side.</p>`;
+      $("pr-compare").innerHTML = `<p class="soft">No friends added yet. Once you add one, everyone's picks stand here side by side.</p>`;
       return;
     }
-    const head = `<tr><th scope="col">${hasResults ? "" : ""}</th>${people.map((p) => `<th scope="col">${esc(p.pick.name)}${p.mine ? " <small>(you)</small>" : ""}</th>`).join("")}<th scope="col" class="pr-most">Most picked</th>${hasResults ? `<th scope="col">Result</th>` : ""}</tr>`;
+    const none = `<span class="soft">No pick</span>`;
+    const head = (what) => `<thead><tr><th scope="col">${what}</th>${people.map((p) => `<th scope="col">${esc(p.pick.name)}${p.mine && me.name ? " <small>(you)</small>" : ""}</th>`).join("")}<th scope="col">Most picked</th>${hasResults ? `<th scope="col">What happened</th>` : ""}</tr></thead>`;
+    // One line: what it's about, everybody's pick, the favorite and, once the film is out, the right answer.
+    const row = (label, vals, name, right) => {
+      const most = mostPicked(vals);
+      return `<tr><th scope="row">${label}</th>${vals.map((v) => `<td${right != null && v === right ? ` class="right"` : ""}>${v == null ? none : esc(name(v))}</td>`).join("")}
+        <td>${most ? (most.v == null ? `<span class="soft">Split</span>` : `<strong>${esc(name(most.v))}</strong>, ${most.n} of ${most.of}`) : none}</td>${hasResults ? `<td>${right == null ? "" : `<strong>${esc(name(right))}</strong>`}</td>` : ""}</tr>`;
+    };
+    const table = (what, body) => `<div class="picks"><table>${head(what)}${body}</table></div>`;
+
     const scoreRow = hasResults
-      ? `<tr class="pr-score"><th scope="row">Score</th>${people.map((p) => { const r = score(p.pick); return `<td><b>${r.s}</b> / ${r.of}</td>`; }).join("")}<td></td><td></td></tr>`
-      : "";
-
-    const qRows = P.questions.map((q) => {
-      const vals = people.map((p) => (q.id in p.pick.a ? p.pick.a[q.id] : null));
-      const most = mostPicked(vals);
-      const res = hasResults && results.answers && q.id in results.answers ? results.answers[q.id] : null;
-      return `<tr><th scope="row">${esc(q.q)}</th>${vals.map((v) => `<td class="${res != null && v === res ? "pr-right" : ""}">${v == null ? `<span class="pr-none">—</span>` : esc(q.options[v])}</td>`).join("")}
-        <td class="pr-most">${most ? (most.v == null ? `<span class="pr-none">Split</span>` : `${esc(q.options[most.v])} <small>${most.n} of ${most.of}</small>`) : `<span class="pr-none">—</span>`}</td>
-        ${hasResults ? `<td>${res == null ? "" : esc(q.options[res])}</td>` : ""}</tr>`;
-    }).join("");
-
-    const callCell = (v) => (v ? `<span class="pr-call pc-${CALL_CLS[v]}">${esc(P.callOptions[v - 1])}</span>` : `<span class="pr-none">—</span>`);
-    const cRows = P.callGroups.map((g) => `<tr class="pr-group"><th scope="rowgroup" colspan="${people.length + 2 + (hasResults ? 1 : 0)}">${esc(g.name)}</th></tr>` + g.ids.map((id) => {
+      ? `<tr><th scope="row">Score</th>${people.map((p) => { const r = score(p.pick); return `<td><b>${r.s} of ${r.of}</b></td>`; }).join("")}<td></td><td></td></tr>` : "";
+    const qRows = P.questions.map((q) => row(esc(q.q), people.map((p) => (q.id in p.pick.a ? p.pick.a[q.id] : null)), (v) => q.options[v], (results.answers || {})[q.id])).join("");
+    const cRows = P.callGroups.map((g) => `<tbody><tr><th scope="rowgroup" class="picks-group" colspan="${people.length + 2 + (hasResults ? 1 : 0)}">${esc(g.name)}</th></tr>${g.ids.map((id) => {
       const c = M.byId.get(id);
-      const vals = people.map((p) => p.pick.c[id] || null);
-      const most = mostPicked(vals);
-      const res = hasResults && results.calls ? results.calls[id] : null;
-      return `<tr><th scope="row"><a href="character.html?id=${encodeURIComponent(id)}">${esc(c ? M.shortName(c) : id)}</a></th>${vals.map((v) => `<td class="${res && v === res ? "pr-right" : ""}">${callCell(v)}</td>`).join("")}
-        <td class="pr-most">${most ? (most.v == null ? `<span class="pr-none">Split</span>` : `${callCell(most.v)} <small>${most.n} of ${most.of}</small>`) : `<span class="pr-none">—</span>`}</td>
-        ${hasResults ? `<td>${res ? callCell(res) : ""}</td>` : ""}</tr>`;
-    }).join("")).join("");
+      return row(`<a href="character.html?id=${encodeURIComponent(id)}">${esc(c ? M.shortName(c) : id)}</a>`, people.map((p) => p.pick.c[id] || null), (v) => P.callOptions[v - 1], (results.calls || {})[id]);
+    }).join("")}</tbody>`).join("");
 
-    out.innerHTML = `
-      ${hasResults ? "" : `<p class="pr-hint">Scores appear here once the guide is updated with what happens in ${esc(P.film)} (${esc(P.release)}).</p>`}
-      <h3 class="pr-table-head">The big questions</h3>
-      <div class="pr-table-wrap"><table class="pr-table"><thead>${head}</thead><tbody>${scoreRow}${qRows}</tbody></table></div>
-      <h3 class="pr-table-head">Who lives, who dies</h3>
-      <div class="pr-table-wrap"><table class="pr-table"><thead>${head}</thead><tbody>${cRows}</tbody></table></div>`;
+    $("pr-compare").innerHTML = `${hasResults ? "" : `<p>Scores appear here once the guide is updated with what happens in <cite>${esc(P.film)}</cite> (${esc(P.release)}).</p>`}
+      ${table("The big questions", `<tbody>${scoreRow}${qRows}</tbody>`)}
+      ${table("Who lives, who dies", cRows)}`;
   }
 
-  document.getElementById("pr-people").addEventListener("click", (e) => {
+  $("pr-people").addEventListener("click", (e) => {
     const b = e.target.closest("[data-remove]");
     if (!b) return;
     friends.splice(Number(b.dataset.remove), 1);
@@ -268,19 +254,20 @@
 
   const incoming = codeFrom(location.hash);
   if (incoming) {
-    const banner = document.getElementById("pr-banner");
     const pick = addFriend(incoming, true);
     if (pick) {
-      banner.hidden = false;
-      banner.innerHTML = `You opened <b>${esc(pick.name)}</b>'s picks. They're in your <a href="#compare">comparison</a>. Make your own picks below to see how you line up.`;
+      $("pr-banner").hidden = false;
+      $("pr-banner").innerHTML = `You opened <strong>${esc(pick.name)}</strong>'s picks. They're in your <a href="#compare">comparison</a>. Make your own to see how you line up.`;
     }
     // Drop the code from the address so a reload doesn't add it again or get shared by mistake.
     history.replaceState(null, "", location.pathname + location.search);
   }
 
-  if (hasResults) document.getElementById("pr-eyebrow").textContent = `${P.film} · results are in`;
+  if (hasResults) $("pr-caption").textContent = `${P.film}: the results are in`;
 
-  renderProgress();
+  renderCounts();
   renderShare();
   renderCompare();
+  M.observePortraits(document.querySelector("main"));
+  M.landOn(M.fromHash());
 })();

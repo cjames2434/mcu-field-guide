@@ -4,95 +4,153 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCU Field Guide · Avengers: Doomsday</title>
+  <meta name="description" content="The whole plot, Battleworld, and who ended up where. Full spoilers inside.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCU Field Guide: Avengers: Doomsday">
+  <meta property="og:description" content="The whole plot, Battleworld, and who ended up where. Full spoilers inside.">
+  <meta property="og:image" content="https://cjames2434.github.io/mcu-field-guide/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon-phone.png">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◆</span>MCU Field Guide <small>after Doomsday</small></a>
-    <nav class="site-nav" aria-label="Main">
+<body class="s-captured">
+  <header class="masthead">
+    <a class="skip" href="#main">Skip the menu</a>
+    <a class="logo" href="index.html"><b>MCU</b> <span>Field <br>Guide</span></a>
+    <nav aria-label="Main">
       <a href="index.html">Characters</a>
-      <a href="watch.html">Movies &amp; Shows</a>
+      <a href="watch.html">Movies &amp; shows</a>
       <a href="doomsday.html" aria-current="page">Doomsday</a>
       <a href="multiverse.html">Multiverse</a>
       <a href="timeline.html">Timeline</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="predictions.html">Predictions</a>
       <a href="mastersheet.html">Mastersheet</a>
+      <a href="predictions.html">Predictions</a>
+      <details class="more">
+        <summary><span class="wide">More</span><span class="narrow">Menu</span></summary>
+        <div class="more-list">
+          <a class="narrow" href="index.html">Characters</a>
+          <a class="narrow" href="watch.html">Movies &amp; shows</a>
+          <a class="narrow" href="doomsday.html" aria-current="page">Doomsday</a>
+          <a class="narrow" href="multiverse.html">Multiverse</a>
+          <a class="narrow" href="timeline.html">Timeline</a>
+          <a class="narrow" href="mastersheet.html">Mastersheet</a>
+          <a class="narrow" href="predictions.html">Predictions</a>
+          <a href="stones.html">Infinity Stones<small>Who had each one, film by film</small></a>
+          <a href="teams.html">Teams<small>Every lineup, film by film</small></a>
+          <a href="credits.html">After the credits<small>What each scene set up, and whether it paid off</small></a>
+          <a href="comics.html">The comics<small>Where it all came from, and what to read</small></a>
+          <a href="glossary.html">Glossary<small>Variants, incursions and the rest</small></a>
+          <a href="next.html">What's next<small>Release dates, and what to watch first</small></a>
+          <a href="history.html">Studio history<small>Rights, recasts and the road to Doom</small></a>
+        </div>
+      </details>
     </nav>
+    <a class="find-link" href="search.html" aria-label="Search the whole guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6.5 6.5"/></svg></a>
+    <form class="find" action="search.html" role="search"><input type="search" name="q" placeholder="Search the guide" aria-label="Search the whole guide" title="Press / to search" autocomplete="off"></form>
   </header>
 
-  <main class="page-wrap">
-    <section class="hero">
-      <p class="eyebrow">Avengers: Doomsday · released December 18, 2026</p>
-      <h1>How Doom won</h1>
-      <p class="lede">Avengers: Doomsday ends with Doctor Doom victorious and the multiverse gone. Here's how it happens, the world he builds in its place, and where every character ends up.</p>
-      <div class="spoiler-note">⚠ Full spoilers for Avengers: Doomsday</div>
-      <nav class="page-nav" aria-label="On this page">
+  <main id="main">
+    <section class="cover s-captured doomsday-cover">
+      <div class="cover-text dark">
+        <p class="caption">Full spoilers for Avengers: Doomsday</p>
+        <div>
+          <h1>How<br>Doom<br>won</h1>
+          <p class="lede"><em>Avengers: Doomsday</em> ends with the multiverse gone and Doctor Doom ruling what he built from the pieces. Here's how it happens, and where it leaves everyone.</p>
+        </div>
+      </div>
+      <div class="cover-pic" id="dd-doom"></div>
+    </section>
+
+    <div class="band">
+      <nav class="jumps" aria-label="On this page">
         <a href="#plot">The plot</a>
         <a href="#battleworld">Battleworld</a>
         <a href="#where">Who ended up where</a>
-        <a href="#next">What's next</a>
-        <a href="multiverse.html">Map</a>
-        <a href="predictions.html">Predictions</a>
+        <a href="#next">What's left open</a>
+        <a href="multiverse.html">The map</a>
+        <a href="predictions.html">Your predictions</a>
       </nav>
+    </div>
+
+    <section class="band doomsday-plot" id="plot" aria-labelledby="plot-h">
+      <h2 id="plot-h">The plot</h2>
+      <p id="plot-note"></p>
+      <div id="chapters"></div>
     </section>
 
-    <section class="dd-section" id="plot" aria-labelledby="plot-h">
-      <div class="section-head">
-        <p class="eyebrow">01 · The story</p>
-        <h2 id="plot-h">The plot</h2>
-        <p id="plot-note"></p>
-      </div>
-      <div class="chapters" id="chapters"></div>
-    </section>
-
-    <section class="dd-section" id="battleworld" aria-labelledby="bw-h">
-      <div class="section-head">
-        <p class="eyebrow">02 · The world he built</p>
-        <h2 id="bw-h">Battleworld</h2>
-      </div>
-      <div class="bw-text" id="bw-text"></div>
+    <section class="doomsday-world dark" id="battleworld" aria-labelledby="bw-h">
+      <h2 id="bw-h">Earth-616 <span>+</span> Earth-828 <br><span>=</span> Battleworld</h2>
+      <div class="text" id="bw-text"></div>
       <div id="worlds"></div>
-      <a class="cast-link dd-more" href="multiverse.html">Explore the full multiverse and Battleworld map →</a>
+      <p class="onward"><a href="multiverse.html">Every world on one map, and Battleworld up close</a></p>
     </section>
 
-    <section class="dd-section" id="where" aria-labelledby="where-h">
-      <div class="section-head">
-        <p class="eyebrow">03 · The aftermath</p>
-        <h2 id="where-h">Who ended up where</h2>
-        <p>Every character in the guide who is in the film, or whose fate the film decides, grouped by where Doom left them. Pick a group to jump to it.</p>
-      </div>
-      <div class="stats dd-tiles" id="where-tiles"></div>
+    <section class="band" id="where" aria-labelledby="where-h">
+      <h2 id="where-h">Who ended up where</h2>
+      <p>Everyone in the guide who's in the film, or whose fate it decides.</p>
+      <p class="key-line" id="where-tiles"></p>
       <div id="where-groups"></div>
-      <section class="fate-group rest" id="where-rest"></section>
+      <section id="where-rest"></section>
     </section>
 
-    <section class="dd-section" id="next" aria-labelledby="next-h">
-      <div class="section-head">
-        <p class="eyebrow">04 · What's next</p>
-        <h2 id="next-h"><span id="next-film">Avengers: Secret Wars</span></h2>
+    <section id="next" aria-labelledby="next-h">
+      <div class="talk">
+        <h2 id="next-h">What's left open</h2>
+        <ul id="threads"></ul>
+        <p>Next is <span id="next-film">Avengers: Secret Wars</span>. <a href="next.html#secret-wars">What to watch before it</a></p>
       </div>
-      <div class="next-grid">
-        <div class="panel threads-panel">
-          <h3>Threads left open</h3>
-          <ul class="threads" id="threads"></ul>
-          <a class="cast-link" href="predictions.html">Make your Secret Wars predictions →</a>
-        </div>
-        <div class="panel cast-panel">
-          <h3>Who's been linked to Secret Wars</h3>
-          <div id="cast"></div>
-          <a class="cast-link" id="cast-link" href="index.html">See them all in the character grid →</a>
-        </div>
+      <div class="band">
+        <h2 class="mid">Who's been linked to Secret Wars</h2>
+        <div id="cast"></div>
+        <p class="onward"><a id="cast-link" href="index.html">See them all with the other characters</a></p>
       </div>
     </section>
+
+    <nav class="turn" id="dd-turn" aria-label="More on Doomsday"></nav>
   </main>
 
-  <footer class="site-footer" id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</footer>
+  <footer class="site-footer">
+    <nav aria-label="Every page">
+      <div><h2>The people</h2>
+        <a href="index.html">Characters</a>
+        <a href="teams.html">Teams</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="mastersheet.html">Mastersheet</a>
+      </div>
+      <div><h2>The films and shows</h2>
+        <a href="watch.html">Movies &amp; shows</a>
+        <a href="credits.html">After the credits</a>
+        <a href="comics.html">The comics</a>
+        <a href="next.html">What's next</a>
+      </div>
+      <div><h2>The big story</h2>
+        <a href="doomsday.html">Avengers: Doomsday</a>
+        <a href="multiverse.html">The multiverse</a>
+        <a href="stones.html">The Infinity Stones</a>
+        <a href="predictions.html">Secret Wars predictions</a>
+      </div>
+      <div><h2>Looking things up</h2>
+        <a href="search.html">Search the guide</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="history.html">Studio history</a>
+      </div>
+    </nav>
+    <p id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</p>
+  </footer>
 
   <script src="data/characters.js"></script>
   <script src="data/doomsday-plot.js"></script>
   <script src="data/glossary.js"></script>
+  <script src="data/multiverse.js"></script>
+  <script src="data/variants.js"></script>
+  <script src="data/faces.js"></script>
   <script src="assets/common.js"></script>
+  <script src="assets/worlds.js"></script>
   <script src="assets/doomsday.js"></script>
 </body>
 </html>

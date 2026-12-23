@@ -3,243 +3,263 @@
   "use strict";
 
   const M = window.MCU;
+  const X = window.MCU_WORLDS;
   const D = window.MCU_MULTIVERSE;
-  const SVG = "http://www.w3.org/2000/svg";
   const esc = M.esc;
+  const $ = (id) => document.getElementById(id);
 
   const homeHref = (universe) => "index.html#" + new URLSearchParams({ universe }).toString();
   const chars = (ids) => (ids || []).map((id) => M.byId.get(id)).filter(Boolean);
-  const facesHTML = (list) => `<div class="cast-faces">${list.map((c) => M.faceHTML(c)).join("")}</div>`;
-  const titleChips = (ids) => `<div class="mv-titles">${(ids || []).map((id) => {
-    const t = M.titleById.get(id);
-    return t ? `<a href="title.html?id=${encodeURIComponent(id)}">${esc(t.title)} <small>${esc(M.titleYear(t))}</small></a>` : "";
-  }).join("")}</div>`;
+  // The face that stands for a place, or its initials.
+  const placePic = (p, look) => (M.byId.has(p.face) ? M.portraitHTML(M.byId.get(p.face), look ? { look } : { plain: true }) : M.blankHTML(p.initials || p.name.replace(/'s world$/, "")));
+  const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const glide = (el) => el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
 
-  // Small helper for building SVG elements.
-  function el(name, attrs, parent) {
-    const n = document.createElementNS(SVG, name);
-    Object.keys(attrs || {}).forEach((k) => n.setAttribute(k, attrs[k]));
-    if (parent) parent.appendChild(n);
-    return n;
-  }
-  function text(parent, x, y, str, cls, anchor) {
-    const t = el("text", { x, y, class: cls || "", "text-anchor": anchor || "middle" }, parent);
-    t.textContent = str;
-    return t;
-  }
+  /* ---------- one place: what it is, and who's from it ---------- */
 
-  // Everyone in Doomsday from a given home-page universe group (used for Earth-616's long list).
-  function doomsdayFrom(group) {
-    return M.chars.filter((c) => M.universeGroups(c).includes(group) && /^yes/i.test(c.inDoomsday || ""));
-  }
+  const page = (v) => v.id && !v.member; // has a page to themselves, so a face says enough
+  const facesOf = (list) => M.tilesHTML(list.map((v) => M.byId.get(v.id)));
+  const block = (head, n, html) => (n ? `<section><h3>${head}${n > 1 ? ` <span class="count">${n}</span>` : ""}</h3>${html}</section>` : "");
+  const rowsHTML = (list, at) => `<ul class="vers">${list.map((v) => M.versionHTML(v, { at })).join("")}</ul>`; // at: the place they're listed under
 
-  /* ---------- the shared details panel ---------- */
-
-  function placeHTML(p, kind) {
-    const fate = kind === "outside" ? D.fates.outside : kind === "bw" ? null : D.fates[p.fate];
-    let who = chars(p.who);
-    if (p.rule === "vault") who = M.chars.filter((c) => /captured in his vault/i.test(c.doomControl || ""));
-    let peopleHead = kind === "bw" ? "Who's here" : "Who's from here";
-    if (p.id === "earth-616") {
-      who = doomsdayFrom("Earth-616 (main MCU)");
-      peopleHead = "In Doomsday from this world";
-    }
-    const count = p.universe
-      ? M.chars.filter((c) => M.universeGroups(c).includes(p.universe)).length : 0;
-    return `<div class="mv-p-main">
-      <p class="eyebrow mv-fate ${kind === "bw" ? "fate-bw" : "fate-" + esc(kind === "outside" ? "outside" : p.fate)}">
-        <span class="mv-dot"></span>${esc(fate ? fate.label : p.postCredits ? "Battleworld · post-credits scene" : "Battleworld")}</p>
-      <h3>${esc(p.name)}</h3>
-      ${p.sub ? `<p class="mv-sub">${esc(p.sub)}</p>` : ""}
-      <p class="mv-note">${M.rich(p.note || "")}</p>
-      </div><div class="mv-p-side">
-      ${who.length ? `<h4>${peopleHead} <span class="n">${who.length}</span></h4>${facesHTML(who)}` : ""}
-      ${p.titles && p.titles.length ? `<h4>Seen in</h4>${titleChips(p.titles)}` : ""}
-      ${count ? `<a class="cast-link" href="${homeHref(p.universe)}">All ${count} characters filed under “${esc(p.universe)}” →</a>` : ""}
-      </div>`;
-  }
-
-  function makeSelector(panel, svg, list, places, kind, firstId) {
-    let current = null;
-    function select(id, fromList) {
-      const p = places.find((x) => x.id === id);
-      if (!p) return;
-      current = id;
-      panel.innerHTML = placeHTML(p, p.kindOverride || kind);
-      M.observePortraits(panel, (n) => (M.byId.get(n.dataset.imgId) || {}).character || "");
-      M.glossify(panel.querySelector(".mv-note"));
-      svg.querySelectorAll("[data-id]").forEach((n) => {
-        const on = n.dataset.id === id;
-        n.classList.toggle("is-on", on);
-        n.setAttribute("aria-pressed", String(on));
-      });
-      list.querySelectorAll("button[data-id]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
-      // The panel sits below the diagram: if it's out of sight, bring it into view.
-      if (fromList !== null) {
-        const r = panel.getBoundingClientRect();
-        if (r.top > window.innerHeight - 140 || r.bottom < 80) panel.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-    function wire(node, id) {
-      node.addEventListener("click", () => select(id));
-      node.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(id); }
-      });
-    }
-    list.innerHTML = places.map((p) => {
-      const fate = p.kindOverride === "outside" ? "outside" : kind === "bw" ? (p.postCredits ? "post" : "bw") : p.fate;
-      const label = p.kindOverride === "outside" ? D.fates.outside.short
-        : kind === "bw" ? (p.postCredits ? "Post-credits" : "Battleworld") : D.fates[p.fate].short;
-      return `<li><button type="button" data-id="${esc(p.id)}" aria-pressed="false" class="fate-${esc(fate)}">
-        <span class="mv-dot"></span><b>${esc(p.name)}</b><small>${esc(label)}${p.sub ? " · " + esc(p.sub) : ""}</small></button></li>`;
-    }).join("");
-    list.querySelectorAll("button[data-id]").forEach((b) => b.addEventListener("click", () => select(b.dataset.id, true)));
-    select(firstId, null);
-    return { wire, select, get current() { return current; } };
-  }
-
-  /* ---------- 01 · the multiverse tree ---------- */
-
-  const mvSvg = document.getElementById("mv-svg");
-  const places = D.realities.concat(D.outside.map((o) => Object.assign({ kindOverride: "outside" }, o)));
-  const treeSel = makeSelector(document.getElementById("mv-panel"), mvSvg, document.getElementById("mv-list"), places, "reality", "earth-616");
-
-  (function drawTree() {
-    const g = el("g", {}, mvSvg);
-    const trunkTop = { x: 500, y: 520 };
-
-    // Branches first, so nodes sit on top of them.
-    const branches = el("g", { class: "mv-branches" }, g);
-    D.realities.forEach((r) => {
-      el("path", {
-        d: `M${trunkTop.x},${trunkTop.y} C${trunkTop.x},${trunkTop.y - 90} ${r.x},${r.y + 130} ${r.x},${r.y}`,
-        class: `mv-branch fate-${r.fate}`,
-      }, branches);
-    });
-    // The trunk, from the end of time up to where the branches split.
-    el("path", { d: `M500,578 L500,${trunkTop.y}`, class: "mv-trunk" }, g);
-    text(g, 512, 553, "World Heart torn out by Doom", "mv-trunk-note", "start");
-
-    // Battleworld: where Earth-616 and Earth-828 end up.
-    const fused = D.realities.filter((r) => r.fate === "fused");
-    fused.forEach((r) => el("path", { d: `M${r.x},${r.y - 16} L500,104`, class: "mv-fuse" }, g));
-    const bw = el("g", { class: "mv-bw", tabindex: "0", role: "link", "aria-label": "Battleworld: jump to the Battleworld diagram" }, g);
-    el("circle", { cx: 500, cy: 80, r: 24 }, bw);
-    text(bw, 500, 86, "BW", "mv-bw-mark");
-    text(bw, 500, 42, "Battleworld", "mv-label");
-    const goBw = () => document.getElementById("battleworld").scrollIntoView({ behavior: "smooth" });
-    bw.addEventListener("click", goBw);
-    bw.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goBw(); } });
-
-    // Reality nodes.
-    D.realities.forEach((r) => {
-      const n = el("g", {
-        class: `mv-node fate-${r.fate}`, "data-id": r.id, tabindex: "0", role: "button",
-        "aria-label": `${r.name}, ${D.fates[r.fate].label}`, "aria-pressed": "false",
-      }, g);
-      el("circle", { cx: r.x, cy: r.y, r: 22, class: "mv-hit" }, n);
-      el("circle", { cx: r.x, cy: r.y, r: 12, class: "mv-ring" }, n);
-      // Fused worlds are labeled to the side, so the lines up to Battleworld stay clear.
-      if (r.fate === "fused") {
-        const left = r.x < 500;
-        const x = left ? r.x - 22 : r.x + 22;
-        text(n, x, r.y + 1, r.name, "mv-label", left ? "end" : "start");
-        text(n, x, r.y + 17, D.fates[r.fate].short, "mv-fate-text", left ? "end" : "start");
-      } else {
-        text(n, r.x, r.y - 34, r.name, "mv-label");
-        text(n, r.x, r.y - 20, D.fates[r.fate].short, "mv-fate-text");
-      }
-      treeSel.wire(n, r.id);
-    });
-
-    // Places outside the universes, along the bottom.
-    D.outside.forEach((o) => {
-      const w = o.id === "end-of-time" ? 200 : 170;
-      const n = el("g", {
-        class: "mv-node mv-out", "data-id": o.id, tabindex: "0", role: "button",
-        "aria-label": `${o.name}, outside the universes`, "aria-pressed": "false",
-      }, g);
-      el("rect", { x: o.x - w / 2, y: o.y - 22, width: w, height: 44, rx: 10, class: "mv-box" }, n);
-      text(n, o.x, o.y - 3, o.name, "mv-label");
-      text(n, o.x, o.y + 13, o.sub, "mv-fate-text");
-      treeSel.wire(n, o.id);
-    });
-  })();
-
-  document.getElementById("mv-legend").innerHTML = ["fused", "destroyed", "gone", "unclear", "outside"]
-    .map((f) => `<span class="fate-${f}"><span class="mv-dot"></span>${esc(D.fates[f].label)}</span>`).join("");
-
-  /* ---------- 02 · how it ended ---------- */
-
-  const endingEl = document.getElementById("mv-ending");
-  endingEl.innerHTML = D.ending.map((s) => `<li><p>${M.rich(s.text)}</p></li>`).join("");
-  M.glossify(endingEl);
-
-  /* ---------- 03 · Battleworld ---------- */
-
-  const bwSvg = document.getElementById("bw-svg");
-  const bwSel = makeSelector(document.getElementById("bw-panel"), bwSvg, document.getElementById("bw-list"), D.battleworld, "bw", "court");
-
-  const ICONS = {
-    castle: "M-12,10 H12 V-6 H8 V-2 H4 V-6 H0 V-2 H-4 V-6 H-8 V-2 H-12 Z",
-    vault: "M-10,-10 H10 V10 H-10 Z M0,-7 V7 M-6,-4 L6,4 M6,-4 L-6,4",
-    heart: "M0,10 C-15,0 -10,-13 0,-5 C10,-13 15,0 0,10 Z",
-    pits: "M-9,-9 L9,9 M9,-9 L-9,9 M-11,-5 L-5,-11 M11,-5 L5,-11",
-    crash: "M-14,-12 L-3,-2 M-9,-14 L0,-5 M4,4 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0",
-    hulk: "M0,-11 L11,9 H-11 Z",
+  // People from or in a place: faces for those with a page of their own, then a row for everyone else.
+  const peopleHTML = (head, list, at) => {
+    const own = list.filter(page);
+    const rest = list.filter((v) => !page(v));
+    return block(head, list.length, (own.length ? facesOf(own) : "") + (rest.length ? rowsHTML(rest, at) : ""));
   };
 
-  (function drawBattleworld() {
-    const g = el("g", {}, bwSvg);
-    // Two worlds pressed into one.
-    el("ellipse", { cx: 360, cy: 290, rx: 320, ry: 225, class: "bw-land bw-616" }, g);
-    el("ellipse", { cx: 640, cy: 290, rx: 320, ry: 225, class: "bw-land bw-828" }, g);
-    el("path", { d: "M500,92 L488,150 L510,210 L490,280 L512,350 L492,420 L500,488", class: "bw-seam" }, g);
-    text(g, 170, 520, "from Earth-616", "bw-side", "middle");
-    text(g, 830, 520, "from Earth-828", "bw-side", "middle");
+  // One entry can cover several worlds, like the ones in What If…?. Each opens to show who's from it.
+  function partsHTML(p, from) {
+    return `<section><h3>Who's from each one</h3><div class="parts">${p.parts.map((part) => {
+      const list = from.filter((v) => v.w.part === part.id);
+      return `<details class="part" data-part="${esc(part.id)}">
+        <summary><b>${esc(part.name)}</b>${part.ep ? ` <small>${esc(part.ep)}</small>` : ""}<b class="count"><span class="unseen">People in the guide: </span>${list.length}</b></summary>
+        ${part.note ? `<p>${M.rich(part.note)}</p>` : ""}
+        ${rowsHTML(list, p)}
+      </details>`;
+    }).join("")}</div></section>`;
+  }
 
-    D.battleworld.forEach((p) => {
-      const n = el("g", {
-        class: `mv-node bw-place${p.postCredits ? " is-post" : ""}`, "data-id": p.id, tabindex: "0", role: "button",
-        "aria-label": `${p.name}${p.postCredits ? ", post-credits scene" : ""}`, "aria-pressed": "false",
-      }, g);
-      el("circle", { cx: p.x, cy: p.y, r: 30, class: "bw-pin" }, n);
-      el("path", { d: ICONS[p.icon] || ICONS.hulk, transform: `translate(${p.x},${p.y})`, class: "bw-icon" }, n);
-      text(n, p.x, p.y + 50, p.name, "mv-label");
-      bwSel.wire(n, p.id);
+  // Who's from a world, who left it for good and who came: [beside the text, below it].
+  function whoHTML(p, kind) {
+    if (kind === "bw") {
+      const who = p.rule === "vault" ? M.chars.filter((c) => /captured in his vault/i.test(c.doomControl || "")) : chars(p.who);
+      return [block("Who's here", who.length, M.tilesHTML(who)), ""];
+    }
+    const { from, came } = X.inWorld(p.id);
+    if (kind === "outside") {
+      // Everyone the data puts here, and the visitors picked by hand.
+      const been = (p.who || []).filter((id) => !from.some((v) => v.id === id));
+      const own = [...new Set(been.concat(came.filter(page).map((v) => v.id)))];
+      const rest = came.filter((v) => !page(v) && !own.includes(v.id));
+      return [peopleHTML("Who's from here", from, p) + block("Who's been here", own.length + rest.length, M.tilesHTML(chars(own))), rest.length ? rowsHTML(rest, p) : ""];
+    }
+    if (p.id === X.MAIN) {
+      // Most of the guide is from here, so this names the ones to know about.
+      const now = M.chars.filter((c) => X.groups(c.id).includes(p.filter) && /^yes/i.test(c.inDoomsday || ""));
+      return [block("In Doomsday from this world", now.length, M.tilesHTML(now)),
+        `${peopleHTML("Left for good", from.filter((v) => v.to), p)}${peopleHTML("Came here from elsewhere", came, p)}
+        ${peopleHTML("Also from here", from.filter((v) => !page(v)), p)}`];
+    }
+    const own = from.filter(page);
+    const rest = from.filter((v) => !page(v));
+    const arrived = peopleHTML("Came here from elsewhere", came, p);
+    if (p.parts) return [block("Who's from here", from.length, own.length ? facesOf(own) : "") + arrived, partsHTML(p, from)];
+    return [block("Who's from here", own.length, facesOf(own)) + arrived, block(own.length ? "Also from here" : "Who's from here", rest.length, rowsHTML(rest, p))];
+  }
+
+  function placeHTML(p, kind) {
+    const fate = kind === "bw" ? (p.postCredits ? "Seen in the post-credits scene" : "") : D.fates[kind === "outside" ? "outside" : p.fate].label;
+    const [side, wide] = whoHTML(p, kind);
+    const count = p.filter ? M.chars.filter((c) => X.groups(c.id).includes(p.filter)).length : 0;
+    const line = [p.sub, fate].filter(Boolean).map((x) => `${esc(x)}.`).join(" ");
+    const seen = (p.titles || []).map((id) => M.titleById.get(id)).filter(Boolean);
+    return `<div class="world-about">
+        <h2>${esc(p.name)}</h2>
+        ${line ? `<p class="world-line">${line}</p>` : ""}
+        <p class="world-note">${M.rich(p.note || "")}</p>
+        ${seen.length ? `<h3>Seen in</h3><ul class="world-titles">${seen.map((t) => `<li><a class="strong" href="title.html?id=${encodeURIComponent(t.id)}">${esc(t.title)}</a> <span class="soft">${esc(M.titleYear(t))}</span></li>`).join("")}</ul>` : ""}
+        ${count > 1 ? `<p class="onward"><a href="${homeHref(p.filter)}">All ${count} characters filed under “${esc(p.filter)}”</a></p>` : ""}
+        ${kind === "bw" ? "" : `<p class="onward"><a href="#tree">Back to the tree</a></p>`}
+      </div>
+      ${side ? `<div class="world-people">${side}</div>` : ""}
+      ${wide.trim() ? `<div class="world-more">${wide}</div>` : ""}`;
+  }
+
+  // Buttons with a data-id in `within` pick what `panel` shows.
+  function makeSelector(panel, within, places, kind, firstId) {
+    // ref: a place's id, or "what-if:zombies" to open one part of it.
+    function select(ref, picked) {
+      const [id, part] = ref.split(":");
+      const p = places.find((x) => x.id === id);
+      if (!p) return;
+      panel.innerHTML = placeHTML(p, p.outside ? "outside" : kind);
+      M.observePortraits(panel);
+      M.glossify(panel.querySelector(".world-note"));
+      const open = part && Array.from(panel.querySelectorAll(".part")).find((d) => d.dataset.part === part);
+      if (open) { open.open = true; open.id = "mv-part"; }
+      within.querySelectorAll("[data-id]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+      if (!picked) return;
+      if (kind !== "bw") $("mv-say").textContent = `${p.name}: details below the tree.`; // for screen readers
+      const r = panel.getBoundingClientRect();
+      if (r.top > window.innerHeight - 260 || r.bottom < 120) glide(panel);
+    }
+    within.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-id]");
+      if (b) select(b.dataset.id, true);
     });
-  })();
+    return { select, start: () => select(firstId) };
+  }
 
-  /* ---------- 04 · not on Battleworld ---------- */
+  /* ---------- the tree ---------- */
+
+  const onTree = D.realities.filter((r) => r.x);
+  const alive = (r) => r.fate === "fused" || r.fate === "unclear";
+  const W = 1200, H = 740, TOP = 610;       // the wide tree, and where its trunk ends
+  const TALL = 1090;                        // the narrow one, for phones
+
+  function drawTree() {
+    // Branches bend up from the trunk. Low ones bend less, so they don't dip below where they start.
+    const wide = onTree.map((r) => {
+      const bend = Math.min(150, Math.max(30, (TOP - r.y) * .6));
+      return `<path class="is-${r.fate}" d="M600,${TOP} C600,${TOP - 100} ${r.x},${r.y + bend} ${r.x},${r.y}"></path>`;
+    }).join("");
+    const tall = onTree.map((r) => {
+      const [x, y] = r.phone;
+      return `<path class="is-${r.fate}" d="M50,${y + 118} C50,${y + 52} ${x},${y + 84} ${x},${y}"></path>`;
+    }).join("");
+    const fused = onTree.filter((r) => r.fate === "fused");
+    $("mv-tree").innerHTML = `
+      <svg class="lines wide" id="mv-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${wide}
+        <path class="trunk" d="M600,${H} V${TOP}"></path>
+        <path class="fuse" d="${fused.map((r) => `M${r.x},${r.y - 36} L${r.x < 600 ? 575 : 625},110`).join(" ")}"></path></svg>
+      <svg class="lines tall" viewBox="0 0 100 ${TALL}" preserveAspectRatio="none" aria-hidden="true">${tall}
+        <path class="trunk" d="M50,${TALL} V${Math.min(...onTree.map((r) => r.phone[1])) + 118}"></path>
+        <path class="fuse" d="${fused.map((r) => `M${r.phone[0]},${r.phone[1] - 30} L${r.phone[0] < 50 ? 42 : 58},84`).join(" ")}"></path></svg>
+      <a class="tree-top" href="#battleworld">${M.portraitHTML(M.byId.get("victor-von-doom-doctor-doom"), { plain: true })}<b>Battleworld</b></a>
+      ${onTree.map((r) => `<button type="button" data-id="${r.id}" aria-pressed="false" style="--left:${+(r.x / W * 100).toFixed(2)};--top:${+(r.y / H * 100).toFixed(2)};--left-tall:${r.phone[0]};--top-tall:${r.phone[1]}">
+        ${placePic(r, alive(r) ? "" : "is-dead")}<b>${esc((r.map || r.name).replace(/^The /, ""))}</b> <small>${esc(D.fates[r.fate].short)}</small></button>`).join("")}`;
+
+    $("mv-outside").innerHTML = D.outside.map((o) => `<button type="button" data-id="${o.id}" aria-pressed="false">${placePic(o)}<b>${esc(o.name)}</b></button>`).join("");
+
+    const apart = D.realities.filter((r) => !r.x);
+    $("mv-list").innerHTML = `Not on the tree, because they've never met the MCU: ${apart.map((r) => `<button type="button" class="link" data-id="${r.id}" aria-pressed="false">${esc(r.name)}</button>`).join(", ").replace(/, (?!.*, )/, " and ")}.`;
+    M.observePortraits($("tree"));
+  }
+  drawTree();
+  const places = D.realities.concat(D.outside.map((o) => Object.assign({ outside: true }, o)));
+  const treeSel = makeSelector($("mv-panel"), $("tree"), places, "reality", X.MAIN);
+
+  /* ---------- one person, many worlds ---------- */
+
+  const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f'’.]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
+  const strip = (s) => s.replace(/(?:\[\[|\{\{)[a-z0-9-]+\|([^\]}]+)(?:\]\]|\}\})/g, "$1").replace(/_/g, "");
+  const titleOf = (id) => (M.titleById.get(id) || {}).title || "";
+  const crowd = X.people.map((p) => ({
+    p,
+    names: [p.name, p.aka].filter(Boolean).map((s) => fold(s).replace(/^the /, "")),
+    text: ` ${fold([p.name, p.aka, p.note, ...p.versions.flatMap((v) => [M.versionName(v), v.by || (page(v) ? M.byId.get(v.id).actor : ""), v.w.full, v.w.name, v.to ? v.to.full : "", titleOf(v.t), v.note])].map((s) => strip(s || "")).join(" "))} `,
+  })).sort((a, b) => b.p.versions.length - a.p.versions.length || a.p.name.localeCompare(b.p.name));
+
+  const cards = $("vp-cards");
+  const box = $("vp-q");
+  const more = $("vp-more");
+  const FIRST = 24;
+  let all = false;
+
+  // One person: open it to see all their versions.
+  function cardHTML({ p }, open) {
+    const face = X.faceOf(p);
+    return `<details class="many"${open ? " open" : ""}>
+      <summary>${face ? M.portraitHTML(M.byId.get(face), { plain: true }) : M.blankHTML(p.name)}<span><b>${esc(p.name)} <span class="count">${p.versions.length}<span class="unseen"> versions</span></span></b>${p.aka ? `<small>${esc(p.aka.replace(/^the /, "The "))}</small>` : ""}</span></summary>
+      ${p.note ? `<p>${M.rich(p.note)}</p>` : ""}
+      <ul class="vers">${p.versions.map((v) => M.versionHTML(v, { about: p.name, face: true, h: "h3" })).join("")}</ul>
+    </details>`;
+  }
+
+  // Everyone whose name, actors, worlds or notes have all the words. Someone whose own name was typed comes first, opened.
+  function drawPeople() {
+    const q = fold(box.value).replace(/^the (?=.)/, "");
+    const words = q.split(" ").filter(Boolean);
+    const exact = q ? crowd.filter((x) => x.names.includes(q)) : [];
+    const list = exact.concat(crowd.filter((x) => !exact.includes(x) && words.every((w) => x.text.includes(` ${w}`))));
+    const show = all ? list : list.slice(0, FIRST);
+    cards.innerHTML = show.map((x, i) => cardHTML(x, exact.includes(x) || (q ? list.length === 1 : !i && !all))).join("")
+      || `<div class="empty"><b>Nobody by that name</b>No one in this list matches “${esc(box.value.trim())}”. Try <a href="search.html?q=${encodeURIComponent(box.value.trim())}">the whole guide</a>.</div>`;
+    more.hidden = show.length === list.length;
+    more.textContent = `Show all ${list.length}`;
+    $("vp-count").textContent = q ? `${list.length} of ${crowd.length} people` : "";
+    M.observePortraits(cards);
+  }
+  $("vp-total").textContent = `${crowd.length} people with ${crowd.reduce((n, x) => n + x.p.versions.length, 0)} versions between them`;
+  box.addEventListener("input", () => { all = false; drawPeople(); });
+  more.addEventListener("click", () => {
+    all = true;
+    drawPeople();
+    const next = cards.children[FIRST];
+    if (next) next.querySelector("summary").focus({ preventScroll: true });
+  });
+
+  /* ---------- how it ended ---------- */
+
+  $("mv-ending").innerHTML = D.ending.map((x, i) => `<li><b class="step-n">${i + 1}</b><div><p>${M.rich(x.text)}</p></div></li>`).join("");
+  M.glossify($("mv-ending"));
+
+  /* ---------- Battleworld ---------- */
+
+  // Two worlds pressed into one, with the crack still showing.
+  $("bw-land").innerHTML = `
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="land-616" d="M3,38 L9,19 L19,22 L24,8 L38,12 L45,3 L52,9 L49,24 L53,37 L48,50 L52,63 L47,77 L51,90 L42,97 L33,91 L22,95 L17,84 L6,81 L9,66 L1,55 Z"></path>
+      <path class="land-828" d="M52,9 L63,4 L70,12 L83,8 L87,21 L96,27 L93,42 L99,56 L91,68 L94,80 L81,85 L76,95 L62,92 L51,90 L47,77 L52,63 L48,50 L53,37 L49,24 Z"></path>
+      <path class="crack" d="M52,9 L49,24 L53,37 L48,50 L52,63 L47,77 L51,90"></path>
+    </svg>
+    <span class="land-name" style="left:4%">Earth-616</span><span class="land-name" style="right:4%">Earth-828</span>
+    ${D.battleworld.map((p) => `<button type="button" data-id="${p.id}" aria-pressed="false" style="--left:${p.x};--top:${p.y}">${placePic(p)}<b>${esc(p.name)}</b>${p.postCredits ? " <small>Post-credits scene</small>" : ""}</button>`).join("")}`;
+  M.observePortraits($("bw-land"));
+  const bwSel = makeSelector($("bw-panel"), $("bw-land"), D.battleworld, "bw", "court");
+  bwSel.start();
+
+  /* ---------- not on Battleworld ---------- */
 
   const onMap = new Set();
   D.battleworld.forEach((p) => (p.who || []).forEach((id) => onMap.add(id)));
   M.chars.filter((c) => /captured in his vault/i.test(c.doomControl || "")).forEach((c) => onMap.add(c.id));
 
   const groups = [
-    { name: "Killed in Doomsday", cls: "dead", test: /^killed in doomsday/i },
-    { name: "Presumed dead", cls: "presumed", test: /^presumed dead/i },
-    { name: "Fate not shown", cls: "unknown", test: /^unclear/i },
+    { name: "Killed in Doomsday", test: /^killed in doomsday/i },
+    { name: "Presumed dead", test: /^presumed dead/i },
+    { name: "Fate not shown", test: /^unclear/i },
   ];
-  document.getElementById("mv-lost").innerHTML = groups.map((gr) => {
+  $("mv-lost").innerHTML = groups.map((gr) => {
     const list = M.chars.filter((c) => /^yes/i.test(c.inDoomsday || "") && gr.test.test(c.doomControl || "") && !onMap.has(c.id));
-    return `<div class="mv-lost-group ${gr.cls}">
-      <h3>${esc(gr.name)} <span class="n">${list.length}</span></h3>
-      ${facesHTML(list)}
-    </div>`;
+    return `<h3 class="also">${esc(gr.name)} <span class="count">${list.length}</span></h3>${M.tilesHTML(list)}`;
   }).join("");
+  M.observePortraits($("mv-lost"));
 
-  M.observePortraits(document.getElementById("mv-lost"), (n) => (M.byId.get(n.dataset.imgId) || {}).character || "");
-
-  // On narrow screens the diagrams scroll sideways: start them centered.
-  document.querySelectorAll(".mv-figure").forEach((f) => {
-    if (f.scrollWidth > f.clientWidth) f.scrollLeft = (f.scrollWidth - f.clientWidth) / 2;
-  });
-
-  // A link like multiverse.html?place=vault#battleworld opens that place.
-  const want = new URLSearchParams(location.search).get("place");
-  if (want) {
-    if (D.battleworld.some((p) => p.id === want)) bwSel.select(want, null);
-    else if (places.some((p) => p.id === want)) treeSel.select(want, null);
+  // Links pick what to show: ?place=vault#battleworld, ?place=earth-838#mv-panel, ?place=what-if:zombies#mv-part, ?q=Loki#versions.
+  function follow(address, jump) {
+    const q = new URLSearchParams(address.search);
+    const want = q.get("place") || "";
+    if (D.battleworld.some((p) => p.id === want)) bwSel.select(want);
+    else if (X.world(want)) treeSel.select(want);
+    else if (!jump) treeSel.start();
+    if (jump || q.has("q")) { box.value = q.get("q") || ""; all = false; }
+    drawPeople();
+    const spot = address.hash && document.getElementById(address.hash.slice(1));
+    if (jump || want || q.has("q")) M.landOn(spot);
   }
+  if (D.battleworld.some((p) => p.id === new URLSearchParams(location.search).get("place"))) treeSel.start();
+  follow(location, false);
+
+  // Links from here to here don't need to load the page again.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="multiverse.html"]');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    try { history.pushState(null, "", a.href); } catch (err) { return; } // opened straight from disk: a normal link
+    e.preventDefault();
+    follow(a, true);
+  });
+  window.addEventListener("popstate", () => follow(location, true));
 })();

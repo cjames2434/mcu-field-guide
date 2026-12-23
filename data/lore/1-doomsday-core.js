@@ -2,19 +2,19 @@
    Markup: _Title_ = italics, [[character-id|text]] = link to that character's page. */
 window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "victor-von-doom-doctor-doom": {
-    who: `Victor von Doom is the ruler of Latveria and the main villain of the Multiverse Saga: a genius scientist and sorcerer who, it turns out, is a variant of Tony Stark from another reality.`,
+    who: `Victor von Doom is the ruler of Latveria and the main villain of the Multiverse Saga: a genius scientist and sorcerer who, it turns out, has [[tony-stark-iron-man-main-mcu|Tony Stark]]'s face.`,
     story: [
       `Doom's first appearance is the mid-credits scene of _The Fantastic Four: First Steps_ (2025), where he turns up on the Fantastic Four's Earth-828 with his face hidden. Marvel had announced Robert Downey Jr. in the role at San Diego Comic-Con in 2024, handing Doom the big-villain spot the saga had first built around [[kang-he-who-remains-variants|Kang]].`,
       `Doomsday reveals what drives him. He lost his wife and son, [[valeria-malachi-von-doom|Valeria and Malachi]], when [[steve-rogers|Steve Rogers]]' jump between realities blew up one of his experiments, and he has blamed Steve ever since.`,
     ],
-    doomsday: `He is the film's villain, and he wins. He kills [[loki-2012-variant-god-of-stories|Loki]] at the end of time to take the World Heart, helps [[reed-richards-mister-fantastic|Reed Richards]] build the heroes' cannons and then takes control of them, and uses the collision of Earth-616 and Earth-828, powered by the sacrifice of Steve's son [[james-rogers|James]], to end the multiverse and build Battleworld, which he rules as God Emperor. When [[thor-odinson|Thor]] tears off his mask, he has Tony Stark's face; he says he has killed many Tony variants, and then he kills Thor. Marvel has confirmed him for _Avengers: Secret Wars_ (2027).`,
+    doomsday: `He is the film's villain, and he wins. He kills [[loki-2012-variant-god-of-stories|Loki]] at the end of time to take the World Heart, helps [[reed-richards-mister-fantastic|Reed Richards]] build the heroes' cannons and then takes control of them, and uses the collision of Earth-616 and Earth-828, powered by the sacrifice of Steve's son [[james-rogers|James]], to end the multiverse and build Battleworld, which he rules as God Emperor. When [[thor-odinson|Thor]] tears his mask open, he has Tony Stark's face. He kills Thor and tells him he has buried "thousands of Starks." The film never says why they look alike: some recaps take the line to mean he's a Tony variant, but Kevin Feige said before release that he isn't. Marvel has confirmed him for _Avengers: Secret Wars_ (2027).`,
   },
 
   "steve-rogers": {
     who: `Steve Rogers was the first Captain America: a frail kid from Brooklyn turned into a super-soldier in World War II, and later the leader of the Avengers.`,
     story: [
       `In _Captain America: The First Avenger_ (2011) the super-soldier serum turns Steve into Captain America. He fights HYDRA and the [[red-skull|Red Skull]], loses his best friend [[bucky-barnes-winter-soldier|Bucky]], and crashes HYDRA's bomber into the Arctic, leaving [[peggy-carter|Peggy Carter]] behind. He wakes up nearly 70 years later and leads the team in _The Avengers_ (2012).`,
-      `_The Winter Soldier_ (2014) reveals HYDRA hiding inside S.H.I.E.L.D. and Bucky alive as a brainwashed assassin. Protecting Bucky splits the Avengers in _Civil War_ (2016) and turns [[tony-stark-iron-man-main-mcu|Tony Stark]] against him. He fights Thanos in _Infinity War_ and _Endgame_ (2019), where he proves worthy of Mjolnir. After returning the Infinity Stones he stays in the past to live with Peggy, and comes back as an old man to hand the shield to [[sam-wilson-captain-america|Sam Wilson]].`,
+      `_The Winter Soldier_ (2014) reveals HYDRA hiding inside S.H.I.E.L.D. and Bucky alive as a brainwashed assassin. After the fight with [[ultron|Ultron]] in _Age of Ultron_ (2015) he trains a new team of Avengers. Protecting Bucky splits them in _Civil War_ (2016) and turns [[tony-stark-iron-man-main-mcu|Tony Stark]] against him. He fights Thanos in _Infinity War_ and _Endgame_ (2019), where he proves worthy of Mjolnir. After returning the Infinity Stones he stays in the past to live with Peggy, and comes back as an old man to hand the shield to [[sam-wilson-captain-america|Sam Wilson]].`,
     ],
     doomsday: `Doomsday shows the life he chose: Steve living with Peggy and their son [[james-rogers|James]] on Earth-828, where a Loki variant had brought Steve and Peggy from Earth-616 to hide them from the TVA. [[victor-von-doom-doctor-doom|Doom]] blames Steve's jump between realities for the explosion that killed his family, and takes revenge by sacrificing James to power Battleworld while leaving Steve alive, forced to fight in the arena pits as the gladiator 'Nomad'. In the final act he can no longer lift Mjolnir. Recaps say he still remembers the old reality, the newly arrived [[tony-stark-variant-stark-solutions|'Stark Solutions' Tony]] comes from outside it, and Chris Evans has confirmed he's in _Secret Wars_.`,
   },
@@ -25,15 +25,15 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `Captured by terrorists in _Iron Man_ (2008), Tony builds a suit to escape, turns Stark Industries away from weapons and tells the world "I am Iron Man." He beats [[obadiah-stane-iron-monger|Obadiah Stane]], [[ivan-vanko-whiplash|Ivan Vanko]] and [[aldrich-killian|Aldrich Killian]], helps found the Avengers, and accidentally creates [[ultron|Ultron]] in _Age of Ultron_ (2015). He backs government control of heroes in _Civil War_, splitting from [[steve-rogers|Steve]], and becomes a mentor to [[peter-parker-spider-man-tom-holland|Peter Parker]].`,
       `After losing to Thanos in _Infinity War_, he settles down with [[pepper-potts-rescue|Pepper Potts]] and their daughter [[morgan-stark|Morgan]], then cracks time travel for the Avengers' time heist. In _Endgame_ (2019) he takes the Infinity Stones and snaps Thanos's army out of existence, and the power kills him.`,
     ],
-    doomsday: `The original Tony stays dead, but Robert Downey Jr. is at the center of Doomsday twice over. [[victor-von-doom-doctor-doom|Doctor Doom]] turns out to wear Tony's face, a variant who says he has killed many other Tonys, and a different, long-haired [[tony-stark-variant-stark-solutions|Tony variant]] crash-lands on Battleworld in the final scene. No return for the main-universe Tony has been announced.`,
+    doomsday: `The original Tony stays dead, but Robert Downey Jr. is at the center of Doomsday twice over. [[victor-von-doom-doctor-doom|Doctor Doom]] turns out to have Tony's face, for reasons the film never explains, and a long-haired [[tony-stark-variant-stark-solutions|Tony from another universe]] crash-lands on Battleworld in the final scene. No return for the main-universe Tony has been announced.`,
   },
 
   "tony-stark-variant-stark-solutions": {
-    who: `A long-haired Tony Stark from an unknown universe, introduced in the last scene of Doomsday.`,
+    who: `A long-haired Tony Stark from another universe, Earth-1438, introduced in the last scene of Doomsday.`,
     story: [
       `He has no history on screen yet. Everything known comes from a single scene: an escape pod marked 'Stark Solutions' crash-lands on Battleworld, and the Tony inside opens his eyes.`,
     ],
-    doomsday: `He arrives after [[victor-von-doom-doctor-doom|Doom]] has already won, and he's free of Doom's control. He's a Tony from Earth-1438 who escaped an incursion, so he comes from outside the reality Doom rewrote, which sets him up as a key to undoing Battleworld in _Secret Wars_. He's the film's second Tony variant, after Doom himself.`,
+    doomsday: `He arrives after [[victor-von-doom-doctor-doom|Doom]] has already won, and he's free of Doom's control. He's a Tony from Earth-1438 who escaped an incursion, so he comes from outside the reality Doom rewrote, which sets him up as a key to undoing Battleworld in _Secret Wars_. He and Doom have the same face, and _Secret Wars_ now has both of them on one world.`,
   },
 
   "peggy-carter": {
@@ -46,9 +46,9 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   },
 
   "james-rogers": {
-    who: `James Rogers is the young son of Steve Rogers and Peggy Carter, born in the reality where Steve stayed in the past.`,
+    who: `James Rogers is the young son of Steve Rogers and Peggy Carter, raised on Earth-828, the Fantastic Four's world.`,
     story: [
-      `He exists because of the choice Steve made at the end of _Avengers: Endgame_ (2019): to stay with Peggy instead of returning to his own time. Doomsday is his first and only appearance, and no actor is credited for him.`,
+      `He exists because of the choice Steve made at the end of _Avengers: Endgame_ (2019): to stay with Peggy instead of returning to his own time. A Loki variant hid the two of them from the TVA on Earth-828, and they raised James there. Doomsday is his first and only appearance. Wesley Holloway plays him.`,
     ],
     doomsday: `He's the heart of [[victor-von-doom-doctor-doom|Doom]]'s plan. Doom's spell needs a pure-hearted sacrifice, and instead of killing [[steve-rogers|Steve]], Doom takes Steve's son. The World Heart absorbs James, and his soul now powers Battleworld. Whether he's truly dead or can still be saved is unclear, which leaves a possible way back for him in _Secret Wars_.`,
   },
@@ -56,7 +56,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "thor-odinson": {
     who: `Thor Odinson is the Asgardian god of thunder, son of [[odin|Odin]], and one of the original Avengers.`,
     story: [
-      `Banished to Earth in _Thor_ (2011), he learns humility, falls for [[jane-foster-mighty-thor|Jane Foster]] and earns back his hammer, Mjolnir. He fights his brother [[loki-original|Loki]] in _The Avengers_, loses his mother [[frigga|Frigga]] in _The Dark World_ (2013), and in _Ragnarok_ (2017) loses his father, his hammer, an eye and his home as his sister [[hela|Hela]] rises and Asgard is destroyed.`,
+      `Banished to Earth in _Thor_ (2011), he learns humility, falls for [[jane-foster-mighty-thor|Jane Foster]] and earns back his hammer, Mjolnir. He fights his brother [[loki-original|Loki]] in _The Avengers_, loses his mother [[frigga|Frigga]] in _The Dark World_ (2013), and brings [[vision|Vision]] to life with lightning in _Age of Ultron_ (2015). In _Ragnarok_ (2017) he loses his father, his hammer, an eye and his home as his sister [[hela|Hela]] rises and Asgard is destroyed.`,
       `Thanos kills half of the Asgardian refugees, and Loki, at the start of _Infinity War_ (2018). Thor forges the axe Stormbreaker but fails to stop the snap, spends much of _Endgame_ broken by guilt, then fights in the final battle, hands New Asgard to [[valkyrie|Valkyrie]] and leaves with the Guardians of the Galaxy. In _Love and Thunder_ (2022) he faces [[gorr-the-god-butcher|Gorr the God Butcher]], loses Jane again, and adopts Gorr's daughter [[love-gorr-s-daughter|Love]].`,
     ],
     doomsday: `Thor is one of Doomsday's biggest losses. He fights Doom's Sentinels with [[shang-chi|Shang-Chi]] and the mutants, then unleashes the Odinforce, nearly defeats [[victor-von-doom-doctor-doom|Doom]] and tears off his mask. He hesitates when he sees Tony Stark's face, and Doom blasts him through the chest. His body is sent to Valhalla, the afterlife where Jane and [[heimdall|Heimdall]] already are. The film plays his death straight, but a god with a known afterlife has a possible way back, and he's rumored for _Secret Wars_.`,
@@ -107,7 +107,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "sam-wilson-captain-america": {
     who: `Sam Wilson is a former Air Force pararescue airman who flew as the Falcon and is now Captain America, chosen by Steve Rogers himself.`,
     story: [
-      `He meets [[steve-rogers|Steve]] on a morning run in _The Winter Soldier_ (2014) and joins the fight against HYDRA in his wing suit. He sides with Steve in _Civil War_, is turned to dust in the snap, and returns in _Endgame_ (2019), where an old Steve hands him the shield.`,
+      `He meets [[steve-rogers|Steve]] on a morning run in _The Winter Soldier_ (2014) and joins the fight against HYDRA in his wing suit. He loses a fight to [[scott-lang-ant-man|Ant-Man]] outside the Avengers' new base in _Ant-Man_ (2015) and sides with Steve in _Civil War_ (2016). He's turned to dust at the end of _Infinity War_ (2018), and returns in _Endgame_ (2019), where an old Steve hands him the shield.`,
       `In _The Falcon and the Winter Soldier_ (2021) he first gives the shield up, watches it go to [[john-walker-u-s-agent|John Walker]], and learns how America treated [[isaiah-bradley|Isaiah Bradley]], a Black super-soldier it locked away, before he takes up the role himself. In _Captain America: Brave New World_ (2025) President [[thaddeus-thunderbolt-ross-red-hulk|Thaddeus Ross]] asks him to rebuild the Avengers, and he ends up stopping Ross when he turns into the Red Hulk.`,
     ],
     doomsday: `Sam leads the Avengers in Doomsday, including a frontal attack on Doom's tower in Latveria. [[victor-von-doom-doctor-doom|Doom]] scatters the team through portals, and Sam ends up preserved in Doom's vault. He's alive inside Doom's collection, and his _Secret Wars_ return has been reported.`,
@@ -124,7 +124,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
   "bucky-barnes-winter-soldier": {
     who: `James "Bucky" Barnes is Steve Rogers' oldest friend, the brainwashed HYDRA assassin once known as the Winter Soldier, and now a congressman and one of the New Avengers.`,
     story: [
-      `Bucky falls from a train in _The First Avenger_ (2011) and is presumed dead, but HYDRA recovers him, gives him a metal arm and turns him into the Winter Soldier. He's revealed in _The Winter Soldier_ (2014); in _Civil War_ he's framed for a bombing and exposed as the killer of Tony Stark's parents. Wakanda frees him from his programming, and he's turned to dust in the snap and restored in _Endgame_.`,
+      `Bucky falls from a train in _The First Avenger_ (2011) and is presumed dead, but HYDRA recovers him, gives him a metal arm and turns him into the Winter Soldier. He's revealed in _The Winter Soldier_ (2014); in _Civil War_ he's framed for a bombing and exposed as the killer of Tony Stark's parents. Wakanda frees him from his programming. He fights there in _Infinity War_ (2018), is the first one we see turn to dust, and is restored in _Endgame_ (2019).`,
       `In _The Falcon and the Winter Soldier_ (2021) he works to make amends for the Winter Soldier's killings. By _Thunderbolts*_ (2025) he's a congressman, and he joins [[yelena-belova|Yelena]]'s band of misfits as they turn on [[valentina-allegra-de-fontaine|Valentina]] and save [[bob-reynolds-sentry-the-void|Bob]]; Valentina then presents them to the world as the New Avengers.`,
     ],
     doomsday: `He joins the attack on Doom's tower and ends up preserved in [[victor-von-doom-doctor-doom|Doom]]'s vault. He's alive inside Doom's collection and rumored for _Secret Wars_.`,

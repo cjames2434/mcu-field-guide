@@ -106,7 +106,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
 
   "fox-x-men-films": {
     summary: [
-      `Fox made X-Men films from 2000 to 2020: the original trilogy ({{x-men|X-Men}}, {{x2|X2}} and {{x-men-the-last-stand|The Last Stand}}), three Wolverine films ending with {{logan|Logan}}, a younger cast starting with _First Class_ (2011), and {{x-men-days-of-future-past|Days of Future Past}}, which brought both casts together. Disney bought Fox in 2019, which brought the X-Men, the Fantastic Four and Deadpool to Marvel Studios.`,
+      `Fox made X-Men films from 2000 to 2020: the original trilogy ({{x-men|X-Men}}, {{x2|X2}} and {{x-men-the-last-stand|The Last Stand}}), three Wolverine films ({{x-men-origins-wolverine|X-Men Origins: Wolverine}}, {{the-wolverine|The Wolverine}} and {{logan|Logan}}), and a younger cast starting with {{x-men-first-class|First Class}} (2011). {{x-men-days-of-future-past|Days of Future Past}} brought both casts together, and the younger one went on in {{x-men-apocalypse|Apocalypse}} and {{dark-phoenix|Dark Phoenix}}. Disney bought Fox in 2019, which brought the X-Men, the Fantastic Four and Deadpool to Marvel Studios.`,
     ],
     matters: `Doomsday treats the original cast's world, Earth-10005, as one of the last three universes, and Doom destroys it by turning its own cannon on it. Xavier, Magneto, Cyclops, Nightcrawler, Mystique and Beast all return for it.`,
   },

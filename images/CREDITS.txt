@@ -1,16 +1,19 @@
 PICTURE SOURCES
 
-Most pictures here were downloaded from Wikipedia / Wikimedia Commons for personal study use.
-The ones marked [film] were saved by hand from the web.
-Film and TV stills and comic art belong to Marvel / Disney (Wikipedia uses them under fair use),
-so don't republish them on a public website. Actor photos are freely licensed; the licence is
-listed on each line and on the source page.
+Most pictures here came from Wikipedia and Wikimedia Commons. The ones marked [film] were saved
+by hand from the web, apart from one. All of them were cropped to the same shape.
+
+Film and TV stills, posters and comic art belong to Marvel, Disney, Sony, Netflix and the other
+studios. They are here, small, only to show who each character is. This is a free fan site.
+Actor photos are from Wikimedia Commons under free licences that ask for credit: the photographer
+and the licence are on each line, and on the character's page.
 
 Kind:  still = picture from a film or show    costume = the actor in costume
        film  = picture from a film or show, saved by hand
+       poster = from the poster of a film or show
        comic = comic art (no film picture was available)
        actor = the actor out of costume (no film picture, and the comic version is a different
-               person or doesn't exist)
+               person, doesn't exist, or has no clear picture)
 
 To swap a picture, replace the file and keep the same name.
 
@@ -23,7 +26,7 @@ james-rogers.jpg  [film]  saved by hand (was James rogers.jpg)
 thor-odinson.jpg  [still]  https://en.wikipedia.org/wiki/File:Chris_Hemsworth_as_Thor.jpg
 loki-2012-variant-god-of-stories.jpg  [still]  https://en.wikipedia.org/wiki/File:Loki_%22Lamentis%22_bisexual_lighting.jpeg
 mobius-m-mobius.jpg  [film]  saved by hand (was Mobius.webp)
-hunter-b-15-verity-willis.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Wunmi_Mosaku_-_Sinners_(cropped).jpg  (CC BY 4.0)
+hunter-b-15-verity-willis.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Wunmi_Mosaku_-_Sinners_(cropped).jpg  (photo: Kevin Paul, CC BY 4.0)
 scott-lang-ant-man.jpg  [still]  https://en.wikipedia.org/wiki/File:Paul_Rudd_as_Ant-Man.jpg
 cassie-lang.jpg  [still]  https://en.wikipedia.org/wiki/File:Cassie_Lang_actresses_on_MCU.jpg
 sam-wilson-captain-america.jpg  [still]  https://en.wikipedia.org/wiki/File:Anthony_Mackie_as_Captain_America.jpeg
@@ -68,7 +71,7 @@ johnny-storm-human-torch-fox-version.jpg  [film]  saved by hand (was Johnny stor
 void-survivors-elektra-blade-x-23.jpg  [still]  https://en.wikipedia.org/wiki/File:Dafne_Keen_as_X-23_-_Deadpool_and_Wolverine.jpg
 kate-bishop-hawkeye.jpg  [still]  https://en.wikipedia.org/wiki/File:Hailee_Steinfeld_as_Kate_Bishop.jpg
 kamala-khan-ms-marvel.jpg  [still]  https://en.wikipedia.org/wiki/File:Iman_Vellani_as_Kamala_Khan.png
-valeria-malachi-von-doom.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Sandra_H%C3%BCller_ZoneIntrestBFILFF121023_(18_of_31)_(53255599935)_(cropped).jpg  (CC BY 2.0)
+valeria-malachi-von-doom.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Sandra_H%C3%BCller_ZoneIntrestBFILFF121023_(18_of_31)_(53255599935)_(cropped).jpg  (photo: Raph_PH, CC BY 2.0)
 doom-s-witches.jpg  [film]  saved by hand (was Doom's Witches.jpeg)
 odin.jpg  [still]  https://en.wikipedia.org/wiki/File:Anthony_Hopkins_as_Odin_in_Thor_poster.jpg
 red-hulk-army.jpg  [still]  https://en.wikipedia.org/wiki/File:Harrison_Ford_as_Red_Hulk.jpg
@@ -101,22 +104,22 @@ howard-stark.jpg  [still]  https://en.wikipedia.org/wiki/File:Dominic_Cooper_as_
 captain-carter-earth-838-peggy.jpg  [still]  https://en.wikipedia.org/wiki/File:Captain_Carter_in_What_If...%3F_(TV_series).jpeg
 earth-838-illuminati-black-bolt-reed-richards-maria-rambeau-professor-x.jpg  [still]  https://en.wikipedia.org/wiki/File:Anson_Mount_as_Black_Bolt.jpg
 thaddeus-thunderbolt-ross-red-hulk.jpg  [still]  https://en.wikipedia.org/wiki/File:Screenshot_of_William_Hurt_and_Harrison_Ford_as_Thaddeus_Ross.jpg
-betty-ross.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Liv_Tyler_(2016).jpg  (CC BY-SA 4.0)
+betty-ross.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Liv_Tyler_(2016).jpg  (photo: Walterlan Papetti, CC BY-SA 4.0)
 samuel-sterns-the-leader.jpg  [still]  https://en.wikipedia.org/wiki/File:The_Leader_make-up_comparison_in_Captain_America_Brave_New_World.png
 emil-blonsky-abomination.jpg  [still]  https://en.wikipedia.org/wiki/File:Abomination_in_The_Incredible_Hulk_(film).jpg
 jennifer-walters-she-hulk.jpg  [still]  https://en.wikipedia.org/wiki/File:Matt_Murdock_and_Jennifer_Walters_in_She-Hulk_Attorney_at_Law.jpg
 isaiah-bradley.jpg  [comic]  https://en.wikipedia.org/wiki/File:Isaiah_Bradley.png
-karli-morgenthau.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Erin_Kellyman-8441,_edit_(cropped).jpg  (CC BY-SA 4.0)
+karli-morgenthau.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Erin_Kellyman-8441,_edit_(cropped).jpg  (photo: Harald Krichel / WikiPortraits, CC BY-SA 4.0)
 helmut-zemo.jpg  [film]  saved by hand (was Zemo.jpg)
 red-skull.jpg  [film]  saved by hand (was Red Skull.jpg)
 arnim-zola.jpg  [still]  https://en.wikipedia.org/wiki/File:Toby_Jones_as_Arnim_Zola.jpg
 alexander-pierce.jpg  [film]  saved by hand (was Alexander Pierce.jpg)
 obadiah-stane-iron-monger.jpg  [still]  https://en.wikipedia.org/wiki/File:Iron_Monger_in_Iron_Man_(2008_film).jpg
 ivan-vanko-whiplash.jpg  [comic]  https://en.wikipedia.org/wiki/File:Whiplash_(Anton_Vanko).png
-aldrich-killian.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Guy_Pearce_at_the_83rd_Venice_FILM_festival-22-2.jpg  (CC BY-SA 4.0)
+aldrich-killian.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Guy_Pearce_at_the_83rd_Venice_FILM_festival-22-2.jpg  (photo: LucaFazPhoto, CC BY-SA 4.0)
 trevor-slattery.jpg  [still]  https://en.wikipedia.org/wiki/File:Ben_Kingsley_as_Trevor_Slattery.jpeg
 simon-williams-wonder-man.jpg  [comic]  https://en.wikipedia.org/wiki/File:Wonder_Man_(Simon_Williams).png
-loki-original.jpg  [costume]  https://commons.wikimedia.org/wiki/File:Tom_Hiddleston_by_Gage_Skidmore.jpg  (CC BY-SA 3.0)
+loki-original.jpg  [costume]  https://commons.wikimedia.org/wiki/File:Tom_Hiddleston_by_Gage_Skidmore.jpg  (photo: Gage Skidmore, CC BY-SA 3.0)
 other-loki-variants-classic-kid-boastful-alligator.jpg  [still]  https://en.wikipedia.org/wiki/File:Loki_%22The_Nexus_Event%22_variants.jpeg
 frigga.jpg  [still]  https://en.wikipedia.org/wiki/File:Rene_Russo_as_Frigga.jpg
 hela.jpg  [still]  https://en.wikipedia.org/wiki/File:Cate_Blanchett_as_Hela.jpg
@@ -130,7 +133,7 @@ warriors-three-fandral-volstagg-hogun.jpg  [still]  https://en.wikipedia.org/wik
 gorr-the-god-butcher.jpg  [film]  saved by hand (was Gorr.jpg)
 malekith.jpg  [still]  https://en.wikipedia.org/wiki/File:Christopher_Eccleston_as_Malekith_in_Thor_The_Dark_World_poster.jpg
 zeus.jpg  [comic]  https://en.wikipedia.org/wiki/File:Thorann8.jpg
-hercules.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Brett_Goldstein_at_PaleyLive_Shrinking_2024-2.jpg  (CC BY 4.0)
+hercules.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Brett_Goldstein_at_PaleyLive_Shrinking_2024-2.jpg  (photo: Kevin Paul, CC BY 4.0)
 peter-quill-star-lord.jpg  [still]  https://en.wikipedia.org/wiki/File:Chris_Pratt_as_Peter_Quill.jpeg
 gamora-original.jpg  [still]  https://en.wikipedia.org/wiki/File:Zoe_Saldana_as_Gamora.jpeg
 gamora-2014-variant.jpg  [still]  https://en.wikipedia.org/wiki/File:Zoe_Saldana_as_Gamora.jpeg
@@ -150,20 +153,20 @@ cosmo-the-spacedog.jpg  [comic]  https://en.wikipedia.org/wiki/File:Cosmo_the_Sp
 kraglin.jpg  [film]  saved by hand (was Kraglin.webp)
 thanos.jpg  [still]  https://en.wikipedia.org/wiki/File:Josh_Brolin_as_Thanos.jpeg
 black-order-ebony-maw-proxima-midnight-corvus-glaive-cull-obsidian.jpg  [comic]  https://en.wikipedia.org/wiki/File:Corvus_Glaive.jpg
-mar-vell.jpg  [actor]  https://commons.wikimedia.org/wiki/File:AnnetteBeningSept2013TIFF.jpg  (CC BY-SA 2.0)
+mar-vell.jpg  [actor]  https://commons.wikimedia.org/wiki/File:AnnetteBeningSept2013TIFF.jpg  (photo: gdcgraphics, CC BY-SA 2.0)
 yon-rogg.jpg  [still]  https://en.wikipedia.org/wiki/File:Jude_Law_as_Yon-Rogg.jpg
-maria-rambeau.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Lashana_Lynch_interview_2019.jpg  (CC BY 3.0)
-dar-benn.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Zawe_ashton_2021_1.jpg  (CC BY 3.0)
+maria-rambeau.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Lashana_Lynch_interview_2019.jpg  (photo: MTV International, CC BY 3.0)
+dar-benn.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Zawe_ashton_2021_1.jpg  (photo: The Tony Awards, CC BY 3.0)
 goose.jpg  [film]  saved by hand (was Goose the cat.webp)
 talos.jpg  [film]  saved by hand (was Talos.webp)
-g-iah.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Emilia_Clarke_at_the_2023_Harper%27s_Bazaar_Women_of_the_Year_Awards.jpg  (CC0)
-gravik.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Kingsley_Ben-Adir_at_the_79th_Locarno_Film_Festival_02_(cropped).jpg  (CC BY-SA 4.0)
+g-iah.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Emilia_Clarke_at_the_2023_Harper%27s_Bazaar_Women_of_the_Year_Awards.jpg  (photo: Vengerb3rg, CC0)
+gravik.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Kingsley_Ben-Adir_at_the_79th_Locarno_Film_Festival_02_(cropped).jpg  (photo: Segolene Liger, CC BY-SA 4.0)
 sersi.jpg  [film]  saved by hand (was Eternals.jpg)
 ikaris.jpg  [film]  saved by hand (was Eternals.jpg)
 ajak.jpg  [film]  saved by hand (was Eternals.jpg)
 gilgamesh.jpg  [film]  saved by hand (was Eternals.jpg)
 thena.jpg  [film]  saved by hand (was Eternals.jpg)
-kingo.jpg  [actor]  https://commons.wikimedia.org/wiki/File:KumailAliNanjiani.jpg  (CC BY 4.0)
+kingo.jpg  [actor]  https://commons.wikimedia.org/wiki/File:KumailAliNanjiani.jpg  (photo: Colleen Sturtevant / WikiPortraits, CC BY 4.0)
 phastos.jpg  [comic]  https://en.wikipedia.org/wiki/File:Phastosmu0.png
 sprite.jpg  [film]  saved by hand (was Eternals.jpg)
 druig.jpg  [film]  saved by hand (was Eternals.jpg)
@@ -172,7 +175,6 @@ eros-starfox.jpg  [comic]  https://en.wikipedia.org/wiki/File:Marvel%27s_Eros_as
 dane-whitman-black-knight.jpg  [comic]  https://en.wikipedia.org/wiki/File:Dane_Whitman_as_Black_Knight_(2020).jpg
 eric-brooks-blade-mcu.jpg  [comic]  https://en.wikipedia.org/wiki/File:Blade_(Marvel_Comics).png
 t-challa-black-panther.jpg  [still]  https://en.wikipedia.org/wiki/File:Chadwick_Boseman_as_T%27Challa.jpg
-toussaint-t-challa-ii: (no picture - placeholder shown)
 ramonda.jpg  [film]  saved by hand (was Ramonda.jpg)
 okoye.jpg  [film]  saved by hand (was Okoyre.avif)
 nakia.jpg  [still]  https://en.wikipedia.org/wiki/File:Lupita_Nyong%27o_as_Nakia_in_Black_Panther_poster.jpg
@@ -183,19 +185,19 @@ riri-williams-ironheart.jpg  [film]  saved by hand (was Ironheart.avif)
 parker-robbins-the-hood.jpg  [comic]  https://en.wikipedia.org/wiki/File:TheHood(circa_2009).png
 mephisto.jpg  [comic]  https://en.wikipedia.org/wiki/File:Mephisto_(Marvel_Comics_character).png
 xu-wenwu-the-mandarin.jpg  [film]  saved by hand (was Wenwu.webp)
-xu-xialing.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Menger_Zhang_2023.jpg  (CC BY-SA 4.0)
-katy.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Awkwafina_by_Gage_Skidmore.jpg  (CC BY-SA 3.0)
+xu-xialing.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Menger_Zhang_2023.jpg  (photo: Infograder, CC BY-SA 4.0)
+katy.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Awkwafina_by_Gage_Skidmore.jpg  (photo: Gage Skidmore, CC BY-SA 3.0)
 the-ancient-one.jpg  [still]  https://en.wikipedia.org/wiki/File:Tilda_Swinton_as_the_Ancient_One.jpg
 kaecilius.jpg  [comic]  https://en.wikipedia.org/wiki/File:Kaecilius_(Earth-616)_from_Valkyrie_Jane_Foster_Vol_1_4_001.jpg
 karl-mordo.jpg  [still]  https://en.wikipedia.org/wiki/File:Chiwetel_Ejiofor_as_Karl_Mordo.jpg
-christine-palmer.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Rachel_McAdams_-_Walk_of_Fame.jpg  (CC BY 4.0)
+christine-palmer.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Rachel_McAdams_-_Walk_of_Fame.jpg  (photo: Kevin Paul, CC BY 4.0)
 america-chavez.jpg  [film]  saved by hand (was American Chavez.jpg)
 clea.jpg  [comic]  https://en.wikipedia.org/wiki/File:Clea_Strange.webp
 jack-russell-werewolf-by-night.jpg  [still]  https://en.wikipedia.org/wiki/File:Werewolf_by_Night_(TV_special)_black_and_white_and_color_comparison.jpg
 elsa-bloodstone.jpg  [comic]  https://en.wikipedia.org/wiki/File:Elsa_Bloodstone.png
 marc-spector-moon-knight.jpg  [still]  https://en.wikipedia.org/wiki/File:Oscar_Isaac_as_Moon_Knight.jpg
 layla-el-faouly-scarlet-scarab.jpg  [comic]  https://en.wikipedia.org/wiki/File:Layla_El-Faouly_(2023_Design).webp
-arthur-harrow.jpg  [actor]  https://commons.wikimedia.org/wiki/File:BlueMoonBFILFF161025-53_(54875551295)_(cropped_2).jpg  (CC BY 4.0)
+arthur-harrow.jpg  [actor]  https://commons.wikimedia.org/wiki/File:BlueMoonBFILFF161025-53_(54875551295)_(cropped_2).jpg  (photo: Raph_PH, CC BY 4.0)
 mj-michelle-jones-watson.jpg  [still]  https://en.wikipedia.org/wiki/File:Zendaya_as_MJ.jpeg
 ned-leeds.jpg  [film]  saved by hand (was Nedleeds.webp)
 may-parker.jpg  [film]  saved by hand (was May Parker.jpg)
@@ -204,7 +206,6 @@ adrian-toomes-vulture.jpg  [film]  saved by hand (was Vulture.avif)
 mac-gargan-scorpion.jpg  [comic]  https://en.wikipedia.org/wiki/File:Scorpion_(Mac_Gargan).png
 no-way-home-villains-green-goblin-doc-ock-electro-sandman-lizard.jpg  [still]  https://en.wikipedia.org/wiki/File:Green_Goblin_in_Spider-Man_(2002_film).png
 jean-grey-mcu.jpg  [film]  saved by hand (was Sadie Sink.webp)
-sara-grey: (no picture - placeholder shown)
 frank-castle-punisher.jpg  [still]  https://en.wikipedia.org/wiki/File:Jon_Bernthal_as_Frank_Castle.jpg
 matt-murdock-daredevil.jpg  [still]  https://en.wikipedia.org/wiki/File:Charlie_Cox_Daredevil.jpg
 wilson-fisk-kingpin.jpg  [still]  https://en.wikipedia.org/wiki/File:Vincent_D%27Onofrio_as_Wilson_Fisk_in_Daredevil_(TV_series).jpg
@@ -213,14 +214,69 @@ foggy-nelson.jpg  [comic]  https://en.wikipedia.org/wiki/File:Foggy_Nelson.png
 karen-page.jpg  [still]  https://en.wikipedia.org/wiki/File:Deborah_Ann_Woll_as_Karen_Page.png
 benjamin-poindexter-bullseye.jpg  [still]  https://en.wikipedia.org/wiki/File:Wilson_Bethel_as_Benjamin_Poindexter.jpg
 jessica-jones.jpg  [still]  https://en.wikipedia.org/wiki/File:Jessica_Jones_in_Daredevil_Born_Again.jpg
-daniel-blake.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Michael_Gandolfini.jpg  (CC BY-SA 2.0)
+daniel-blake.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Michael_Gandolfini.jpg  (photo: GabboT, CC BY-SA 2.0)
 maya-lopez-echo.jpg  [still]  https://en.wikipedia.org/wiki/File:Alaqua_Cox_as_Maya_Lopez.png
 valentina-allegra-de-fontaine.jpg  [film]  saved by hand (was Valentina.jpg)
 melina-vostokoff.jpg  [comic]  https://en.wikipedia.org/wiki/File:Iron_Maiden_(Marvel_Comics).jpg
-antonia-dreykov-taskmaster.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Olga-Kurylenko.jpg  (CC BY-SA 4.0)
-general-dreykov.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Ray_Winstone_2014.jpg  (CC BY 2.0)
+antonia-dreykov-taskmaster.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Olga-Kurylenko.jpg  (photo: Gil Zetbase, CC BY-SA 4.0)
+general-dreykov.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Ray_Winstone_2014.jpg  (photo: Ibsan73, CC BY 2.0)
 sylvie.jpg  [still]  https://en.wikipedia.org/wiki/File:Sophia_Di_Martino_as_Sylvie.jpeg
-ouroboros-o-b.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Ke_Huy_Quan_GalaxyCon_Raleigh_July,_24,_2026_724.jpg  (CC BY-SA 4.0)
+ouroboros-o-b.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Ke_Huy_Quan_GalaxyCon_Raleigh_July,_24,_2026_724.jpg  (photo: John Manard / WikiPortraits, CC BY-SA 4.0)
 galactus.jpg  [film]  saved by hand (was Galactus.avif)
 shalla-bal-silver-surfer.jpg  [film]  saved by hand (was Silver Surfer.avif)
 harvey-elder-mole-man.jpg  [comic]  https://en.wikipedia.org/wiki/File:Mole_Man.png
+mr-paradox.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Matthew_Macfadyen_2019.jpg  (photo: Greg2600, CC BY-SA 2.0)
+ravonna-renslayer.jpg  [actor]  https://commons.wikimedia.org/wiki/File:2026_Gugu_Mbatha-Raw_(cropped).jpg  (photo: Foreign, Commonwealth & Development Office, CC BY 4.0)
+miss-minutes.jpg  [poster]  https://en.wikipedia.org/wiki/File:Loki_%22The_Nexus_Event%22_poster.jpg
+uatu-the-watcher.jpg  [poster]  https://en.wikipedia.org/wiki/File:Uatu-WhatIf-Poster.jpg
+dormammu.jpg  [still]  https://en.wikipedia.org/wiki/File:Dormammu_in_Doctor_Strange_(2016_film).png
+j-jonah-jameson.jpg  [still]  https://en.wikipedia.org/wiki/File:J._K._Simmons_as_J._Jonah_Jameson_in_Spider-Man_Far_From_Home.png
+eddie-brock-venom.jpg  [still]  https://en.wikipedia.org/wiki/File:Tom_Hardy_as_Eddie_Brock_and_Venom.jpg
+luke-cage.jpg  [poster]  https://en.wikipedia.org/wiki/File:Luke_Cage_season_1_poster.jpeg
+danny-rand-iron-fist.jpg  [poster]  https://en.wikipedia.org/wiki/File:Iron_Fist_season_1_poster.jpg
+claire-temple.jpg  [still]  https://en.wikipedia.org/wiki/File:Rosario_Dawson_as_Claire_Temple.png
+elektra-natchios.jpg  [poster]  https://en.wikipedia.org/wiki/File:%C3%89lodie_Yung_as_Elektra_in_Daredevil_poster.jpg
+colleen-wing.jpg  [still]  https://en.wikipedia.org/wiki/File:Jessica_Henwick_as_Colleen_Wing.jpg
+misty-knight.jpg  [still]  https://en.wikipedia.org/wiki/File:Simone_Missick_as_Misty_Knight.jpg
+stick.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Scott_Glenn_2011_Shankbone.JPG  (photo: David Shankbone, CC BY 3.0)
+kilgrave.jpg  [still]  https://en.wikipedia.org/wiki/File:David_Tennant_as_Kilgrave.jpg
+billy-russo-jigsaw.jpg  [still]  https://en.wikipedia.org/wiki/File:Ben_Barnes_as_Billy_Russo.jpg
+white-tiger-hector-ayala-angela-del-toro.jpg  [comic]  https://en.wikipedia.org/wiki/File:Hector_Ayala_2021.jpeg
+jack-duquesne-swordsman.jpg  [comic]  https://en.wikipedia.org/wiki/File:Avengers19.jpg
+daisy-johnson-quake.jpg  [still]  https://en.wikipedia.org/wiki/File:Chloe_Bennet_as_Daisy_Johnson.jpg
+melinda-may.jpg  [still]  https://en.wikipedia.org/wiki/File:Ming-Na_Wen_as_Melinda_May.jpg
+edwin-jarvis.jpg  [comic]  https://en.wikipedia.org/wiki/File:Edwin_Jarvis.jpg
+abraham-erskine.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Stanley_Tucci_2010.jpg  (photo: Nick Step, CC BY 2.0)
+j-a-r-v-i-s.jpg  [still]  https://en.wikipedia.org/wiki/File:J.A.R.V.I.S._(MCU).png
+f-r-i-d-a-y.jpg  [still]  https://en.wikipedia.org/wiki/File:F.R.I.D.A.Y._(Marvel_Comics).jpg
+ho-yinsen.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Shaun_Toub_2011_cropped.jpg  (photo: MingleMediaTVNetwork, cropped by Sirab, CC BY 2.0)
+justin-hammer.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Sam_Rockwell_at_the_2009_Tribeca_Film_Festival.jpg  (photo: David Shankbone, CC BY 3.0)
+luis.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Michael_Pe%C3%B1a_(28725588572).jpg  (photo: Greg2600, CC BY-SA 2.0)
+jimmy-woo.jpg  [comic]  https://en.wikipedia.org/wiki/File:JimmyWoo_ST.jpg
+bill-foster.jpg  [comic]  https://en.wikipedia.org/wiki/File:Blackgoliath_bill.jpg
+darren-cross-yellowjacket-m-o-d-o-k.jpg  [still]  https://en.wikipedia.org/wiki/File:Yellowjacket_in_Ant-Man_(film).jpg
+darcy-lewis.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Kat_Dennings_Thor_2_cropped.png  (photo: Benjamin Ellis, CC BY-SA 2.0)
+erik-selvig.jpg  [still]  https://en.wikipedia.org/wiki/File:Stellan_Skarsg%C3%A5rd_as_Erik_Selvig.jpg
+skurge.jpg  [still]  https://en.wikipedia.org/wiki/File:Karl_Urban_as_Skurge.jpg
+surtur.jpg  [still]  https://en.wikipedia.org/wiki/File:Surtur_in_Thor_Ragnarok.jpg
+brock-rumlow-crossbones.jpg  [still]  https://en.wikipedia.org/wiki/File:Civil_War_Crossbones.png
+wolfgang-von-strucker.jpg  [comic]  https://en.wikipedia.org/wiki/File:Baron_Wolfgang_von_Strucker.png
+ruth-bat-seraph.jpg  [still]  https://en.wikipedia.org/wiki/File:Ruth_Bat-Seraph_in_the_Captain_America_Brave_New_World_Official_Trailer.png
+seth-voelker-sidewinder.jpg  [comic]  https://en.wikipedia.org/wiki/File:Sidewinder-Cap310-Paul-Neary.jpg
+sonya-falsworth.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Olivia_Colman_-_2019_(cropped).jpg  (photo: Soccer Aid for Unicef, CC BY 3.0)
+t-chaka.jpg  [actor]  https://commons.wikimedia.org/wiki/File:John_Kani_2015.jpg  (photo: US Embassy South Africa, Public domain)
+w-kabi.jpg  [actor]  https://commons.wikimedia.org/wiki/File:Daniel_Kaluuya_(2017)_(cropped).jpg  (photo: Gage Skidmore, CC BY-SA 2.0)
+khonshu.jpg  [comic]  https://en.wikipedia.org/wiki/File:Moon_Knight_Vol_9_1_Bird_City_Comics_Exclusive_Virgin_Variant.webp
+agatha-s-coven-lilia-jennifer-alice.jpg  [poster]  https://en.wikipedia.org/wiki/File:Agatha_All_Along_%22Death%27s_Hand_in_Mine%22_poster.jpg  and  https://en.wikipedia.org/wiki/File:Agatha_All_Along_%22Follow_Me_My_Friend_To_Glory_at_the_End%22_poster.jpg
+stakar-ogord.jpg  [still]  https://en.wikipedia.org/wiki/File:Sylvester_Stallone_as_Stakar_Ogord.jpg
+kahhori.jpg  [film]  https://en.wikipedia.org/wiki/File:Kahhori_in_What_If...%3F_(TV_series).jpeg
+cletus-kasady-carnage.jpg  [still]  https://en.wikipedia.org/wiki/File:Woody_Harrelson_as_Cletus_Kasady.jpg
+michael-morbius.jpg  [poster]  https://en.wikipedia.org/wiki/File:Morbius_(film)_poster.jpg
+sergei-kravinoff-kraven.jpg  [poster]  https://en.wikipedia.org/wiki/File:Kraven_the_Hunter_(film)_poster.jpg
+gwen-stacy.jpg  [still]  https://en.wikipedia.org/wiki/File:Emma_Stone_as_Gwen_Stacy_in_the_Amazing_Spider-Man_2.jpg
+mary-jane-watson.jpg  [still]  https://en.wikipedia.org/wiki/File:Kirsten_Dunst_as_Mary_Jane_Watson.jpg
+miles-morales.jpg  [still]  https://en.wikipedia.org/wiki/File:Miles_Morales_(Across_the_Spider-Verse).jpg
+gwen-stacy-spider-woman.jpg  [still]  https://en.wikipedia.org/wiki/File:Gwen_Stacy_(Across_the_Spider-Verse).jpg
+miguel-o-hara-spider-man-2099.jpg  [comic]  https://en.wikipedia.org/wiki/File:Spider-Man_(Miguel_O%27Hara).png
+cable.jpg  [comic]  https://en.wikipedia.org/wiki/File:Cable_(Nathan_Summers).png
+colossus.jpg  [still]  https://en.wikipedia.org/wiki/File:Colossus_from_Deadpool.jpg
