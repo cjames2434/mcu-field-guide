@@ -14,8 +14,8 @@ const bad = (where, what) => problems.push(`${where}: ${what}`);
 
 /* ---------- load the data the way the browser does ---------- */
 
-const data = ["characters", "pictures", "faces", "titles", "doomsday-plot", "multiverse", "variants", "predictions", "glossary", "credits", "comics", "stones", "teams", "history", "next"]
-  .map((f) => `data/${f}.js`).concat(jsIn("data/lore"), jsIn("data/deep"), jsIn("data/title-text"));
+const data = ["characters", "pictures", "faces", "titles", "doomsday-plot", "multiverse", "variants", "predictions", "glossary", "credits", "comics", "stones", "teams", "history", "next", "rivals", "timeline"]
+  .map((f) => `data/${f}.js`).concat(jsIn("data/lore"), jsIn("data/deep"), jsIn("data/title-text"), jsIn("data/rivals-lore"));
 const W = {};
 data.forEach((f) => new Function("window", read(f))(W));
 
@@ -215,6 +215,100 @@ N.dated.forEach((x) => {
 N.undated.forEach((x) => { if (x.first) isTitle(`next ${x.id}`, x.first); });
 N.talk.forEach((x) => isChar("next talk", x.who));
 
+/* ---------- the timeline ---------- */
+
+const TL = W.MCU_TIMELINE;
+const tlEvents = [];
+const tlBlocks = [];
+const tlTimes = new Map(); // title -> how often it's in there
+const count = (id) => tlTimes.set(id, (tlTimes.get(id) || 0) + 1);
+const stopId = (stop) => (stop.y == null ? "" : stop.y < 0 ? `bc${-stop.y}` : `y${stop.y}`);
+let lastYear = -Infinity;
+TL.eras.forEach((era) => {
+  const at = `timeline ${era.id}`;
+  ["id", "name", "tab", "face", "line"].forEach((k) => { if (!era[k]) bad(at, `no "${k}"`); });
+  isChar(at, era.face);
+  era.stops.forEach((stop) => {
+    if (!stop.label || !stop.items.length) bad(at, `a stop with no ${stop.label ? "items" : "label"}`);
+    // Outside time and on other Earths, the years are their own.
+    if (stop.y != null && era.id !== "elsewhere") {
+      if (stop.y <= lastYear) bad(at, `${stop.label} comes after ${lastYear}`);
+      lastYear = stop.y;
+    }
+    stop.items.forEach((x) => {
+      if (!x.t) { tlEvents.push(x); if (!(x.from || []).length) bad(`timeline ${x.id}`, 'which film or show is it from ("from")?'); (x.from || []).forEach((t) => isTitle(`timeline ${x.id}`, t)); return; }
+      isTitle(at, x.t);
+      count(x.t);
+      tlBlocks.push({ x, at: tlTimes.get(x.t) > 1 ? `${x.t}-${tlTimes.get(x.t)}` : x.t });
+      if (!x.events.length) bad(`timeline ${x.t}`, "nothing happens in it");
+      tlEvents.push(...x.events);
+    });
+  });
+});
+tlBlocks.forEach(({ x }) => { if (tlTimes.get(x.t) > 1 && !x.part) bad(`timeline ${x.t}`, 'it\'s there more than once, so each needs a "part"'); if (x.part && titles.get(x.t) && titles.get(x.t).years && !/^20\d\d$/.test(x.out)) bad(`timeline ${x.t} ${x.part}`, 'which year did it come out ("out")?'); });
+TL.worlds.forEach((w) => { if (!w.name || !w.line) bad(`timeline world ${w.id}`, "needs a name and a line"); w.items.forEach((x) => { isTitle(`timeline world ${w.id}`, x.t); count(x.t); if (tlTimes.get(x.t) > 1) bad(`timeline ${x.t}`, "is in two places"); }); });
+TL.beside.forEach((x) => { isTitle("timeline beside", x.t); count(x.t); if (tlTimes.get(x.t) > 1) bad(`timeline ${x.t}`, "is in two places"); });
+// The page of a whole series isn't in there, because its films are.
+titles.forEach((t, id) => { if (!tlTimes.has(id) && !t.films) bad(id, "isn't in data/timeline.js"); });
+const tlSpots = TL.eras.map((e) => e.id).concat(TL.eras.flatMap((e) => e.stops.map(stopId)).filter(Boolean), tlBlocks.map((b) => b.at), tlEvents.map((e) => e.id), TL.worlds.map((w) => `w-${w.id}`), TL.clashes.map((x) => x.id));
+// Whoever a moment counts: the people linked in its text, and "who". "Follow one person" shows it to nobody else, so
+// everyone in the heading has to be one of them. The names are the words that lead to somebody anywhere in the timeline.
+const linked = (e) => [...e.text.matchAll(/\[\[([^|\]]+)\|([^\]]+)\]\]/g)].map((m) => [m[2], m[1]]);
+const tlNames = new Map(); // "Peter" -> everybody that has been
+tlEvents.flatMap(linked).filter(([name]) => /^[A-Z]/.test(name)).forEach(([name, id]) => tlNames.set(name, (tlNames.get(name) || new Set()).add(id)));
+// Somebody else by that name: Maria Stark has no page, the red Hulk is Ross, and the other Tony Stark has a page of his own.
+const tlOther = { "starks-killed": "Maria", "red-hulk": "Hulk", "stark-solutions": "Tony Stark" };
+tlEvents.forEach((e) => {
+  const at = `timeline ${e.id}`;
+  if (!e.id || !e.h || !e.text) bad(at, "needs an id, a heading and a text");
+  (e.who || []).forEach((c) => isChar(at, c));
+  const people = linked(e).map(([, id]) => id).concat(e.who || []);
+  once(at, e.who || []);
+  tlNames.forEach((ids, name) => {
+    if (tlOther[e.id] !== name && ` ${e.h.replace(/['’]s\b|[,.:]/g, "")} `.includes(` ${name} `) && !people.some((id) => ids.has(id))) bad(at, `the heading names ${name}, who isn't linked in the text or in "who"`);
+  });
+  if (e.to && !tlSpots.includes(e.to)) bad(at, `the branch goes to "${e.to}", which isn't there`);
+});
+
+/* ---------- Marvel Rivals ---------- */
+
+const R = W.MCU_RIVALS;
+const heroes = new Map(R.heroes.map((h) => [h.id, h]));
+const seasons = R.seasons.map((s) => s.n);
+const isHero = (where, id) => { if (!heroes.has(id)) bad(where, `no hero "${id}" in data/rivals.js`); };
+once("rivals", R.heroes.map((h) => h.id));
+once("rivals seasons", seasons);
+if (R.heroes.some((h, i) => i && h.name.localeCompare(R.heroes[i - 1].name, "en") < 0)) bad("rivals", "the heroes aren't in alphabetical order");
+if (!seasons.includes(R.now)) bad("rivals", `no season "${R.now}"`);
+R.seasons.forEach((s, i) => {
+  if (!/^\d{4}-\d\d-\d\d$/.test(s.date) || (i && s.date <= R.seasons[i - 1].date)) bad(`rivals season ${s.n}`, "needs a date after the season before it");
+  if (!s.name && !seasons.includes(s.n.replace(".5", ""))) bad(`rivals season ${s.n}`, "no name");
+});
+Object.keys(W.MCU_RIVALS_LORE).forEach((id) => isHero("rivals-lore", id));
+["data/rivals.js", ...jsIn("data/rivals-lore")].forEach((f) => { for (const m of read(f).matchAll(/\(\(([a-z0-9-]+)\|/g)) if (m[1] !== "hero-id") isHero(f, m[1]); });
+const rivalPics = new Set(["images/rivals/cover.webp"]);
+heroes.forEach((h, id) => {
+  const at = `rivals ${id}`;
+  const L = W.MCU_RIVALS_LORE[id];
+  if (!L) bad(at, "nothing written about them in data/rivals-lore");
+  else {
+    ["who", "play"].forEach((k) => { if (!L[k]) bad(at, `no "${k}"`); });
+    ["story", "moves", "ult", "team", "comics", "screen", "people"].forEach((k) => { if (!(L[k] || []).length) bad(at, `no "${k}"`); });
+    (L.team || []).forEach(([, who]) => who.forEach((x) => isHero(at, x)));
+    (L.people || []).forEach(([x]) => isHero(at, x));
+  }
+  h.role.forEach((r) => { if (!R.roles.some((x) => x.id === r)) bad(at, `no role "${r}"`); });
+  [h.joined, ...(h.stories || []).map((s) => s[1])].forEach((n) => { if (!seasons.includes(n)) bad(at, `no season "${n}"`); });
+  if (!/^#[0-9a-f]{6}$/.test(h.color)) bad(at, `"${h.color}" isn't a color`);
+  if (!h.screen.who && !h.screen.line) bad(at, "who plays them on screen?");
+  (h.guide || []).forEach((c) => isChar(at, c));
+  const own = [`images/rivals/game/${id}.webp`, `images/rivals/bust/${id}.webp`].concat(h.screen.pic.startsWith("images/rivals/") ? h.screen.pic : []);
+  own.forEach((p) => rivalPics.add(p));
+  own.concat(h.screen.pic).forEach((p) => { if (!fs.existsSync(path.join(root, p))) bad(at, `no picture ${p}`); });
+  if (own.includes(h.screen.pic) ? !(h.screen.source && h.screen.face) : !W.MCU_FACES[h.screen.pic.slice(7, -4)]) bad(at, "the screen picture needs its source and where the face is");
+});
+["", "/game", "/bust", "/screen"].forEach((d) => fs.readdirSync(path.join(root, `images/rivals${d}`)).filter((f) => f.includes(".")).forEach((f) => { if (!rivalPics.has(`images/rivals${d}/${f}`)) bad("images", `rivals${d}/${f} isn't used`); }));
+
 /* ---------- links between pages ---------- */
 
 const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html"));
@@ -230,6 +324,9 @@ also("history.html", H.eras.flatMap((e) => [e.id, ...e.events.map((x) => x.id)])
 also("next.html", N.dated.concat(N.undated).map((x) => x.id));
 also("doomsday.html", plot.plot.map((c) => `ch-${c.id}`));
 also("multiverse.html", ["mv-part"]);
+also("timeline.html", tlSpots);
+also("rivals.html", R.seasons.filter((s) => s.name).map((s) => `s${s.n}`));
+["story", "play", "screen", "comics", "people"].forEach((id) => anchors["rival.html"].add(id));
 ["story", "matters", "trivia", "credits", "comics", "deaths"].forEach((id) => anchors["title.html"].add(id));
 ["story", "in-doomsday", "in-depth", "moments", "bonds", "powers", "comics", "questions", "doomsday", "deaths", "loophole", "from", "versions"].forEach((id) => anchors["character.html"].add(id));
 
@@ -240,10 +337,11 @@ function link(where, address) {
   const q = new URLSearchParams(query || "");
   if (target === "title.html" && q.has("id")) isTitle(`${where} link`, q.get("id"));
   if (target === "character.html" && q.has("id")) isChar(`${where} link`, q.get("id"));
+  if (target === "rival.html" && q.has("id")) isHero(`${where} link`, q.get("id"));
   if (target === "multiverse.html" && q.has("place") && !MV.battleworld.some((x) => x.id === q.get("place"))) isWorld(`${where} link`, q.get("place"));
   if (target === "multiverse.html" && q.has("q") && !V.people.some((p) => p.name === q.get("q"))) bad(where, `nobody called "${q.get("q")}" in data/variants.js`);
   if (!hash || target === "index.html" || target === "predictions.html") return; // these keep their settings after the #
-  if (!anchors[target].has(hash) && !(target === "doomsday.html" && /^g-/.test(hash)) && !(target === "timeline.html" && /^y\d{4}$/.test(hash))) bad(where, `${address} jumps to nothing`);
+  if (!anchors[target].has(hash) && !(target === "doomsday.html" && /^g-/.test(hash)) && !(target === "deaths.html" && /^y\d{4}$/.test(hash))) bad(where, `${address} jumps to nothing`);
 }
 pages.forEach((p) => { for (const m of read(p).matchAll(/(?:src|href|action)="([^"]+)"/g)) if (!/^(https?|mailto|data):/.test(m[1])) link(p, m[1]); });
 // Addresses in the data and scripts, unless a script fills in part of them.
@@ -260,17 +358,22 @@ pages.forEach((p) => {
   if (!card || !fs.existsSync(path.join(root, card[1]))) bad(p, "no picture for shared links. Run tools/update-menu.py");
   if (!/name="description" content="[^"]{20,}"/.test(read(p))) bad(p, "no description for shared links. Run tools/update-menu.py");
 });
-pages.filter((p) => p !== "character.html" && p !== "title.html").forEach((p) => { if (!header("index.html").includes(`href="${p}"`)) bad(p, "isn't in the menu"); });
+pages.filter((p) => !["character.html", "title.html", "rival.html"].includes(p)).forEach((p) => { if (!header("index.html").includes(`href="${p}"`)) bad(p, "isn't in the menu"); });
 
 const worlds = ["multiverse", "variants", "assets/worlds.js"];
+const story = ["timeline", "assets/story.js"];
 const needs = {
   "index.html": ["characters", ...worlds],
   "doomsday.html": ["characters", "doomsday-plot", "glossary", ...worlds],
   "multiverse.html": ["characters", "titles", "glossary", ...worlds],
-  "character.html": ["data/lore", "data/deep", "characters", "titles", "pictures", "credits", "stones", "teams", "history", "next", "glossary", ...worlds],
-  "title.html": ["data/title-text", "characters", "titles", "credits", "comics", "stones", "teams", "history", "next", "glossary"],
-  "watch.html": ["data/title-text", "characters", "titles"],
-  "search.html": ["data/title-text", "data/lore", "data/deep", "characters", "titles", "doomsday-plot", "teams", "stones", "credits", "comics", "history", "next", "glossary", ...worlds],
+  "character.html": ["data/lore", "data/deep", "characters", "titles", "pictures", "credits", "stones", "teams", "history", "next", "glossary", "faces", "rivals", "assets/heroes.js", ...worlds],
+  "title.html": ["data/title-text", "characters", "titles", ...story, "credits", "comics", "stones", "teams", "history", "next", "glossary"],
+  "watch.html": ["data/title-text", "data/deep", "characters", "titles", "faces", ...story],
+  "timeline.html": ["data/deep", "characters", "titles", "glossary", "faces", ...story],
+  "deaths.html": ["characters", "titles", "faces", "assets/events.js"],
+  "rivals.html": ["characters", "titles", "faces", "rivals", "assets/heroes.js"],
+  "rival.html": ["data/rivals-lore", "characters", "titles", "faces", "pictures", "rivals", "assets/heroes.js"],
+  "search.html": ["data/title-text", "data/lore", "data/deep", "data/rivals-lore", "rivals", "assets/heroes.js", "characters", "titles", ...story, "doomsday-plot", "teams", "stones", "credits", "comics", "history", "next", "glossary", ...worlds],
 };
 Object.entries(needs).forEach(([p, list]) => {
   const s = read(p);
@@ -278,6 +381,8 @@ Object.entries(needs).forEach(([p, list]) => {
   // worlds.js reads its data as soon as it loads.
   const at = (f) => s.indexOf(`src="${f}"`);
   if (list.includes("assets/worlds.js") && at("assets/worlds.js") > 0 && ["characters", "multiverse", "variants"].some((f) => at(`data/${f}.js`) > at("assets/worlds.js"))) bad(p, "loads assets/worlds.js before its data");
+  // So does story.js, and it needs common.js too.
+  if (list.includes("assets/story.js") && at("assets/story.js") > 0 && ["data/timeline.js", "assets/common.js"].some((f) => at(f) > at("assets/story.js"))) bad(p, "loads assets/story.js before data/timeline.js or assets/common.js");
 });
 
 /* ---------- pictures ---------- */
@@ -296,7 +401,7 @@ Object.entries(W.MCU_PICS || {}).forEach(([id, p]) => {
 const without = [...chars.keys()].filter((id) => !pics.has(id));
 
 console.log(`${chars.size} characters, ${V.people.reduce((n, p) => n + p.who.length, 0)} versions of ${V.people.length} people, ${titles.size} titles, ${gloss.size} glossary terms, ${W.MCU_CREDITS.length} credits scenes, ${W.MCU_COMIC_ROOTS.length} comic sources, `
-  + `${T.big.length + T.small.length} teams, ${H.eras.flatMap((e) => e.events).length} history events, ${N.dated.length} dates ahead (checked ${N.checked}), ${pages.length} pages.`);
+  + `${T.big.length + T.small.length} teams, ${H.eras.flatMap((e) => e.events).length} history events, ${N.dated.length} dates ahead (checked ${N.checked}), ${heroes.size} Marvel Rivals heroes (as of ${R.asOf}), ${pages.length} pages.`);
 if (without.length) console.log(`No picture yet (${without.length}): ${without.join(" ")}`);
 console.log(problems.length ? `\n${problems.length} problems:\n${[...new Set(problems)].join("\n")}` : "No problems found.");
 process.exitCode = problems.length ? 1 : 0;

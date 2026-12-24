@@ -9,11 +9,12 @@ No server or install needed: double-click `index.html` to open it in your browse
 | --- | --- |
 | `index.html` | Home page: every character, with search and filters |
 | `character.html` | One page per character, opened as `character.html?id=<id>` |
-| `watch.html` | Movies & shows: every title in release or story order, watch paths, and "follow one character" (`watch.html?who=<id>`) |
+| `watch.html` | Movies & shows: every title by phase, by year or in story order (`watch.html?order=story#all`), watch paths, and "follow one character" (`watch.html?who=<id>`) |
 | `title.html` | One page per movie or show, opened as `title.html?id=<id>`: story, why it matters, credits scenes, comic sources, cast |
 | `doomsday.html` | The plot of *Avengers: Doomsday*, Battleworld, and who ended up where |
 | `multiverse.html` | The multiverse before Doom, who's from each world, every variant, how the last worlds ended, and a diagram of Battleworld. `multiverse.html?place=<id>` opens one world, `multiverse.html?q=<name>#versions` one person's versions |
-| `timeline.html` | Deaths and returns by year, charted in faces. `timeline.html?who=<id>` shows one character |
+| `timeline.html` | The whole story in the order it happens. `timeline.html?who=<id>` follows one character, `timeline.html#y2016` jumps to a year and `timeline.html#<title-id>` to a film or show |
+| `deaths.html` | Who died and when: deaths and returns by year, charted in faces. `deaths.html?who=<id>` shows one character |
 | `mastersheet.html` | The original spreadsheet, every row and column, as plain tables |
 | `predictions.html` | Secret Wars predictions to make and compare with friends |
 | `stones.html` | The Infinity Stones: where each one was and who had it, film by film |
@@ -23,8 +24,10 @@ No server or install needed: double-click `index.html` to open it in your browse
 | `glossary.html` | MCU terms explained, searchable. `glossary.html#<id>` opens one entry |
 | `next.html` | What's next: a release calendar, and what to watch before each one |
 | `history.html` | Marvel Studios' own story: film rights, recasts, Kang, box office |
+| `rivals.html` | The game *Marvel Rivals*: every hero, the game's picture next to the film's, and the story season by season. `rivals.html?role=vanguard` shows one role |
+| `rival.html` | One page per hero of the game, opened as `rival.html?id=<id>`: their story, how they play, and how the films and comics tell it |
 | `search.html` | One search over everything above. `search.html?q=<words>` opens it with results |
-| `assets/` | Styles (`style.css`) and scripts. `assets/worlds.js` works out who is from where, for every page and tool that asks |
+| `assets/` | Styles (`style.css`) and scripts. `assets/worlds.js` works out who is from where, for every page and tool that asks. `assets/heroes.js` is what the *Marvel Rivals* pages share. `assets/story.js` works out when each title is set and what comes before and after it |
 | `assets/fonts/` | The typeface, Archivo, and its licence (free to use and to share) |
 | `data/marvel-characters.json` | The character data (source of truth) |
 | `data/characters.js` | The same data wrapped so browsers can load it from disk |
@@ -32,6 +35,7 @@ No server or install needed: double-click `index.html` to open it in your browse
 | `data/deep/*.js` | The "In depth" sections on character pages: key moments, relationships, powers, comics, open questions |
 | `data/titles.js` | Every movie and show: release date, phase, and what it's called in the character data |
 | `data/title-text/*.js` | The written summary of each movie and show |
+| `data/timeline.js` | The story in the order it happens: every event, and when each film and show is set |
 | `data/doomsday-plot.js` | The written story on the Doomsday page |
 | `data/multiverse.js` | The worlds, places and Battleworld locations on the map page, and the names in the home page's Universe filter |
 | `data/variants.js` | Which world everyone is from, and every other version of them |
@@ -43,11 +47,14 @@ No server or install needed: double-click `index.html` to open it in your browse
 | `data/glossary.js` | The glossary entries. Terms listed under `link` are underlined wherever they appear in the lore |
 | `data/next.js` | The release calendar |
 | `data/history.js` | Studio events, film rights, recasts and box office |
+| `data/rivals.js` | *Marvel Rivals*: heroes, roles, seasons, who plays them on screen, and where their pictures came from |
+| `data/rivals-lore/*.js` | What's written about each hero of the game |
 | `data/Marvel characters after Doomsday.xlsx` | A copy of the original spreadsheet (the Mastersheet's source) |
 | `data/mastersheet.js` | The spreadsheet converted for the Mastersheet page |
 | `data/pictures.js` | What kind each picture is, and where it came from (shown under it on character pages) |
 | `data/faces.js` | Where the face is in each picture, so that no crop cuts it off |
 | `images/` | One picture per character id (see `images/README.txt` and `images/CREDITS.txt`) |
+| `images/rivals/` | The pictures for *Marvel Rivals* |
 | `tools/update-menu.py` | Writes the menu, the list of pages at the bottom, the tab icon and the link preview into every page |
 | `tools/update-mastersheet.py` | Rebuilds `data/mastersheet.js` from the spreadsheet |
 | `tools/set-worlds.js` | Copies everyone's home world from `data/variants.js` into the character data |
@@ -117,6 +124,17 @@ character data is made from `homes`, so don't edit it by hand. After changing `h
 node tools/set-worlds.js
 ```
 
+### The timeline
+
+`data/timeline.js` has the whole story, first to last, and the comments at the top explain how it's written. A
+new film or show goes in once, at the year it's set in, with two or three events; a series that comes back
+gets one entry for each season, with the year that season came out in `out`. Every event counts for the people
+linked in its text; anyone else it's about goes in `who`, or "Follow one person" leaves it out of their story
+(`tools/check-site.js` tells you if the heading names somebody who's missing). The Timeline page, "In story
+order" on Movies & shows, "Takes place" on title pages and search all read it. The years follow [Wikipedia's
+timeline](https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe_timeline), and `clashes` at the bottom is
+for the dates that don't agree with each other.
+
 ### The menu and link previews
 
 Every page carries its own copy of the menu, and of the title and line that chat apps show when
@@ -128,6 +146,16 @@ address, change `SITE_URL` there too:
 python tools\update-menu.py
 ```
 
+### Marvel Rivals
+
+The game gets a new hero about once a month. To add one, copy an entry in `data/rivals.js` (keep the list in
+alphabetical order) and one in `data/rivals-lore/`; the comments at the top of the first file explain every
+line. Then save the pictures in `images/rivals/`: `game/<id>.webp` is the whole figure and `bust/<id>.webp`
+the head and shoulders, both see-through, from the hero's page on [marvelrivals.com](https://www.marvelrivals.com/heroes/).
+If the guide already has a film picture of them, point `pic` at it; otherwise add `screen/<id>.jpg` and its
+`source`. Add new seasons to `seasons`, and change `now` and `asOf` at the top. The balance and the team-ups
+change with the seasons, so the page says which season they were checked in.
+
 ### What's next
 
 Release dates move. After changing anything in `data/next.js`, set `checked` at the top to the day you
@@ -137,7 +165,7 @@ out of `data/next.js` and add it to `data/titles.js`, with a summary in `data/ti
 
 ### Search
 
-New characters, titles, terms, teams and so on turn up in search on their own. Pages don't: add a new one
+New characters, titles, terms, teams, heroes and so on turn up in search on their own. Pages don't: add a new one
 to `PAGES` near the top of `assets/search.js`, along with other names people might type for it.
 
 ### The Mastersheet
@@ -164,11 +192,11 @@ have shared links: add new ones only at the end of a list, or old links will rea
 
 ### What updates on its own
 
-The Doomsday page's groups and counts, who's from each world on the multiverse page, and most of the
-timeline are worked out from the data, so they follow your edits. These parts are written by hand and won't
+The Doomsday page's groups and counts, who's from each world on the multiverse page, and most of
+"Who died and when" are worked out from the data, so they follow your edits. These parts are written by hand and won't
 change on their own:
-the story text in `data/doomsday-plot.js`; the Stones, teams, credits, comics, history and calendar pages;
-the timeline entries for about 30 characters with tangled histories (faked deaths, comebacks, several versions), listed under `EXPLICIT`
+the story text in `data/doomsday-plot.js`; the timeline; the Stones, teams, credits, comics, history and calendar pages;
+the deaths and returns of about 30 characters with tangled histories (faked deaths, comebacks, several versions), listed under `EXPLICIT`
 near the top of `assets/events.js`; the title summaries, in-depth sections and glossary; and
 who stands where on Battleworld (`data/multiverse.js`), except Doom's vault, which is worked out from the data.
 

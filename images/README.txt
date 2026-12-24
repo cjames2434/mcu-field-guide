@@ -16,6 +16,8 @@ Refresh the page in your browser after adding pictures.
 
 Still empty: toussaint-t-challa-ii, sara-grey, attuma
 
+The folder rivals holds the pictures for the Marvel Rivals pages. The main README says how to add one.
+
 266 slots:
 
 victor-von-doom-doctor-doom.jpg                                               Victor von Doom / Doctor Doom

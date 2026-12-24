@@ -649,7 +649,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["captain-america-brave-new-world", `Only a voice on the phone for most of the film, she visits her father in prison at the end. It's all he wanted.`],
     ],
     bonds: [
-      ["bruce-banner-hulk", `The love of her life in 2008. The films have never said how it ended.`],
+      ["bruce-banner-hulk", `The love of her life in _The Incredible Hulk_. The films have never said how it ended.`],
       ["thaddeus-thunderbolt-ross-red-hulk", `Her father, whom she couldn't forgive until he gave himself up.`],
       ["jennifer-walters-she-hulk", `Bruce's cousin. They've never met on screen.`],
     ],
@@ -673,7 +673,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["thaddeus-thunderbolt-ross-red-hulk", `Gave him the serum.`],
       ["samuel-sterns-the-leader", `Gave him the blood.`],
     ],
-    powers: `As strong as the Hulk, and he keeps his own mind. In 2008 he couldn't change back; by _She-Hulk_ he can.`,
+    powers: `As strong as the Hulk, and he keeps his own mind. In _The Incredible Hulk_ he couldn't change back; by _She-Hulk_ he can.`,
     comics: `Created by Stan Lee and Gil Kane in _Tales to Astonish_ #90 (1967), as a KGB spy who hits himself with Banner's gamma ray. In the comics he poisons Betty Ross and lets Bruce think it was his fault.`,
     questions: [
       `Did he really change, or did he just get better at parole hearings?`,

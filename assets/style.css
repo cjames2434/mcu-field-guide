@@ -46,6 +46,8 @@
   --caption: #ffd91a;
   --blue: #1a62b8;
   --blue-dark: #154f95;
+  --tva: #f06c0f;       /* the line that time runs along */
+  --tva-dark: #da5a00;
 
   --font: Archivo, Arial, sans-serif;
   --letters: Archivo, "Cover fallback", "Arial Narrow", sans-serif;
@@ -138,9 +140,12 @@ a.gloss:hover { text-decoration-color: var(--red); }
 .find-link svg { width: 23px; height: 23px; }
 input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); }
 
-@media (max-width: 1180px) {
+@media (max-width: 1250px) {
   .find { display: none; }
   .find-link { display: flex; order: 3; margin-left: auto; }
+}
+@media (max-width: 1100px) {
+  .masthead nav > a, .more > summary { padding: 0 7px; }
 }
 @media (max-width: 1020px) {
   :root { --bar: 56px; }
@@ -204,6 +209,7 @@ body.s-alive, body.s-battleworld, body.s-captured, body.s-unknown { --tab: var(-
 body.s-dead, body.on-black, body.on-white { --tab: #fff; --tab-text: var(--ink); }
 body.on-yellow { --tab: var(--caption); --tab-text: var(--ink); }
 body.on-blue { --tab: var(--blue); }
+body.on-orange { --tab: var(--tva); --tab-text: var(--ink); }
 
 @media (max-width: 720px) {
   .cover-text { padding-right: var(--side); }
@@ -613,6 +619,10 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 .t-group.by-year { display: grid; grid-template-columns: 150px minmax(0, 1fr); padding-top: 34px; }
 .t-group.by-year ul { margin-top: 0; }
 .t-group.by-year > h3 { color: var(--red); font-size: 58px; line-height: .8; }
+.t-group.by-year > h3.long { font-size: 30px; line-height: .95; }
+.t-group > ul:first-child { margin-top: 0; }
+#t-say { max-width: 60em; margin-top: 22px; text-wrap: pretty; }
+#t-say + #t-groups .saga:first-child { margin-top: 30px; }
 
 @media (max-width: 720px) {
   .watch-head { gap: 22px; padding-bottom: 20px; }
@@ -663,6 +673,7 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 .know ul { display: grid; gap: 15px; margin-top: 14px; }
 .know li { line-height: 1.48; text-wrap: pretty; }
 .know a { text-decoration-color: var(--ink); }
+.title-story aside h3 + p { margin-top: 9px; line-height: 1.5; }
 .plain-list { display: grid; gap: 12px; margin-top: 12px; }
 .plain-list li { line-height: 1.45; }
 
@@ -911,12 +922,169 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 
 /* ==================== Timeline (timeline.html) ==================== */
 
+.tl-cover { --c: var(--tva); --dots: var(--tva-dark); color: var(--ink); }
+.tl-cover .caption { background: var(--ink); color: #fff; }
+/* On a wide screen the line about the page stands next to the short second line of the title. */
+@media (min-width: 1100px) {
+  .tl-cover .watch-title { display: grid; grid-template-columns: minmax(0, 1fr) 25em; }
+  .tl-cover h1 { grid-area: 1 / 1 / 2 / 3; }
+  .tl-cover .lede { grid-area: 1 / 2; align-self: end; margin: 0; }
+}
+/* Twelve pictures side by side get too narrow for their labels, so a smaller window has two rows of six. */
+@media (min-width: 721px) and (max-width: 1099px) {
+  .tl-cover .panels { flex-wrap: wrap; row-gap: var(--gutter); height: auto; }
+  .tl-cover .panels > * { flex-basis: 18%; height: 210px; }
+  .tl-cover .panels > :nth-child(6n + 1) { margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+  .tl-cover .panels > :nth-child(6n) { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
+  .tl-cover .panels > :nth-child(6n) b { max-width: 100%; }
+}
+
+.tl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding: 30px var(--side) 34px; }
+.tl-key { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 15.5px; line-height: 1.3; }
+.tl-key li { display: flex; align-items: center; gap: 9px; }
+.tl-key svg { flex: none; width: 46px; height: 22px; fill: none; stroke: var(--tva); stroke-width: 5; }
+
+/* One line runs down the page, like the one on the TVA's screens. Others leave it, and in Doomsday two run beside it.
+   --year: the column with the years. --in: from there to the text. --x: the line's place in between. --own: its color.
+   --dot: how far down an event its dot is. --more: extra room for the lines of other Earths. */
+.tl { --year: 178px; --in: 66px; --x: 15px; --own: var(--tva); --more: 0px; --dot: 13px; --line-at: calc(var(--x) - var(--in) - var(--more)); }
+.tl-era { position: relative; padding: 0 var(--side); }
+.tl-era::before, .tl-apart .tl-items::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--side) + var(--year) + var(--x) - 3px); width: 6px; background: var(--own); }
+.tl .saga { position: sticky; top: var(--bar); z-index: 10; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; margin-top: 0; background: var(--tva); color: var(--ink); }
+.tl #elsewhere .saga { background: var(--steel); color: #fff; }
+.tl #doomsday .saga { background: var(--doom); color: #fff; }
+.tl .era-line { max-width: none; margin: 0; padding: 26px 0 0 calc(var(--year) + var(--in)); }
+
+.tl-stop { display: grid; grid-template-columns: var(--year) minmax(0, 1fr); }
+.tl-year { position: sticky; top: calc(var(--bar) + 58px); align-self: start; padding: 32px 16px 40px 0; font-family: var(--letters); font-size: 80px; font-weight: 900; font-stretch: 62%; line-height: .8; text-transform: uppercase; }
+.tl-year.long { font-size: 34px; line-height: .95; text-wrap: balance; }
+.tl-items { position: relative; padding: 38px 0 24px var(--in); }
+.tl-items > * + * { margin-top: 40px; }
+.tl-note { color: var(--soft); }
+
+.tl-dot { flex: none; display: block; width: 24px; height: 24px; border: 6px solid var(--ink); border-radius: 50%; background: var(--tva); }
+.tl-dot.ring { width: 17px; height: 17px; border: 5px solid var(--tva); background: #fff; }
+.tl-dash { flex: none; width: 26px; height: 6px; background: var(--own, var(--tva)); }
+
+/* A film or show: a big dot, and a line from it over the title. */
+.tl-film { position: relative; padding-top: 14px; border-top: 4px solid var(--ink); }
+.tl-film::before { content: ""; position: absolute; z-index: 1; top: -14px; left: calc(var(--line-at) - 12px); width: 24px; height: 24px; border: 6px solid var(--ink); border-radius: 50%; background: var(--own); }
+.tl-film::after { content: ""; position: absolute; top: -4px; left: var(--line-at); width: calc(var(--in) - var(--x)); height: 4px; background: var(--ink); }
+.tl-film > h3 { font-size: 42px; line-height: .92; }
+.tl-facts { margin-top: 7px; font-size: 16px; line-height: 1.4; }
+.tl-film > ol { margin-top: 20px; }
+.tl-short { max-width: 42em; margin-top: 8px; }
+
+/* Something that happens: what, with the people in it beside it. */
+.tl-event { position: relative; display: grid; grid-template-columns: minmax(0, 42em) minmax(0, 330px); grid-template-rows: auto 1fr; justify-content: space-between; column-gap: 40px; }
+.tl-event::before { content: ""; position: absolute; top: calc(var(--dot) - 6px); left: calc(var(--line-at) - 6px); z-index: 1; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.tl-moment::before { top: calc(var(--dot) - 9px); left: calc(var(--line-at) - 9px); width: 18px; height: 18px; border: 5px solid var(--own); background: #fff; }
+.tl-event > h3, .tl-event > h4 { grid-column: 1; align-self: start; font-size: 27px; }
+.tl-say { grid-column: 1; max-width: 42em; margin-top: 7px; }
+.tl-say .when { margin-bottom: 2px; color: var(--red-dark); font-size: 15.5px; font-weight: 700; font-stretch: 88%; }
+.tl-say p { text-wrap: pretty; }
+.tl-from { margin-top: 7px; color: var(--soft); font-size: 15.5px; }
+.tl-film .tl-event { padding-bottom: 32px; }
+.tl-film .tl-event:last-child { padding-bottom: 0; }
+.tl-event:target > h3, .tl-event:target > h4, .tl-film:target > h3 { width: fit-content; background: var(--caption); box-shadow: 0 0 0 7px var(--caption); }
+.tl [id] { scroll-margin-top: 58px; }
+.tl > [id], .tl + .band { scroll-margin-top: -22px; }
+
+.tl-faces { grid-column: 2; grid-row: 1 / 3; }
+.tl-faces .panels { --slant: 20px; --gutter: 5px; height: 152px; }
+.tl-faces.n-1 .panels { width: 36%; }
+.tl-faces.n-2 .panels { width: 68%; }
+.tl-faces .pic { --share: .46; }
+.tl-faces .panels b { padding: 4px 7px 5px; font-size: 14.5px; }
+
+/* Where time splits. The branch runs off the edge of the page, unless the TVA cuts it. */
+.tl-branch { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: 13px; min-height: 52px; margin: 8px calc(-1 * var(--side)) 0 0; padding: 28px 0 0 58px; font-family: var(--letters); font-size: 23px; font-weight: 900; font-stretch: 62%; line-height: 1; text-transform: uppercase; }
+.tl-branch svg { position: absolute; top: 0; left: calc(var(--line-at) - 3px); width: 90px; height: 46px; fill: none; stroke: var(--own); stroke-width: 6; }
+.tl-branch::after { content: ""; flex: 1 1 0; min-width: 30px; height: 6px; background: var(--own); }
+.tl-branch.is-cut::after { order: 1; flex: 0 0 60px; }
+.tl-branch .cross { --g: var(--own); order: 2; margin-left: -20px; }
+
+/* Other Earths beside the main line. --n: how many places to the right of it. */
+.tl .w-earth-828, .tl-stop[data-place="Earth-828"] { --own: var(--blue); }
+.tl .w-earth-10005, .tl-stop[data-place="Earth-10005"] { --own: var(--ink); }
+.tl .w-battleworld { --own: var(--battleworld); }
+.tl-stop[data-place="Outside time"] { --own: var(--steel); }
+.has-lines { --more: 38px; padding-left: var(--more); }
+.has-lines .tl-event { --line-at: calc(var(--x) - var(--in) - var(--more)); }
+.tl-line { position: absolute; top: 0; bottom: 0; left: calc(var(--line-at) + var(--n) * 18px - 3px); width: 6px; background: var(--own); }
+.tl-line.is-start { top: var(--dot); }
+.tl-line.is-end { bottom: auto; height: var(--dot); }
+.tl-event > .cross { --g: var(--own); position: absolute; top: calc(var(--dot) - 10px); left: calc(var(--line-at) + var(--n) * 18px - 10px); }
+.tl-event:has(> .tl-merge) { --dot: 57px; padding-top: 44px; }
+.tl-merge { position: absolute; top: 0; left: calc(var(--line-at) - 3px); width: 24px; height: 44px; fill: none; stroke: var(--own); stroke-width: 6; }
+.tl-event > .tl-key { grid-column: 1; margin-top: 12px; }
+#doomsday .tl-items { padding-bottom: 0; }
+
+/* Outside time and on other Earths, every stop has a line of its own. */
+.tl-apart::before { display: none; }
+.tl-apart .tl-items::before { top: 36px; bottom: 26px; left: calc(var(--x) - 3px); border-radius: 3px; }
+.tl-apart .tl-stop + .tl-stop { margin-top: 18px; }
+
+.only-titles .tl-film > h3 { font-size: 32px; }
+.only-titles .tl-items { padding: 34px 0 8px var(--in); }
+.only-titles .tl-items > * + * { margin-top: 28px; }
+
+.tl-worlds { columns: 3 330px; column-gap: 48px; margin-top: 30px; }
+.tl-worlds > li { padding-bottom: 36px; break-inside: avoid; }
+.tl-worlds h3 { font-size: 30px; }
+.tl-worlds h3 + p { margin-top: 7px; line-height: 1.48; }
+.tl-worlds ul { display: grid; gap: 11px; margin-top: 15px; }
+.tl-worlds h4 { font-size: 21px; }
+.tl-worlds h4 + p { margin-top: 2px; font-size: 16px; line-height: 1.4; }
+
+@media (max-width: 1100px) {
+  .tl { --year: 132px; --in: 56px; }
+  .tl-year { font-size: 60px; }
+  .tl-year.long { font-size: 27px; }
+  /* The faces move up beside the heading, without their names. */
+  .tl-event { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
+  .tl-say, .tl-event > .tl-key { grid-column: 1 / -1; }
+  .tl-faces { grid-row: 1; }
+  .tl-faces .panels, .tl-faces.n-1 .panels, .tl-faces.n-2 .panels { display: flex; gap: 3px; width: auto; height: auto; }
+  .tl-faces .panels > * { flex: none; width: 58px; height: 58px; margin: 0; clip-path: none; }
+  .tl-faces .pic { --share: .6; --ty: .46; }
+  .tl-faces .panels b { display: none; }
+}
+@media (max-width: 720px) {
+  .tl { --year: 0px; --in: 38px; --x: 8px; }
+  .tl-cover h1 { font-size: min(20.4vw, 150px); white-space: normal; text-wrap: wrap; }
+  .tl-tools { gap: 18px 26px; padding: 22px var(--side) 26px; }
+  .tl .saga { padding-block: 9px 10px; font-size: 23px; }
+  .tl .era-line { font-size: 19px; }
+  .tl-stop { display: block; }
+  .tl-year { position: static; padding: 30px 0 0 var(--in); font-size: 66px; }
+  .tl-year.long { font-size: 36px; }
+  .tl-items, .only-titles .tl-items { padding: 30px 0 10px var(--in); }
+  .tl-film > h3 { font-size: 34px; }
+  .only-titles .tl-film > h3 { font-size: 28px; }
+  .tl-event > h3, .tl-event > h4 { font-size: 24px; }
+  .tl-faces .panels > * { width: 46px; height: 46px; }
+  .tl-faces .panels > :nth-child(3) { display: none; }
+  /* The words go under the branch. */
+  .tl-branch { display: block; min-height: 0; margin-top: 2px; padding: 53px var(--side) 0 0; font-size: 21px; }
+  .tl-branch::after { position: absolute; top: 37px; left: 24px; right: 0; }
+  .tl-branch.is-cut::after { right: auto; width: 100px; }
+  .tl-branch .cross { position: absolute; top: 30px; left: 116px; margin: 0; }
+  .has-lines { --more: 26px; }
+  .tl-line { left: calc(var(--line-at) + var(--n) * 12px - 3px); }
+  .tl-event > .cross { left: calc(var(--line-at) + var(--n) * 12px - 8px); }
+  .tl-merge { width: 18px; }
+}
+
+/* ==================== Who died and when (deaths.html) ==================== */
+
 .toll-cover { --c: var(--caption); --dots: #f3c600; display: block; padding: 0 var(--side) 34px; color: var(--ink); }
 .toll-cover .caption { background: var(--ink); color: #fff; }
 .toll-head { padding-right: 8vw; }   /* the busiest year stands here */
 .toll-title { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 48px; margin-top: 40px; }
 .toll-title h1 { flex: 0 1 auto; font-size: clamp(72px, 12vw, 154px); }
 .toll-title .lede { flex: 1 1 300px; max-width: 28em; margin: 0 0 6px; }
+.toll-title .lede a { text-decoration-color: var(--ink); }
 
 .toll-key { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 .toll-key button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px 0 0; border: 0; background: var(--ink); color: #fff; }
@@ -1271,8 +1439,8 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 .numbers b { font-size: clamp(50px, 5.6vw, 76px); line-height: .8; white-space: nowrap; }
 .numbers dt { max-width: 11.5em; line-height: 1.35; }
 
-.era .saga { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; }
-.era .saga span { color: var(--caption); }
+.era .saga, #t-groups .saga { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; }
+.era .saga span, #t-groups .saga span { color: var(--caption); }
 .era-line { max-width: 36em; margin-top: 22px; font-size: 21px; font-weight: 600; font-stretch: 90%; line-height: 1.38; text-wrap: pretty; }
 .moments .when { margin: 0 0 3px; color: var(--red-dark); font-size: 15.5px; font-weight: 700; font-stretch: 88%; }
 .moments li:target, .ledger li:target { background: var(--caption); outline: 12px solid var(--caption); }
@@ -1441,6 +1609,91 @@ input[type="radio"]:checked { border-color: var(--red); background: radial-gradi
 }
 #pr-calls { margin-top: 38px; }
 #pr-calls .also { margin-bottom: 6px; }
+
+/* ==================== Marvel Rivals (rivals.html and rival.html) ==================== */
+
+/* The game's own art is see-through, so it stands right on a color: each hero has their own (--c, from data/rivals.js). */
+.in-game { background: var(--c); }
+
+.rivals-cover { --c: var(--caption); --dots: #f3c600; color: var(--ink); }
+.rivals-cover .caption, .rival-cover.black .caption { background: var(--ink); color: #fff; }
+.rivals-cover .cover-text { flex: 1 1 400px; }
+.rivals-cover h1 { --max: 190px; }
+.rivals-team { flex: 1.8 1 640px; align-self: flex-end; min-width: 0; height: auto; margin-top: 34px; }
+
+#heroes .tabs { margin-top: 24px; }
+#heroes .path-say { margin-top: 18px; font-size: 18px; }
+
+/* Two pictures to a hero: the game on the left, the screen on the right. */
+.duos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 36px 26px; margin-top: 26px; }
+.duo { display: block; text-decoration: none; }
+.duo .panels { --slant: 30px; aspect-ratio: 8 / 5; }
+.duo .pic { --share: .36; --ty: .42; }
+.duo > b { display: block; margin-top: 11px; font-size: 31px; line-height: .95; }
+.duo small { display: block; margin-top: 4px; color: #555; font-size: 16px; line-height: 1.35; }
+.duo small + small { margin-top: 0; }
+
+#rv-seasons .is-target .soft, #rv-seasons .is-target small { color: inherit; }
+
+.roles { display: grid; gap: 14px; margin-top: 16px; }
+.roles dt { font-family: var(--letters); font-size: 27px; font-weight: 900; font-stretch: 62%; line-height: 1; text-transform: uppercase; }
+.roles dt a { text-decoration: none; }
+.roles dd { margin-top: 3px; }
+#rv-seasons .lineup-when b { font-size: 104px; line-height: .8; }
+#rv-seasons .lineup-when i { display: block; margin-bottom: 9px; font-size: 27px; font-style: normal; line-height: 1; }
+#rv-seasons h4 .soft { margin-left: 8px; font-family: var(--font); font-size: 16px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; text-transform: none; word-spacing: 0; }
+
+/* One hero. The figure from the game stands in front of the picture from the film. */
+.rival-cover .cover-text { flex: 1 1 430px; }
+.rival-cover h1 { --max: 170px; }
+.rival-cover .char-alias { font-size: 22px; }
+.rival-cover.black { color: var(--ink); }
+.rival-cover.black a { text-decoration-color: currentColor; text-decoration-thickness: 1.5px; }
+.rival-cover.black a:hover { color: #fff; }
+.rival-pics { position: relative; flex: 1.5 1 620px; min-height: 610px; }
+.rival-screen { position: absolute; inset: 0 0 0 46%; clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%); }
+.rival-screen .pic { position: absolute; inset: 0; --share: .3; --tx: .56; --ty: .36; }
+.rival-game { position: absolute; left: 0; bottom: 0; width: 56%; height: 95%; }
+.rival-game img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.rival-pics figcaption b { position: absolute; bottom: 0; padding: 8px 11px 10px; background: var(--ink); color: #fff; font-size: 19px; }
+.rival-game b { left: 0; }
+.rival-screen b { right: 0; }
+
+.faces.one { grid-template-columns: 1fr; margin-top: 14px; }
+.plainer { display: block; font-size: 20px; }
+
+.rival-play { margin-top: 68px; padding: 54px var(--side) 44px; background: var(--ink); color: #fff; }
+.rival-play-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); align-items: start; gap: 28px 56px; }
+.rival-play-top > div > h2 + p { max-width: 32em; margin-top: 16px; font-size: 21px; line-height: 1.5; text-wrap: pretty; }
+.rival-ult { padding: 20px 26px 26px; background: var(--c); }
+.rival-ult.black { color: var(--ink); }
+.rival-ult h3 { margin: 4px 0 10px; font-size: 42px; line-height: .92; }
+.rival-ult p { max-width: 34em; font-size: 18px; line-height: 1.5; }
+.moves { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 26px 44px; margin-top: 44px; }
+.moves p { margin-top: 5px; line-height: 1.5; }
+.rival-play .also { margin-top: 48px; font-size: 32px; }
+.people > li > a:first-child { flex: none; }
+.people .with { margin-top: 3px; color: #c4c4c4; }
+.rival-asof { margin-top: 36px; color: #c4c4c4; font-size: 15px; }
+.two-up .text p, #screen p + p, #comics p + p { margin-top: 14px; }
+
+@media (max-width: 720px) {
+  .rivals-cover .cover-text { flex-basis: 100%; gap: 22px; padding-bottom: 6px; }
+  .rivals-team { flex-basis: 100%; height: 66vw; margin-top: 10px; object-fit: cover; object-position: 46% 100%; }
+  #heroes .tabs button { min-height: 44px; padding-inline: 13px; font-size: 18px; }
+  .duos { gap: 28px; }
+  .duo > b { font-size: 29px; }
+  #rv-seasons .lineup-when b, #rv-seasons .lineup-when i { display: inline; font-size: 48px; line-height: .86; }
+
+  .rival-cover .cover-text { flex-basis: 100%; gap: 22px; padding-bottom: 10px; }
+  .rival-pics { flex-basis: 100%; min-height: 0; height: 88vw; max-height: 520px; }
+  .rival-screen { clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%); }
+  .rival-pics figcaption b { padding: 6px 9px 7px; font-size: 16px; }
+  .rival-play { padding-block: 40px 34px; }
+  .rival-play-top > div > h2 + p { font-size: 18.5px; }
+  .rival-ult { margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); }
+  .rival-ult h3 { font-size: 36px; }
+}
 
 /* ==================== The Infinity Stones (stones.html) ==================== */
 

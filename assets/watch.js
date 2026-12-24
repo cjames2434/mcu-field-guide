@@ -4,6 +4,7 @@
 
   const M = window.MCU;
   const $ = (id) => document.getElementById(id);
+  const S = M.STORY;
   const T = M.TITLES;
 
   $("w-count").textContent = T.length;
@@ -92,7 +93,8 @@
     $("follow-out").innerHTML = `<div class="follow">
       <a class="follow-who" href="character.html?id=${encodeURIComponent(id)}">${M.portraitHTML(c, { plain: true })}<b>${M.esc(M.plainName(name))}</b>
         <span>${alias ? `${M.esc(alias)}, in` : "In"} ${rows.length === 1 ? "one title" : `${rows.length} titles`}. These are the main appearances, not every cameo.</span></a>
-      <ol class="steps">${rows.map((r, i) => stepHTML(r.t, i + 1, does.get(r.t.id) || "", r.note)).join("")}</ol>
+      <div><ol class="steps">${rows.map((r, i) => stepHTML(r.t, i + 1, does.get(r.t.id) || "", r.note)).join("")}</ol>
+        <p class="onward"><a href="timeline.html?who=${encodeURIComponent(id)}">The same story in the order it happens</a></p></div>
     </div>`;
     M.observePortraits($("follow-out"));
   }
@@ -122,7 +124,7 @@
   /* ---------- every title ---------- */
 
   let kind = "";
-  let groupBy = "phase";
+  let groupBy = ["year", "story"].includes(params.get("order")) ? params.get("order") : "phase";
   let query = "";
   let typed = null; // the test for it
 
@@ -142,6 +144,37 @@
     const n = M.castOf(t.id).length;
     const facts = [`${t.kind}, ${yearOf(t)}.`, n ? `${n} character${n === 1 ? "" : "s"}.` : "", homework.has(t.id) ? "Doomsday homework." : ""].filter(Boolean).join(" ");
     return `<li><h4><a href="${url(t)}">${M.esc(t.title)}</a></h4><p>${M.esc(t.logline)} <span class="soft">${M.esc(facts)}</span></p></li>`;
+  }
+
+  // The same in story order. b: which part of it this is, with the year it's set in.
+  function setHTML(t, { part = "", when = "", first = true, out } = {}) {
+    const facts = [S.facts(t, { out }), first && homework.has(t.id) ? "Doomsday homework." : ""].filter(Boolean).join(" ");
+    return `<li><h4><a href="${url(t)}">${M.esc(t.title)}</a>${part ? ` <span class="year">${M.esc(part)}</span>` : ""}</h4>
+      <p>${when ? `<strong>${M.esc(when)}.</strong> ` : ""}${first ? `${M.esc(t.logline)} ` : ""}<span class="soft">${M.esc(facts)}</span></p></li>`;
+  }
+
+  // First the main story, year by year, then the other Earths, then the shows it doesn't count.
+  function storyHTML(list) {
+    const on = new Set(list.map((t) => t.id));
+    const band = (name, years) => `<h3 class="saga">${M.esc(name)}${years ? ` <span>${M.esc(years)}</span>` : ""}</h3>`;
+    const eras = S.eras.map((era) => {
+      const stops = era.stops.map((stop) => {
+        const items = stop.items.filter((x) => x.t && on.has(x.t)).map(S.blockOf);
+        if (!items.length) return "";
+        return `<section class="t-group by-year"><h3${stop.label.length > 4 ? ' class="long"' : ""}>${M.esc(stop.label)}</h3>
+          <ul>${items.map((b) => setHTML(b.t, { part: b.part, when: b.when, first: S.parts(b.t.id)[0] === b, out: b.item.out })).join("")}</ul></section>`;
+      }).join("");
+      return stops && band(era.name, era.years) + stops;
+    }).join("");
+    // A page about a whole series goes with the first film in it.
+    const series = list.filter((t) => t.films);
+    const worlds = S.worlds.map((w) => {
+      const items = series.filter((t) => w.items.some((x) => x.t === t.films[0])).map((t) => setHTML(t))
+        .concat(w.items.filter((x) => on.has(x.t)).map((x) => setHTML(M.titleById.get(x.t), x)));
+      return items.length ? `<section class="t-group"><h3>${M.esc(w.name)}</h3><ul>${items.join("")}</ul></section>` : "";
+    }).join("");
+    const beside = S.beside.filter((x) => on.has(x.t)).map((x) => setHTML(M.titleById.get(x.t), x)).join("");
+    return eras + (worlds && band("On other Earths") + worlds) + (beside && `${band("Beside the main story")}<section class="t-group"><ul>${beside}</ul></section>`);
   }
 
   function matches(t) {
@@ -165,12 +198,15 @@
           <ul>${items.map(entryHTML).join("")}</ul>
         </section>`;
       });
+    } else if (groupBy === "story") {
+      html = storyHTML(list);
     } else {
       Array.from(new Set(list.map((t) => t.released.slice(0, 4)))).forEach((y) => {
         html += `<section class="t-group by-year"><h3>${y}</h3><ul>${list.filter((t) => t.released.startsWith(y)).map(entryHTML).join("")}</ul></section>`;
       });
     }
     $("t-groups").innerHTML = html;
+    $("t-say").hidden = groupBy !== "story" || !list.length;
     $("t-empty").hidden = list.length > 0;
     $("t-count").textContent = list.length === T.length ? "" : `${list.length} of ${T.length}`;
   }
@@ -186,12 +222,18 @@
     press($("t-kind"), "kind", kind);
     renderAll();
   });
+  // The order is in the address too, so that it can be linked to.
+  function sortBy(order) {
+    groupBy = order;
+    press($("t-group"), "group", order);
+    renderAll();
+    const q = new URLSearchParams(location.search);
+    if (order === "phase") q.delete("order"); else q.set("order", order);
+    history.replaceState(null, "", (q.toString() ? "?" + q.toString() : location.pathname) + location.hash);
+  }
   $("t-group").addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (!b) return;
-    groupBy = b.dataset.group;
-    press($("t-group"), "group", groupBy);
-    renderAll();
+    if (b) sortBy(b.dataset.group);
   });
   let timer = null;
   $("t-search").addEventListener("input", (e) => {
@@ -203,6 +245,7 @@
     }, 120);
   });
 
+  press($("t-group"), "group", groupBy);
   renderAll();
 
   // The panels on the cover jump to a phase, whatever is picked down here.
@@ -211,11 +254,9 @@
     if (kind || query || groupBy !== "phase") {
       kind = "";
       query = "";
-      groupBy = "phase";
       $("t-search").value = "";
       press($("t-kind"), "kind", "");
-      press($("t-group"), "group", "phase");
-      renderAll();
+      sortBy("phase");
     }
     M.landOn($(key));
     return true;

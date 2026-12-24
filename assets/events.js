@@ -1,4 +1,4 @@
-/* MCU Field Guide — deaths and returns, shared by the Timeline page and character pages.
+/* MCU Field Guide — deaths and returns, shared by deaths.html, title pages and character pages.
    Most events are read straight from each character's "Death year" and "Deaths" fields.
    Characters whose history is too tangled for that (faked deaths, comebacks, several
    versions) are spelled out in EXPLICIT below. Years are the release year of the film
@@ -9,7 +9,7 @@
   const M = window.MCU;
   /* ---------- event kinds ---------- */
 
-  // up: above the line in the timeline's chart.
+  // up: above the line in the chart on deaths.html.
   const KINDS = [
     { key: "death", label: "Deaths", one: "Died", many: "deaths", single: "death", up: true },
     { key: "presumed", label: "Presumed dead", one: "Presumed dead", many: "presumed dead", single: "presumed dead", up: true },

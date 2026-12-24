@@ -101,6 +101,7 @@ window.MCU_GLOSSARY = [
     first: "loki",
     chars: ["kang-he-who-remains-variants"],
     see: ["tva", "nexus-event", "branch", "he-who-remains"],
+    pages: [["timeline.html", "Everything on it, in order"]],
     link: ["Sacred Timeline"],
   },
   {

@@ -311,7 +311,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["avengers-age-of-ultron", `Helps Tony build [[ultron|Ultron]]. Wanda drives him into a rampage in Johannesburg, and after the last battle he flies away alone, afraid of hurting Natasha.`],
       ["thor-ragnarok", `Found as a gladiator on Sakaar, the Hulk for two years straight.`],
       ["avengers-infinity-war", `Thanos beats the Hulk so badly that he refuses to come out again. Bruce brings the warning to Earth and fights in Wakanda in Tony's Hulkbuster suit.`],
-      ["captain-marvel", `One of the four Avengers watching Fury's pager when [[carol-danvers-captain-marvel|Carol]] appears.`],
+      ["captain-marvel", `One of the four Avengers watching Fury's pager in the mid-credits scene, set in 2018, when [[carol-danvers-captain-marvel|Carol]] appears.`],
       ["avengers-endgame", `Merges brain and brawn into Smart Hulk, then wears the gauntlet to bring everyone back.`],
       ["shang-chi", `Looks over the ten rings with Carol and [[wong|Wong]]. He's in human form, with his arm still in a sling.`],
       ["she-hulk", `Teaches his cousin [[jennifer-walters-she-hulk|Jen]] to live with the change his blood caused, leaves for Sakaar, and comes back with a son, [[skaar|Skaar]].`],

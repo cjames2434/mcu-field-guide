@@ -161,7 +161,7 @@ window.MCU_LORE = Object.assign(window.MCU_LORE || {}, {
       `In _Iron Man_ (2008) both men are prisoners of the Ten Rings in Afghanistan. Yinsen keeps the shrapnel out of Tony's heart with an electromagnet, then helps him build the first suit in secret. When they run out of time he charges the guards to buy a few more minutes, and dies telling Tony not to waste his life.`,
       `_Iron Man 3_ (2013) opens with him meeting Tony years earlier, at a New Year's party in 1999. Tony barely noticed him.`,
     ],
-    doomsday: `He died in 2008.`,
+    doomsday: `He died helping Tony escape, long before Doomsday.`,
   },
 
   "justin-hammer": {

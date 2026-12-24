@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCU Field Guide · Timeline</title>
-  <meta name="description" content="Who died, who came back, and when. Full spoilers inside.">
+  <meta name="description" content="The whole story of the films and shows, in the order it happens. Full spoilers inside.">
   <meta name="theme-color" content="#111111">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MCU Field Guide: Timeline">
-  <meta property="og:description" content="Who died, who came back, and when. Full spoilers inside.">
+  <meta property="og:description" content="The whole story of the films and shows, in the order it happens. Full spoilers inside.">
   <meta property="og:image" content="https://cjames2434.github.io/mcu-field-guide/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="on-yellow">
+<body class="on-orange">
   <header class="masthead">
     <a class="skip" href="#main">Skip the menu</a>
     <a class="logo" href="index.html"><b>MCU</b> <span>Field <br>Guide</span></a>
@@ -30,6 +30,7 @@
       <a href="timeline.html" aria-current="page">Timeline</a>
       <a href="mastersheet.html">Mastersheet</a>
       <a href="predictions.html">Predictions</a>
+      <a href="rivals.html">Rivals</a>
       <details class="more">
         <summary><span class="wide">More</span><span class="narrow">Menu</span></summary>
         <div class="more-list">
@@ -40,8 +41,10 @@
           <a class="narrow" href="timeline.html" aria-current="page">Timeline</a>
           <a class="narrow" href="mastersheet.html">Mastersheet</a>
           <a class="narrow" href="predictions.html">Predictions</a>
+          <a class="narrow" href="rivals.html">Rivals</a>
           <a href="stones.html">Infinity Stones<small>Who had each one, film by film</small></a>
           <a href="teams.html">Teams<small>Every lineup, film by film</small></a>
+          <a href="deaths.html">Who died and when<small>Every death and return, year by year</small></a>
           <a href="credits.html">After the credits<small>What each scene set up, and whether it paid off</small></a>
           <a href="comics.html">The comics<small>Where it all came from, and what to read</small></a>
           <a href="glossary.html">Glossary<small>Variants, incursions and the rest</small></a>
@@ -55,31 +58,59 @@
   </header>
 
   <main id="main">
-    <section class="cover toll-cover">
-      <div class="toll-head">
+    <section class="cover watch-cover tl-cover">
+      <div class="watch-head">
         <p class="caption">Full spoilers, Avengers: Doomsday included</p>
-        <div class="toll-title">
-          <h1>Who died <br>and when</h1>
-          <p class="lede">Every death, faked death and comeback in the guide, from <span id="span"></span>, in the year its film or show came out. Some of the Spider-Man and <span class="whole">X-Men</span> films are here because their people crossed over later.</p>
+        <div class="watch-title">
+          <h1>The whole story, <br>in order</h1>
+          <p class="lede">Everything that happens in the films and shows, in the order it happens to the people in them. It starts with the making of the Infinity Stones and ends on Battleworld. Pick a year to jump there.</p>
         </div>
-        <div class="toll-key" id="filters" role="group" aria-label="Show these"></div>
       </div>
-      <div class="toll-box" id="box">
-        <div class="toll" id="chart"></div>
-        <p class="toll-tip" id="tip" aria-hidden="true" hidden></p>
+      <nav class="panels in-4" id="tl-jump" aria-label="Jump to a part of the story"></nav>
+    </section>
+
+    <section class="tl-tools" aria-label="What to show">
+      <div class="tabs" role="group" aria-label="Show" id="tl-mode">
+        <button type="button" data-mode="all" aria-pressed="true">The whole story</button>
+        <button type="button" data-mode="titles" aria-pressed="false">Just the films and shows</button>
       </div>
-      <div class="toll-foot">
-        <p>Each face is one death or, in color, one return. Pick a face or a year to read what happened. The <span id="dusted"></span> who turned to dust in the Snap are under 2018 and 2019.</p>
-        <details class="toll-table">
-          <summary>The numbers as a table</summary>
-          <div id="chart-table"></div>
-        </details>
-      </div>
+      <label class="follow-pick"><span>Follow one person</span> <select id="tl-who"></select></label>
+      <ul class="tl-key">
+        <li><i class="tl-dot"></i>A film or show set here</li>
+        <li><i class="tl-dot ring"></i>Shown in another film or show</li>
+        <li><svg viewBox="0 0 46 22" aria-hidden="true"><path d="M0 4h8q9 0 13 7t13 7h12"/><path class="main" d="M0 4h46"/></svg>Time splits</li>
+      </ul>
     </section>
 
     <div class="toll-focus dark" id="focus" role="status" hidden></div>
 
-    <section class="band" id="years" aria-label="Year by year"></section>
+    <div class="tl" id="tl"></div>
+
+    <section class="band" id="worlds" aria-labelledby="worlds-h">
+      <h2 id="worlds-h">Other worlds, other clocks</h2>
+      <p>These films and shows are set on other Earths, so their years don't line up with the story above. Where no year is given, the film doesn't say.</p>
+      <ul class="tl-worlds" id="tl-worlds"></ul>
+    </section>
+
+    <section class="band" id="beside" aria-labelledby="beside-h">
+      <h2 id="beside-h">Beside the main story</h2>
+      <p>Marvel Television made these at the same time as the films. Marvel Studios doesn't have them on its own timeline.</p>
+      <ul class="tl-worlds" id="tl-beside"></ul>
+    </section>
+
+    <section class="band" id="clashes" aria-labelledby="clashes-h">
+      <h2 id="clashes-h">Dates that don't add up</h2>
+      <p>Marvel's films and shows don't always agree about what happened when.</p>
+      <ol class="moments" id="tl-clashes"></ol>
+    </section>
+
+    <section class="band" id="dates" aria-labelledby="dates-h">
+      <h2 class="mid" id="dates-h">Where the dates come from</h2>
+      <div class="text">
+        <p>If a film or show gives a year, that's the one you see here. If it doesn't, the year comes from Marvel's own book about the timeline, from October 2023, and after that from the order on Disney+. <a href="https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe_timeline">Wikipedia's timeline</a> works the same way, and this page follows it.</p>
+        <p><a href="deaths.html">Who died and when</a> goes by the year a film came out instead. So Tony Stark dies in 2019 there, and in 2023 here.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -87,7 +118,7 @@
       <div><h2>The people</h2>
         <a href="index.html">Characters</a>
         <a href="teams.html">Teams</a>
-        <a href="timeline.html">Timeline</a>
+        <a href="deaths.html">Who died and when</a>
         <a href="mastersheet.html">Mastersheet</a>
       </div>
       <div><h2>The films and shows</h2>
@@ -97,6 +128,7 @@
         <a href="next.html">What's next</a>
       </div>
       <div><h2>The big story</h2>
+        <a href="timeline.html">Timeline</a>
         <a href="doomsday.html">Avengers: Doomsday</a>
         <a href="multiverse.html">The multiverse</a>
         <a href="stones.html">The Infinity Stones</a>
@@ -106,6 +138,7 @@
         <a href="search.html">Search the guide</a>
         <a href="glossary.html">Glossary</a>
         <a href="history.html">Studio history</a>
+        <a href="rivals.html">Marvel Rivals</a>
       </div>
     </nav>
     <p id="footer">A fan-made study guide. Not affiliated with Marvel or Disney.</p>
@@ -113,9 +146,22 @@
 
   <script src="data/characters.js"></script>
   <script src="data/titles.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/glossary.js"></script>
   <script src="data/faces.js"></script>
   <script src="assets/common.js"></script>
-  <script src="assets/events.js"></script>
+  <script src="assets/story.js"></script>
   <script src="assets/timeline.js"></script>
+  <!-- Only "Follow one person" needs these, so they load after the page has drawn. -->
+  <script src="data/deep/1-doom-and-the-rogers.js"></script>
+  <script src="data/deep/2-avengers.js"></script>
+  <script src="data/deep/3-new-avengers-and-ff.js"></script>
+  <script src="data/deep/4-mutants-and-battleworld.js"></script>
+  <script src="data/deep/5-heroes-and-cosmic.js"></script>
+  <script src="data/deep/6-villains-magic-and-streets.js"></script>
+  <script src="data/deep/7-shield-stark-and-soldiers.js"></script>
+  <script src="data/deep/8-asgard-and-the-stars.js"></script>
+  <script src="data/deep/9-wakanda-magic-and-the-street.js"></script>
+  <script src="data/deep/10-spider-worlds-and-the-multiverse.js"></script>
 </body>
 </html>

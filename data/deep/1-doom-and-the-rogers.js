@@ -41,7 +41,7 @@ window.MCU_DEEP = Object.assign(window.MCU_DEEP || {}, {
       ["captain-america-civil-war", `Won't sign the Sokovia Accords, and protects Bucky even after Tony learns Bucky killed his parents. He leaves the shield behind.`],
       ["spider-man-homecoming", `Seen in the videos Peter's school plays, on fitness, on detention and, after the credits, on patience.`],
       ["avengers-infinity-war", `After two years on the run he comes out of hiding to save [[wanda-maximoff-scarlet-witch|Wanda]] and [[vision|Vision]] in Edinburgh. In Wakanda he holds back Thanos's hand with his own for a moment. He survives the Snap.`],
-      ["captain-marvel", `He's studying Fury's pager with what's left of the team when [[carol-danvers-captain-marvel|Carol Danvers]] turns up behind them.`],
+      ["captain-marvel", `In the mid-credits scene, set in 2018, he's studying Fury's pager with what's left of the team when [[carol-danvers-captain-marvel|Carol Danvers]] turns up behind them.`],
       ["avengers-endgame", `Lifts Mjolnir against Thanos, then returns the Stones and stays in the past to live with Peggy. An old Steve hands [[sam-wilson-captain-america|Sam]] the shield.`],
       ["avengers-doomsday", `Living with Peggy and their son [[james-rogers|James]] on Earth-828 when Doom comes. Doom sacrifices James, and in the final act Steve can't lift Mjolnir. He ends as the gladiator "Nomad," and recaps say he still remembers the old reality.`],
     ],

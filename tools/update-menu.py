@@ -22,12 +22,14 @@ MAIN = [
     ("timeline.html", "Timeline"),
     ("mastersheet.html", "Mastersheet"),
     ("predictions.html", "Predictions"),
+    ("rivals.html", "Rivals"),
 ]
 
 # Under "More". On a narrow screen the button says "Menu" and lists every page.
 MORE = [
     ("stones.html", "Infinity Stones", "Who had each one, film by film"),
     ("teams.html", "Teams", "Every lineup, film by film"),
+    ("deaths.html", "Who died and when", "Every death and return, year by year"),
     ("credits.html", "After the credits", "What each scene set up, and whether it paid off"),
     ("comics.html", "The comics", "Where it all came from, and what to read"),
     ("glossary.html", "Glossary", "Variants, incursions and the rest"),
@@ -37,10 +39,10 @@ MORE = [
 
 # The list at the bottom of every page: a heading, then its pages.
 FOOT = [
-    ("The people", ["index.html", "teams.html", "timeline.html", "mastersheet.html"]),
+    ("The people", ["index.html", "teams.html", "deaths.html", "mastersheet.html"]),
     ("The films and shows", ["watch.html", "credits.html", "comics.html", "next.html"]),
-    ("The big story", ["doomsday.html", "multiverse.html", "stones.html", "predictions.html"]),
-    ("Looking things up", ["search.html", "glossary.html", "history.html"]),
+    ("The big story", ["timeline.html", "doomsday.html", "multiverse.html", "stones.html", "predictions.html"]),
+    ("Looking things up", ["search.html", "glossary.html", "history.html", "rivals.html"]),
 ]
 
 # What a shared link shows. Keep spoilers out of these: people see them before they click.
@@ -52,7 +54,8 @@ ABOUT = {
     "title.html": ("MCU Field Guide: Movies & shows", "What happens, who's in it, which comics it came from, and why it matters. Full spoilers inside."),
     "doomsday.html": ("MCU Field Guide: Avengers: Doomsday", "The whole plot, Battleworld, and who ended up where. Full spoilers inside."),
     "multiverse.html": ("MCU Field Guide: Multiverse & Battleworld", "Every world, who's from each one, every variant, and a map of Battleworld. Full spoilers inside."),
-    "timeline.html": ("MCU Field Guide: Timeline", "Who died, who came back, and when. Full spoilers inside."),
+    "timeline.html": ("MCU Field Guide: Timeline", "The whole story of the films and shows, in the order it happens. Full spoilers inside."),
+    "deaths.html": ("MCU Field Guide: Who died and when", "Every death and every return, year by year. Full spoilers inside."),
     "mastersheet.html": ("MCU Field Guide: Mastersheet", "The original spreadsheet, every row and column. Full spoilers inside."),
     "predictions.html": ("MCU Field Guide: Secret Wars predictions", "Make your calls for Avengers: Secret Wars and compare them with a friend's. Spoilers for Doomsday inside."),
     "stones.html": ("MCU Field Guide: The Infinity Stones", "Where each Stone was and who had it, film by film. Full spoilers inside."),
@@ -62,11 +65,13 @@ ABOUT = {
     "glossary.html": ("MCU Field Guide: Glossary", "Variants, incursions and the rest, in plain words. Full spoilers inside."),
     "next.html": ("MCU Field Guide: What's next", "Marvel's release calendar, and what to watch before each one."),
     "history.html": ("MCU Field Guide: Studio history", "Film rights, recasts, the Kang plan and the money: how Marvel Studios got here."),
+    "rivals.html": ("MCU Field Guide: Marvel Rivals", "Every hero in the game Marvel Rivals, next to the one from the films and shows. Spoilers for the game's story inside."),
+    "rival.html": ("MCU Field Guide: a hero of Marvel Rivals", "Who they are in the game, how they play, and how the comics and the screen tell it. Spoilers for the game's story inside."),
     "search.html": ("MCU Field Guide: Search", "One search across the whole guide. Full spoilers inside."),
 }
 
 # Pages that aren't in the menu light up the page they belong to.
-PARENT = {"character.html": "index.html", "title.html": "watch.html"}
+PARENT = {"character.html": "index.html", "title.html": "watch.html", "rival.html": "rivals.html"}
 
 ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">'
         '<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6.5 6.5"/></svg>')
@@ -127,7 +132,7 @@ def header(page):
 
 def footer():
     names = dict(MAIN + [(h, t) for h, t, _ in MORE] + [("search.html", "Search the guide"), ("doomsday.html", "Avengers: Doomsday"), ("multiverse.html", "The multiverse"),
-                 ("stones.html", "The Infinity Stones"), ("predictions.html", "Secret Wars predictions"), ("next.html", "What's next")])
+                 ("stones.html", "The Infinity Stones"), ("predictions.html", "Secret Wars predictions"), ("next.html", "What's next"), ("rivals.html", "Marvel Rivals")])
     left = (set(names) - {h for _, pages in FOOT for h in pages})
     if left:
         raise SystemExit(f"Not in FOOT, near the top of this file: {', '.join(sorted(left))}")

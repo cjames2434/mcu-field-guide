@@ -109,7 +109,7 @@ window.MCU_TITLE_TEXT = Object.assign(window.MCU_TITLE_TEXT || {}, {
     summary: [
       `Taken from Earth as a boy on the night his mother died, [[peter-quill-star-lord|Peter Quill]] grows up with [[yondu-udonta|Yondu]]'s Ravagers and becomes the outlaw Star-Lord. He steals an orb that [[ronan-the-accuser|Ronan the Accuser]] wants and lands in prison with [[gamora-original|Gamora]], Thanos's adopted daughter; the bounty hunters [[rocket|Rocket]] and [[groot|Groot]]; and [[drax|Drax]], who wants Ronan dead for killing his family.`,
       `They break out and try to sell the orb to [[the-collector-taneleer-tivan|the Collector]], who explains that it holds an Infinity Stone. Ronan takes it, sets the stone in his hammer, turns on [[thanos|Thanos]] and goes to destroy the planet Xandar. Gamora's sister [[nebula|Nebula]] fights at his side.`,
-      `The Guardians and the Ravagers attack Ronan's ship, and Groot dies shielding his friends in the crash. Holding the Power Stone together, the five survive its power and use it to destroy Ronan. Quill learns he's only half human, and a cutting of Groot grows into a new, tiny Groot.`,
+      `The Guardians and the Ravagers attack Ronan's ship, and Groot dies shielding his friends in the crash. Holding the Power Stone together, the four who are left survive its power and use it to destroy Ronan. Quill learns he's only half human, and a cutting of Groot grows into a new, tiny Groot.`,
     ],
     matters: `The Power Stone is the first of the stones Thanos collects in _Infinity War_, and Gamora's story with Thanos, which ends on Vormir, starts here. The [[gamora-2014-variant|Gamora]] of the later films is a 2014 variant who came forward in _Endgame_.`,
   },

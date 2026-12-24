@@ -14,7 +14,7 @@
 
   if (!c) {
     page.innerHTML = `<div class="band"><h1 class="lost">Nobody here</h1>
-      <p>There's no character with the id “${M.esc(id || "")}”. <a href="index.html">See all the characters</a>, or <a href="search.html">search the guide</a>.</p></div>`;
+      <p>${id ? `There's no character with the id “${M.esc(id)}”.` : "This address doesn't say which character to show."} <a href="index.html">See all the characters</a>, or <a href="search.html">search the guide</a>.</p></div>`;
     return;
   }
 
@@ -109,7 +109,7 @@
       <ul class="vers">${people.map((v) => M.versionHTML(v, { self: c.id, h: "h3" })).join("")}</ul>` : "";
   }
 
-  /* ---------- beside it: what they're in, and the timeline (assets/events.js) ---------- */
+  /* ---------- beside it: what they're in, and their deaths and returns (assets/events.js) ---------- */
 
   function seenInHTML() {
     const list = (c.appearances || []).map((a) => {
@@ -120,22 +120,31 @@
     });
     const titles = new Set((c.appearances || []).map((a) => M.parseAppearance(a).t).filter(Boolean)).size;
     return `<section><h2 class="small">Seen in</h2><ol class="seen">${list.join("")}</ol>
-      ${titles > 1 ? `<p class="onward"><a href="watch.html?who=${encodeURIComponent(c.id)}">Watch them in order</a></p>` : ""}</section>`;
+      ${titles > 1 ? `<p class="onward"><a href="watch.html?who=${encodeURIComponent(c.id)}">Watch them in order</a></p>
+      <p class="onward"><a href="timeline.html?who=${encodeURIComponent(c.id)}">Follow them through the timeline</a></p>` : ""}</section>`;
   }
 
-  // Their deaths, returns and the Snap, oldest first. Each links to that year on the timeline.
-  function timelineHTML() {
+  // Their deaths, returns and the Snap, oldest first. Each links to that year on the page about everyone's.
+  function deathsHTML() {
     const events = M.TL.eventsFor(c.id).map((e) => ({ year: e.year, label: M.TL.KIND[e.kind].one, src: e.src }));
     if (M.TL.wasDusted(c)) {
       events.push({ year: M.TL.SNAP[0].year, label: "Turned to dust in the Snap", src: M.TL.SNAP[0].src });
       events.push({ year: M.TL.SNAP[1].year, label: "Back when the Blip was reversed", src: M.TL.SNAP[1].src });
     }
     if (!events.length) return "";
-    const href = `timeline.html?who=${encodeURIComponent(c.id)}`;
+    const href = `deaths.html?who=${encodeURIComponent(c.id)}`;
     events.sort((a, b) => a.year - b.year);
-    return `<section><h2 class="small">On the timeline</h2>
+    return `<section><h2 class="small">Deaths and returns</h2>
       <ol class="years">${events.map((r) => `<li><a href="${href}#y${r.year}"><b>${r.year}</b><span>${M.esc(r.label)}${r.src ? ` <span class="soft">${M.esc(r.src)}</span>` : ""}</span></a></li>`).join("")}</ol>
-      <p class="onward"><a href="${href}">See it on the timeline</a></p></section>`;
+      <p class="onward"><a href="deaths.html">Everyone who died, and when</a></p></section>`;
+  }
+
+  /* ---------- the same person in the game (data/rivals.js) ---------- */
+
+  function rivalsHTML() {
+    const R = window.MCU_RIVALS;
+    const heroes = R.heroes.filter((h) => (h.guide || []).includes(c.id));
+    return heroes.length ? `<section><h2 class="small">In Marvel Rivals</h2><div class="faces one">${heroes.map(R.faceHTML).join("")}</div></section>` : "";
   }
 
   /* ---------- Doomsday ---------- */
@@ -233,7 +242,7 @@
     </div>
     <div class="band char-main">
       <article>${storyHTML()}${fromHTML()}</article>
-      <aside>${seenInHTML()}${timelineHTML()}</aside>
+      <aside>${seenInHTML()}${deathsHTML()}${rivalsHTML()}</aside>
     </div>
     ${doomsdayHTML()}
     <div id="in-depth">${momentsHTML()}${bondsHTML()}${powersHTML()}${questionsHTML()}</div>

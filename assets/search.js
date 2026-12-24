@@ -4,6 +4,7 @@
 
   const M = window.MCU;
   const X = window.MCU_WORLDS;
+  const R = window.MCU_RIVALS;
   const esc = M.esc;
   const $ = (id) => document.getElementById(id);
   const enc = encodeURIComponent;
@@ -13,6 +14,7 @@
   const plain = (s) => String(s == null ? "" : s)
     .replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, "$1")
     .replace(/\{\{[a-z0-9-]+\|([^}]+)\}\}/g, "$1")
+    .replace(/\(\([a-z0-9-]+\|([^()]+)\)\)/g, "$1")
     .replace(/_([^_]+)_/g, "$1");
 
   // Words as people type them: no accents, apostrophes or dots, so T'Challa = tchalla and S.H.I.E.L.D. = shield.
@@ -38,6 +40,7 @@
     ["title", "Movies & shows"],
     ["ver", "Variants"],
     ["gloss", "Glossary"],
+    ["event", "Timeline"],
     ["world", "Doomsday & the multiverse"],
     ["team", "Teams"],
     ["stone", "Infinity Stones"],
@@ -45,6 +48,7 @@
     ["comic", "Comics"],
     ["hist", "Studio history"],
     ["next", "Coming up"],
+    ["hero", "Marvel Rivals"],
     ["page", "Pages"],
   ];
   const kindName = Object.fromEntries(KINDS);
@@ -55,7 +59,8 @@
     ["watch.html", "Movies & shows", `All ${M.TITLES.length} titles, and three watch orders to follow.`, ["release order", "watch list", "watchlist", "movies", "films", "shows"]],
     ["doomsday.html", "Doomsday", "What happens in Avengers: Doomsday, and where it leaves everyone.", ["doomsday plot", "doomsday recap", "doomsday ending", "ending explained"]],
     ["multiverse.html", "Multiverse map", "Every world, who's from it and how it ended, and the Battleworld map.", ["map", "universes", "worlds"]],
-    ["timeline.html", "Timeline", "Who died, who came back, and when.", ["deaths", "death list", "timeline of deaths"]],
+    ["timeline.html", "Timeline", "The whole story in the order it happens, from the Infinity Stones to Battleworld.", ["mcu timeline", "marvel timeline", "story order", "chronological order", "chronology", "whole story"]],
+    ["deaths.html", "Who died and when", "Every death and every return, year by year.", ["deaths", "death list", "timeline of deaths", "all deaths", "every death"]],
     ["mastersheet.html", "Mastersheet", "The original spreadsheet.", ["spreadsheet", "excel", "master sheet", "data"]],
     ["predictions.html", "Secret Wars predictions", "Make your calls and send them to a friend.", ["predictions"]],
     ["credits.html", "After the credits", "Every scene hidden behind the names, and whether it paid off.", ["credits scenes", "post credits", "post credits scenes", "mid credits", "after credits", "end credits", "loose ends"]],
@@ -64,6 +69,7 @@
     ["teams.html", "Teams", "Who was on each team, film by film.", ["rosters", "team rosters", "lineups"]],
     ["glossary.html", "Glossary", `${M.GLOSS.length} words worth knowing, from incursion to vibranium.`, ["terms", "definitions", "dictionary"]],
     ["history.html", "Studio history", "How Marvel Studios got here: film rights, recasts, Kang and the money.", ["marvel studios", "history", "behind the scenes"]],
+    ["rivals.html", "Marvel Rivals", `All ${R.heroes.length} heroes of the game, next to the ones from the films and shows.`, ["rivals", "the game", "video game", "rivals heroes", "marvel rivals heroes", "marvel rivals characters", "marvel rivals roster"]],
     ["next.html", "What's next", "Every date on the calendar, and what to watch before each one.", ["calendar", "upcoming", "release dates", "upcoming movies", "coming soon", "schedule"]],
   ];
 
@@ -72,6 +78,8 @@
     ["index.html#status=Alive%7COn+Battleworld%7CCaptured+by+Doom", "Who's still alive", "Characters", "Everyone last seen alive, along with Doom's captives and the people on Battleworld.", ["alive", "still alive", "survived", "survivors"]],
     ["index.html#status=Dead%7CPresumed+dead", "Who's dead", "Characters", "Everyone who's dead or presumed dead.", ["dead", "died", "dead characters"]],
     ["watch.html#paths", "Watch orders", "Movies & shows", "Three routes through the films, with why each step is there.", ["watch order", "what to watch", "what order to watch"]],
+    ["watch.html?order=story#all", "Every title in story order", "Movies & shows", "The films and shows by the year they're set in, not the year they came out.", ["story order", "chronological order", "chronological watch order", "watch in chronological order", "movies in chronological order", "mcu movies in chronological order", "marvel movies in chronological order", "timeline order"]],
+    ["timeline.html#clashes", "Dates that don't add up", "Timeline", "Where the films and shows disagree about what happened when.", ["plot holes", "timeline mistakes", "timeline errors", "timeline problems"]],
     ["doomsday.html#where", "Who ended up where", "Doomsday", "Who died in Doomsday, who's in Doom's vault and who's on Battleworld.", ["died doomsday", "dies doomsday", "dead doomsday", "dead after doomsday", "deaths doomsday", "doomsday deaths", "survived doomsday", "survives doomsday", "alive doomsday"]],
     ["multiverse.html#versions", "One person, many worlds", "Multiverse", `Every variant, and the world they're from: ${X.people.length} people with ${X.people.reduce((n, p) => n + p.versions.length, 0)} versions between them.`, ["variants", "versions", "variant list", "list of variants", "all variants", "every variant", "all versions", "other versions", "alternate versions"]],
     ["multiverse.html#battleworld", "Battleworld map", "Multiverse", "Doom's castle, his vault, and everywhere else on it.", ["map of battleworld"]],
@@ -80,12 +88,14 @@
     ["history.html#rights", "Who owned whom", "Studio history", "Which studio had which characters, and how Marvel got them back.", ["film rights", "rights"]],
     ["history.html#recasts", "Same character, new actor", "Studio history", "Every big recasting.", ["recasts", "recast", "recasting"]],
     ["predictions.html", "Make your Secret Wars predictions", "Predictions", "Twelve questions, and a code to send your friends.", ["predict"]],
+    ["rivals.html#story", "The story of Marvel Rivals", "Marvel Rivals", "The game's story so far, season by season.", ["rivals story", "rivals lore", "marvel rivals lore", "rivals seasons", "marvel rivals seasons"]],
+    ...R.roles.map((r) => [`rivals.html?role=${r.id.toLowerCase()}#heroes`, `${r.many} in Marvel Rivals`, "Marvel Rivals", r.say, [r.id, r.many, `rivals ${r.many}`]]),
   ];
 
   const items = [];
   /* e: kind, title, names (other exact names), sub (small line), more (searched but not shown), href, lead (shown when only the
      name matched), parts [[text, label, href, extra words to search]], face (character id), w (small push up the list),
-     borrowed (named after a film, so the film itself should come first), fate and home ([text, label, href], the answers to
+     borrowed (named after a film or a character, so those should come first), hero (from the game), fate and home ([text, label, href], the answers to
      "is he alive" and "what world is he from") */
   const add = (e) => items.push(Object.assign({ names: [], sub: "", more: "", parts: [], w: 0 }, e));
 
@@ -142,6 +152,12 @@
     "x-men-the-last-stand": "x men 3", "logan": "wolverine 3", "the-wolverine": "wolverine 2", "fantastic-four-rise-of-the-silver-surfer": "fantastic four 2",
     "venom-let-there-be-carnage": "venom 2", "venom-the-last-dance": "venom 3", "across-the-spider-verse": "spider verse 2",
   };
+  const Y = M.STORY;
+  const placeOf = (id) => {
+    const [first] = Y.parts(id);
+    const other = Y.other(id);
+    return `timeline.html#${first ? first.at : other && other.world ? `w-${other.world.id}` : "beside"}`;
+  };
   const gross = new Map((window.MCU_HISTORY || {}).box || []);
   const dollars = (n) => (n >= 1e9 ? `$${(n / 1e9).toFixed(2)} billion` : `$${Math.round(n / 1e6)} million`);
   M.TITLES.forEach((t) => {
@@ -159,6 +175,7 @@
         [x.matters, "Why it matters for Doomsday", `${href}#matters`],
         ...(x.trivia || []).map((p) => [p, "Worth knowing", `${href}#trivia`]),
         [t.by, "Made by", href],
+        [Y.when(t.id) ? `${Y.when(t.id)}.` : "", "Takes place", placeOf(t.id), "set takes place year"],
         [gross.has(t.id) ? `Made ${dollars(gross.get(t.id))} worldwide.` : "", "Box office", "history.html#box", "box office money make gross earned earn"],
       ],
     });
@@ -173,6 +190,28 @@
       parts: [...g.def.map((p) => [p, "", href]), [g.dd, "In Doomsday", href], [g.comics, "In the comics", href]],
     });
   });
+
+  // The timeline: what happens, each year, and the dates that don't agree.
+  Y.events.forEach(({ e, stop, block, from }) => {
+    const href = `timeline.html#${e.id}`;
+    const when = e.when || (block && block.when) || "";
+    add({
+      kind: "event", borrowed: true, title: e.h, href, lead: e.text,
+      sub: [/\d{4}/.test(when) ? when : stop.label, ...from.map(titleOf)].join(", "),
+      parts: [[e.text, "", href, `${stop.label} ${when} ${(e.who || []).map((id) => (M.byId.get(id) || {}).character).join(" ")}`]],
+    });
+  });
+  Y.eras.forEach((era) => era.stops.filter((stop) => stop.y != null).forEach((stop) => {
+    const href = `timeline.html#${Y.stopId(stop)}`;
+    const set = [...new Set(stop.items.filter((x) => x.t).map((x) => titleOf(x.t)))].join(", ");
+    const does = stop.items.flatMap((x) => (x.t ? x.events : [x])).map((e) => `${e.h}.`).join(" ");
+    add({
+      kind: "event", title: stop.label, names: [`mcu ${stop.label}`, `year ${stop.label}`], sub: "A year on the timeline", href, w: 6,
+      lead: set ? `Films and shows set here: ${set}.` : does,
+      parts: [[set, "Set here", href], [does, "What happens", href]],
+    });
+  }));
+  Y.clashes.forEach((x) => add({ kind: "event", title: x.h, sub: "Dates that don't add up", href: `timeline.html#${x.id}`, lead: x.text, parts: [[x.text, "", `timeline.html#${x.id}`]] }));
 
   const DD = window.MCU_DOOMSDAY || {};
   (DD.plot || []).forEach((ch) => add({
@@ -303,6 +342,36 @@
     N.talk.forEach((x) => add({ kind: "next", title: `Is ${charName(x.who)} coming back?`, sub: "What's been said", more: (M.byId.get(x.who) || {}).character, href: "next.html#talk", lead: x.text, parts: [[x.text, "", "next.html#talk"]] }));
     N.off.forEach((x) => add({ kind: "next", title: x.title, sub: x.state, href: "next.html#off", lead: x.text, parts: [[x.text, "", "next.html#off"]] }));
   }
+
+  R.heroes.forEach((h) => {
+    const href = R.url(h);
+    const L = (window.MCU_RIVALS_LORE || {})[h.id];
+    const nameOf = (id) => R.byId.get(id).name;
+    add({
+      kind: "hero", borrowed: true, title: h.name, names: [h.real || ""], sub: `${R.roleOf(h)} in Marvel Rivals`, href, hero: h, lead: L.who,
+      more: [h.screen.who, h.voice, "rivals hero"].filter(Boolean).join(" "),
+      parts: [
+        [L.who, "", href],
+        ...L.story.map((p) => [p, "The story in the game", `${href}#story`]),
+        [L.play, "In a match", `${href}#play`],
+        ...L.moves.map(([name, p]) => [p, name, `${href}#play`, name]),
+        [L.ult[1], L.ult[0], `${href}#play`, `${L.ult[0]} ultimate`],
+        ...L.team.map(([name, ids, p]) => [p, name, `${href}#play`, `${name} team-up ${ids.map(nameOf).join(" ")}`]),
+        ...L.screen.map((p) => [p, "On screen", `${href}#screen`]),
+        ...L.comics.map((p) => [p, "In the comics", `${href}#comics`]),
+        ...L.people.map(([id, p]) => [p, `With ${nameOf(id)}`, `${href}#people`, nameOf(id)]),
+        ...(h.stories || []).map(([name, n]) => [`${name} is a short story in the game, from Season ${n}.`, "To read in the game", href]),
+      ],
+    });
+  });
+  R.seasons.filter((s) => s.name).forEach((s) => {
+    const half = R.season.get(`${s.n}.5`);
+    const href = `rivals.html#s${s.n}`;
+    add({
+      kind: "hero", borrowed: true, title: `Season ${s.n}: ${s.name}`, names: [s.name, `season ${s.n}`, `rivals season ${s.n}`], sub: `The story of Marvel Rivals, ${R.date(s.date)}`, href, lead: s.text,
+      parts: [[s.text, "", href], half ? [half.text, `Season ${half.n}`, href] : [""]],
+    });
+  });
 
   PAGES.forEach(([href, title, text, names]) => add({ kind: "page", title, href, lead: text, names, parts: [[text, "", href]], w: 3 }));
   SPOTS.forEach(([href, title, sub, text, names]) => add({ kind: "page", title, sub, href, lead: text, names, parts: [[text, "", href]], w: 4 }));
@@ -568,7 +637,7 @@
 
   function hitHTML(r, toks) {
     const { e, p } = r;
-    const face = e.face ? M.portraitHTML(M.byId.get(e.face)) : "";
+    const face = e.hero ? R.gamePic(e.hero) : e.face ? M.portraitHTML(M.byId.get(e.face)) : "";
     const text = p ? p.text : e.lead;
     return `<li><a class="sr-hit" href="${esc(p ? p.href : e.href)}">${face}<span>
         <b>${mark(e.title, toks)}</b>${e.sub ? ` <span class="soft">${mark(plain(e.sub), toks)}</span>` : ""}

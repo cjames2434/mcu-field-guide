@@ -280,3 +280,38 @@ gwen-stacy-spider-woman.jpg  [still]  https://en.wikipedia.org/wiki/File:Gwen_St
 miguel-o-hara-spider-man-2099.jpg  [comic]  https://en.wikipedia.org/wiki/File:Spider-Man_(Miguel_O%27Hara).png
 cable.jpg  [comic]  https://en.wikipedia.org/wiki/File:Cable_(Nathan_Summers).png
 colossus.jpg  [still]  https://en.wikipedia.org/wiki/File:Colossus_from_Deadpool.jpg
+
+MARVEL RIVALS (the folder rivals)
+
+Everything in rivals/game and rivals/bust is the game's own art, by NetEase Games and Marvel. It's from the
+hero pages on the game's site, https://www.marvelrivals.com/heroes/ (each page's address is in data/rivals.js).
+The files in rivals/bust are cut out of the ones in rivals/game, and rivals/cover.webp is put together from them.
+
+The pictures in rivals/screen are from these pages. The heroes who aren't listed use a picture from the list above.
+
+rivals/screen/angela.jpg  [still]  https://www.youtube.com/watch?v=j_46lSLl79Y  (the animated series Guardians of the Galaxy, brightened)
+rivals/screen/black-cat.jpg  [still]  https://www.marvel.com/articles/tv-shows/spider-man-meets-black-cat-in-new-animated-clip  (the animated series Marvel's Spider-Man)
+rivals/screen/blade.jpg  [still]  https://comicbookmovie.com/deadpool/deadpool-wolverine/deadpool-wolverine-director-shares-awesome-new-photos-of-blade-elektra-gambit-and-x-23-a212519  (Deadpool & Wolverine (2024))
+rivals/screen/captain-america.jpg  [still]  https://www.marvel.com/characters/captain-america-steve-rogers/on-screen  (The Avengers (2012))
+rivals/screen/cloak-and-dagger.jpg  [still]  https://www.marvel.com/articles/tv-shows/tyrone-and-tandy-must-put-an-end-to-evil-in-finale-episode-of-cloak-dagger  (Cloak & Dagger (2018 to 2019))
+rivals/screen/devil-dinosaur.jpg  [poster]  https://www.marvel.com/articles/tv-shows/new-trailer-marvel-s-moon-girl-and-devil-dinosaur-coming-to-disney  (a poster for the animated series Moon Girl and Devil Dinosaur (2023))
+rivals/screen/dracula.jpg  [still]  https://www.rottentomatoes.com/celebrity/dominic_purcell/pictures  (Blade: Trinity (2004))
+rivals/screen/elsa-bloodstone.jpg  [still]  https://www.marvel.com/articles/tv-shows/werewolf-by-night-laura-donnelly-elsa-bloodstone  (Werewolf by Night (2022))
+rivals/screen/emma-frost.jpg  [still]  https://www.slashfilm.com/513407/images-kevin-bacon-cast-xmen-class/  (X-Men: First Class (2011))
+rivals/screen/hela.jpg  [still]  https://www.marvel.com/characters/hela/on-screen  (Thor: Ragnarok (2017))
+rivals/screen/hulk.jpg  [still]  https://www.marvel.com/characters/hulk-bruce-banner/on-screen/profile
+rivals/screen/iron-man.jpg  [still]  https://www.marvel.com/characters/iron-man-tony-stark/on-screen
+rivals/screen/jeff-the-land-shark.jpg  [still]  https://www.marvel.com/articles/culture-lifestyle/its-jeff-the-avengers-land-shark-first-animated-appearance-marvel-hq  (his first animated short (2023))
+rivals/screen/jubilee.jpg  [still]  https://www.cbr.com/x-men-apocalypse-condor-talks-jubilee-limited-screen-time/  (X-Men: Apocalypse (2016))
+rivals/screen/loki.jpg  [still]  https://www.marvel.com/characters/loki/on-screen
+rivals/screen/luna-snow.jpg  [still]  https://comicbook.com/tv-shows/news/luna-snow-your-friendly-neighborhood-spider-man-mcu-debut/  (Your Friendly Neighborhood Spider-Man (2025))
+rivals/screen/magik.jpg  [still]  https://www.marvel.com/articles/movies/new-mutants-trailer  (The New Mutants (2020))
+rivals/screen/peni-parker.jpg  [poster]  https://www.marvel.com/articles/movies/spider-man-into-the-spider-verse-character-posters  (a poster for Spider-Man: Into the Spider-Verse (2018))
+rivals/screen/phoenix.jpg  [poster]  https://www.marvel.com/articles/movies/dark-phoenix-stars-reflect-on-x-men-film-franchises-20-year-legacy  (a poster for Dark Phoenix (2019))
+rivals/screen/psylocke.jpg  [still]  https://comicbookmovie.com/x_men/x_men-apocalypse/check-out-a-new-image-of-olivia-munn-as-psylocke-in-x-men-apocalypse-a132324  (X-Men: Apocalypse (2016))
+rivals/screen/rogue.jpg  [poster]  https://www.marvel.com/articles/movies/x-men-2-disney-plus-october  (the art for X2 (2003))
+rivals/screen/squirrel-girl.jpg  [still]  https://www.marvel.com/articles/tv-shows/who-is-squirrel-girl-go-behind-the-scenes-of-marvel-rising-initiation-with-milana-vayntrub  (the animated Marvel Rising: Initiation (2018))
+rivals/screen/storm.jpg  [still]  https://www.superherohype.com/news/585054-x-men-the-last-stand-storm-script-shady-halle-berry  (one of Fox's X-Men films)
+rivals/screen/the-hood.jpg  [still]  https://www.marvel.com/articles/tv-shows/ironheart-preview-dominique-thorne-anthony-ramos  (Ironheart (2025))
+rivals/screen/ultron.jpg  [still]  https://www.marvel.com/characters/ultron/on-screen  (Avengers: Age of Ultron (2015))
+rivals/screen/white-fox.jpg  [comic]  https://www.marvel.com/articles/comics/white-fox-comics-history-powers-explained-marvel-rivals  (the cover of Tiger Division #1 (2022), by Jung-Geun Yoon)

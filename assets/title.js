@@ -9,7 +9,7 @@
 
   if (!t) {
     page.innerHTML = `<div class="band"><h1 class="lost">No such film</h1>
-      <p>There's no film or show with the id “${M.esc(id || "")}”. <a href="watch.html">See every title</a>, or <a href="search.html">search the guide</a>.</p></div>`;
+      <p>${id ? `There's no film or show with the id “${M.esc(id)}”.` : "This address doesn't say which film or show to open."} <a href="watch.html">See every title</a>, or <a href="search.html">search the guide</a>.</p></div>`;
     return;
   }
 
@@ -125,9 +125,36 @@
     else if (/never/.test(t.years)) rows.push(["Made in", t.years]);
     else rows.push([t.kind === "Series" ? "Ran" : "Released", t.years.replace(/–$/, " to now")], ["Starting", first]);
     if (t.seasons) rows.push(["In", t.seasons]);
-    if (t.when) rows.push(["Set in", t.when]);
+    const when = M.STORY.when(t.id);
+    if (when) rows.push(["Takes place", when]);
     if (g) rows.push(["Part of", g.saga.startsWith("The ") ? `${g.name}, ${g.saga.replace("The ", "the ")}` : g.name]);
     return `<dl class="billing">${rows.map(([k, v, hide]) => `<div><dt${hide ? ' class="unseen"' : ""}>${k}</dt> <dd>${M.esc(v)}</dd></div>`).join("")}</dl>`;
+  }
+
+  /* ---------- where it is in the story (assets/story.js) ---------- */
+
+  function placeHTML() {
+    const S = M.STORY;
+    const parts = S.parts(t.id);
+    const other = S.other(t.id);
+    const at = (hash, label) => `<a href="timeline.html#${encodeURIComponent(hash)}">${label}</a>`;
+    const near = S.around(t.id);
+    let html = "";
+    if (parts.length > 1) {
+      // A series is spread over the story, so each part has a place of its own.
+      html = `<ul class="plain-list">${parts.map((b) => `<li><strong>${at(b.at, M.esc(b.part))}.</strong> ${M.esc(S.blockWhen(b))}.</li>`).join("")}</ul>`;
+    } else if (near) {
+      const name = (b) => `<a href="${film(b.t.id)}">${M.esc(b.t.title)}</a>${b.part ? ` (${M.esc(b.part)})` : ""}`;
+      const next = near.after ? ` and before ${name(near.after)}` : ", and that's as far as the story goes for now";
+      html = `<p>It comes after ${name(near.before)}${next}. ${at(parts[0].at, "See it on the timeline")}</p>`;
+    } else if (parts.length) {
+      html = `<p>It doesn't run on the Avengers' clock. ${at(parts[0].at, "See it on the timeline")}</p>`;
+    } else if (other && other.world) {
+      html = `<p>It's set on another Earth, which has a clock of its own. ${at(`w-${other.world.id}`, other.world.items.length > 1 && !other.world.apart ? "See the others set there" : "See it on the timeline")}</p>`;
+    } else if (other) {
+      html = `<p>It was made to go with the films, but Marvel Studios doesn't have it on its own timeline. ${at("beside", "See the others like it")}</p>`;
+    }
+    return html && `<section><h3>In story order</h3>${html}</section>`;
   }
 
   /* ---------- the story ---------- */
@@ -151,6 +178,7 @@
       <aside>
         ${own.length ? `<section><h3>There's more on this one</h3><ul class="plain-list">${own.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></section>` : ""}
         ${tx.trivia && tx.trivia.length ? `<section class="know" id="trivia"><h2 class="small">Worth knowing</h2><ul>${tx.trivia.map((x) => `<li>${M.rich(x)}</li>`).join("")}</ul></section>` : ""}
+        ${placeHTML()}
         ${paths.length ? `<section><h3>On the watch list</h3><ul class="plain-list">${paths.map((x) => `<li><strong><a href="watch.html?path=${x.p.id}#paths">${M.esc(x.p.name)}</a>, number ${x.n}.</strong> ${M.rich(x.why)}</li>`).join("")}</ul></section>` : ""}
       </aside>
     </section>`;
@@ -228,12 +256,12 @@
     if (!evs.length && !snap.length) return "";
     return `<section class="band" id="deaths">
       <h2>Deaths and returns</h2>
-      ${snap.map((s) => `<p class="title-snap"><strong>${M.esc(s.title)}.</strong> ${M.esc(s.text.replace(/These characters in the guide are turned to dust:|, including all of them:/, "").trim().replace(/([^.])$/, "$1."))} For the guide, that's <a href="timeline.html#y${s.year}">${M.TL.DUSTED.length} characters</a>.</p>`).join("")}
+      ${snap.map((s) => `<p class="title-snap"><strong>${M.esc(s.title)}.</strong> ${M.esc(s.text.replace(/These characters in the guide are turned to dust:|, including all of them:/, "").trim().replace(/([^.])$/, "$1."))} For the guide, that's <a href="deaths.html#y${s.year}">${M.TL.DUSTED.length} characters</a>.</p>`).join("")}
       <ul class="people">${evs.map((e) => `<li>${M.portraitHTML(e.c, { plain: true })}<div>
           <h3><a href="${person(e.c.id)}">${M.esc(M.nameParts(e.c).name)}</a></h3>
           <p><strong>${M.esc(M.TL.KIND[e.kind].one)}.</strong> ${e.text ? M.rich(e.text) : ""}</p>
         </div></li>`).join("")}</ul>
-      <p class="onward"><a href="timeline.html">Every death and return, on the timeline</a></p>
+      <p class="onward"><a href="deaths.html">Everyone who died, and when</a></p>
     </section>`;
   }
 
